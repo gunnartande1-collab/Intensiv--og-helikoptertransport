@@ -3613,7 +3613,7 @@ body.opsix-test-mode #transportWrap .transportRow > label.medChip.spedChip span 
   width: auto !important;
   padding: 0 !important;
 }
-/* Antallsmenyene bruker lyse feltfarger med mÃƒÆ’Ã‚Â¸rk tekst i Natt og Dempet. */
+/* Antallsmenyene bruker lyse feltfarger med mÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸rk tekst i Natt og Dempet. */
 body.opsix-test-mode:not(.theme-light) .opsix-andre :is(#cvkLumen,#pvkAntall,#utstPumpeAntall) {
   color: #1b2a3c !important;
   background-color: var(--field) !important;
@@ -4086,7 +4086,7 @@ body.opsix-test-mode .opsix-columns .opsix-column #weightWrap #vektLabel {
   margin: 0 0 7px !important;
 }
 
-/* ==== OPSIX DESIGN SYSTEM ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ TYPOGRAFI ==== */
+/* ==== OPSIX DESIGN SYSTEM ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ TYPOGRAFI ==== */
 body.opsix-test-mode {
   --opsix-heading-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --opsix-colheading-size: calc(1.25rem * var(--opsix-text-scale));
@@ -4117,14 +4117,14 @@ body.opsix-test-mode .opsix-columns .opsix-column :is(.section,.vpTitle) {
   border-top: 0 !important;
   padding-top: 0 !important;
 }
-/* Den siste deklarasjonen for kolonneproporsjon gjelder alltid pÃƒÆ’Ã‚Â¥ desktop. */
+/* Den siste deklarasjonen for kolonneproporsjon gjelder alltid pÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥ desktop. */
 @media (min-width: 1201px) {
  body.opsix-test-mode .opsix-columns,
  body.opsix-no-haste.opsix-test-mode .opsix-columns {
    grid-template-columns: minmax(0,27fr) minmax(0,43fr) minmax(0,30fr) !important;
  }
 }
-/* Synlig fokus pÃƒÆ’Ã‚Â¥ reelle input-elementer og tilhÃƒÆ’Ã‚Â¸rende chips. */
+/* Synlig fokus pÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥ reelle input-elementer og tilhÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸rende chips. */
 body.opsix-test-mode :is(.medChip,.spedChip,.followChip,.binaryOpt,.smChip):focus-within,
 body.opsix-test-mode .specialGroup .specCell:focus-within {
   outline: 3px solid #7eb8fa !important;
@@ -4132,7 +4132,7 @@ body.opsix-test-mode .specialGroup .specCell:focus-within {
 }
 
 /* =============================================================
-   OPSIX V1.1.0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ MEDIKAMENT-FRITEKST SOM REDIGERBARE CHIPS
+   OPSIX V1.1.0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ MEDIKAMENT-FRITEKST SOM REDIGERBARE CHIPS
    Utelukkende Sedasjon / Pressor / Andre. Tilganger og Utstyr
    beholder sine eksisterende fritekstfelt.
 ============================================================= */
@@ -4204,7 +4204,7 @@ body.opsix-test-mode :is(#sedDynamicBody,#pressorDynamicBody,#andreInfBody) text
 }
 
 /* =====================================================
-   OPSIX V1.1.0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ TILGANGER OG UTSTYR: FRITEKSTCHIPS
+   OPSIX V1.1.0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ TILGANGER OG UTSTYR: FRITEKSTCHIPS
    Bruk samme utforming og dynamikk som medikamentchips.
 ===================================================== */
 body.opsix-test-mode :is(#tilgangerDynamicBody,#utstyrDynamicBody).accessDynamic {
@@ -4269,9 +4269,9 @@ body.opsix-test-mode :is(#tilgangerDynamicBody,#utstyrDynamicBody) textarea.opsi
 }
 
 /* =============================================================
-   OPSIX V1.1.0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ UTFYLTE FRITEKSTCHIPS SOM VALGTE CHIPS
+   OPSIX V1.1.0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ UTFYLTE FRITEKSTCHIPS SOM VALGTE CHIPS
    Underliggende avkryssing styres fortsatt av eksisterende JS.
-   Tomme reservechips beholder ordinÃƒÆ’Ã‚Â¦r, nÃƒÆ’Ã‚Â¸ytral bakgrunn.
+   Tomme reservechips beholder ordinÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¦r, nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸ytral bakgrunn.
 ============================================================= */
 body.opsix-test-mode :is(#sedDynamicBody,#pressorDynamicBody,#andreInfBody)
   .opsix-medication-chip-row:has(> input[type="checkbox"]:checked)
@@ -4293,8 +4293,8 @@ body.theme-light.opsix-test-mode :is(#tilgangerDynamicBody,#utstyrDynamicBody)
   }
 
 /* =============================================================
-   OPSIX V1.1.0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ LESBARE FRITEKSTCHIPS I DAGVISNING
-   Samme tekstfarge som ÃƒÆ’Ã‚Â¸vrige lyse input/valg.
+   OPSIX V1.1.0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ LESBARE FRITEKSTCHIPS I DAGVISNING
+   Samme tekstfarge som ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸vrige lyse input/valg.
    Natt og dempet modus er uendret.
 ============================================================= */
 body.theme-light.opsix-test-mode :is(#sedDynamicBody,#pressorDynamicBody,#andreInfBody)
@@ -4325,8 +4325,8 @@ body.theme-light.opsix-test-mode :is(#tilgangerDynamicBody,#utstyrDynamicBody)
   caret-color: #111827 !important;
 }
 /* ==============================================================
-   OPSIX V1.1.0 TEST ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ avtalte justeringer 09.11.2026
-   MÃƒÆ’Ã‚Â¥lrettet tilleggs-CSS for nye felt. Andre temaer uendret.
+   OPSIX V1.1.0 TEST ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ avtalte justeringer 09.11.2026
+   MÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥lrettet tilleggs-CSS for nye felt. Andre temaer uendret.
 ============================================================== */
 body.opsix-test-mode :is(#biPAPWrap,#acuteBiPAPWrap) {
   margin-top: 10px;
@@ -4373,7 +4373,7 @@ body.opsix-test-mode .opsix-report-tools #opsixFooterActions {
 body.opsix-test-mode .opsix-report-tools #opsixFooterActions > .feedbackBtn {
   order: -1;
 }
-/* OPSIX ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ ferdigutfylte felt. Fargevalg fÃƒÆ’Ã‚Â¸lger aktivt tema.
+/* OPSIX ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ ferdigutfylte felt. Fargevalg fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸lger aktivt tema.
    Ingen andre chips, rapportfelt eller datakilder omfattes. */
 body.opsix-test-mode {
   --opsix-complete-bg: #344f68;
@@ -4411,7 +4411,7 @@ body.opsix-test-mode :is(#hovedproblem,#acuteHovedproblem,#tidligere,#caveText,#
   color: var(--opsix-complete-text) !important;
   caret-color: var(--opsix-complete-text);
 }
-/* Fokus viser pÃƒÆ’Ã‚Â¥gÃƒÆ’Ã‚Â¥ende redigering; natt er hvit, dag/dempet har egne farger. */
+/* Fokus viser pÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥gÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥ende redigering; natt er hvit, dag/dempet har egne farger. */
 body.opsix-test-mode :is(#hovedproblem,#acuteHovedproblem,#tidligere,#caveText,#smitteSpes,#rekNavn,#rekTlf,#acuteRekNavn,#acuteRekTlf,#mottNavn,#mottTlf,#hlrMinusLege,#hlrMinusDato,#respMinusLege,#respMinusDato,#vekt,#rf,#spo2,#puls,#btSys,#btDia,#map,#temp,#gcs,.opsix-airway-entry):focus {
   background: var(--opsix-edit-bg) !important;
   border-color: var(--opsix-edit-border) !important;
@@ -4447,7 +4447,7 @@ body.opsix-test-mode .opsix-recheck-row button {
   background: #4b6e92;
   color: #fff;
 }
-/* Ãƒâ€šÃ‚Â«Ingen utstyrÃƒâ€šÃ‚Â» / Ãƒâ€šÃ‚Â«Ingen tilgangerÃƒâ€šÃ‚Â» deaktiverer presentasjon,
+/* ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â«Ingen utstyrÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â» / ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â«Ingen tilgangerÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â» deaktiverer presentasjon,
    men sletter ikke tidligere angitte verdier. */
 body.opsix-test-mode:has(#utst_ingen:checked) :is(#utstyrDynamicBody,.utstyrChipRow label:not(:has(#utst_ingen)),.utstyrChipRow .pumpRow) {
   opacity: .52;
@@ -4457,8 +4457,8 @@ body.opsix-test-mode:has(#til_ingen:checked) :is(#tilgangerDynamicBody,.accessCh
 }
 
 /* ==============================================================
-   OPSIX V1.1.0 TEST ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ godkjent fargejustering, 09.11.2026
-   Kun valgt luftveischip i Dag: samme blÃƒÆ’Ã‚Â¥ som ÃƒÆ’Ã‚Â¸vrige valgte chips.
+   OPSIX V1.1.0 TEST ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ godkjent fargejustering, 09.11.2026
+   Kun valgt luftveischip i Dag: samme blÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥ som ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸vrige valgte chips.
    Natt/Dempet og luftveislogikk endres ikke.
 ============================================================== */
 body.theme-light.opsix-test-mode .opsix-medisinsk .airwayRow .binaryOpt:has(input:checked),
@@ -4472,7 +4472,7 @@ body.theme-light.opsix-test-mode .opsix-medisinsk .airwayRow .binaryOpt:has(inpu
   color: #ffffff !important;
 }
 
-/* TekststÃƒÆ’Ã‚Â¸rrelse. Behold temaet og gi stÃƒÆ’Ã‚Â¸rre tekst plass i eksisterende rader. */
+/* TekststÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸rrelse. Behold temaet og gi stÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸rre tekst plass i eksisterende rader. */
 .opsix-header-actions,
 .opsix-display-controls {
   display: flex;
@@ -4574,7 +4574,7 @@ body.opsix-test-mode[data-opsix-text-size] .opsix-medisinsk .inlineVitals .opsix
   }
 }
 
-/* Skjemafelt som hÃƒÆ’Ã‚Â¸rer sammen, flyttes samlet ved smalere visning. */
+/* Skjemafelt som hÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸rer sammen, flyttes samlet ved smalere visning. */
 body.opsix-test-mode .equipmentPair {
   display: inline-flex !important;
   align-items: center !important;
@@ -4728,7 +4728,7 @@ body.opsix-test-mode .pageHeader #pageTitle {
 }
 
 /* Samme startpunkt i alle kolonner, uavhengig av hastegrad.
-   Ã˜vrige seksjoner fÃ¸lger naturlig dokumentflyt. */
+   ÃƒËœvrige seksjoner fÃƒÂ¸lger naturlig dokumentflyt. */
 body.opsix-test-mode .opsix-operativ > .hasteLabel,
 body.opsix-test-mode .opsix-medisinsk :is(#bevar-full-aktuelt, #bevar-acute-aktuelt) > .bigSection,
 body.opsix-test-mode .opsix-andre #bevar-full-tilganger .accessGroup > .minorTitle,
@@ -4739,9 +4739,17 @@ body.opsix-test-mode .opsix-andre #bevar-full-tilganger .accessGroup,
 body.opsix-test-mode .opsix-medisinsk #fullTop > .formGroup {
   margin-top: 0 !important;
 }
-/* Behold Akutt-rammen, men unngÃ¥ at innvendig topp-padding
-   forskyver fÃ¸rste overskrift i hÃ¸yre kolonne. */
+/* Behold Akutt-rammen, men unngÃƒÂ¥ at innvendig topp-padding
+   forskyver fÃƒÂ¸rste overskrift i hÃƒÂ¸yre kolonne. */
 body.opsix-test-mode .opsix-andre #bevar-full-tilganger.opsix-acute-collapsible > .opsix-acute-heading {
   padding-top: 0;
   padding-bottom: 0;
 }
+/* OPSIX â€“ oppdatert kopieringsstatus, GCS og innstillinger */
+body.opsix-test-mode #copyBtn.opsix-copied { background: #174d30 !important; border: 1px solid #72dc99 !important; color: #b5f5ca !important; }
+body.opsix-test-mode #copyMsg:not(.show) { position: absolute; width: 1px; height: 1px; min-width: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+.opsix-gcs-age-switch { display: flex; gap: 4px; margin-bottom: 8px; }
+.opsix-gcs-age-switch button { flex: 1; padding: 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); cursor: pointer; }
+.opsix-gcs-age-switch button[aria-pressed="true"] { background: #315e90; color: white; border-color: #8fb0ff; }
+.opsix-display-controls .opsix-theme-picker { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.opsix-setting-label { color: var(--text); font-size: calc(.8rem * var(--opsix-text-scale)); }

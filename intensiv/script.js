@@ -1930,6 +1930,8 @@ function kontrollerGcs(raw) {
 
   // GCS oppgitt som Øye + Verbal + Motorisk
 
+  const it = v.toUpperCase().match(/^(IT|[1-4])\s*\+\s*(IT|[1-5])\s*\+\s*(IT|[1-6])$/);
+  if (it && it.slice(1).includes("IT")) return {gyldig:true, tekst: `GCS: E${it[1]} V${it[2]} M${it[3]} (totalskår ikke testbar)`};
   const m = v.match(/^(\d{1,2})\s*\+\s*(\d{1,2})\s*\+\s*(\d{1,2})$/);
   if (m) {
     const [e, verbal, motorisk] = m.slice(1).map(Number);
@@ -1955,15 +1957,7 @@ function formatGcsValue(raw) {
   if (!vurdering.tekst || $("gcs")?.dataset.recheckRequired === "true") {
     return "";
   }
-  const kategori = getSpedbarnValue();
-  const barneniva = $("opsixGcsLevel")?.value;
-  // Oppgi vurderingsskala i rapporten slik at delskår forstås korrekt.
-  const gcsVariant = kategori === "Nyfødt" ? " (pGCS – nyfødt)"
-    : kategori === "Spedbarn" ? " (pGCS – spedbarn)"
-    : kategori === "Barn" && barneniva === "preverbal" ? " (pGCS – preverbal)"
-    : kategori === "Barn" && barneniva === "verbal" ? " (GCS – verbal)"
-    : "";
-  return vurdering.tekst + gcsVariant;
+  return vurdering.tekst + ( $("gcs").dataset.gcsMode === "preverbal" ? " (pGCS – under 5 år)" : "");
 }
 
 /* ======================================================
@@ -2082,8 +2076,23 @@ function formaterRapportForNettbrett(tekst) {
   });
 });
 
+let autoAnestesilege = false;
+function syncAnestesilege() {
+  const doctor = document.querySelector('input[name="followNeed"][value="Anestesilege"]');
+  if (!doctor) return;
+  const required = [...document.querySelectorAll('.specChoice:checked')].some(el => ['ECMO','IABP','IMPELLA','NO'].includes(el.dataset.spec.toUpperCase()));
+  if (required) {
+    if (!doctor.checked) { doctor.checked = true; autoAnestesilege = true; }
+  } else if (autoAnestesilege) {
+    doctor.checked = false;
+    autoAnestesilege = false;
+  }
+  doctor.disabled = required;
+  doctor.closest('label').title = required ? 'Automatisk valgt ved spesialtransport' : '';
+}
 function lagRapport() {
   syncSpecMirrors();
+  syncAnestesilege();
   updateTitle();
   oppdaterAkuttTilgangerVisning();
   oppdaterAkuttUtstyrVisning();
@@ -2339,30 +2348,33 @@ function addFullDoctors(lines) {
     lines.push("Mottakende lege: " + (mn && mt ? mn + " - " + mt : mn || mt));
   }
 }
+function resetCopyStatus() {
+  copyVersion++;
+  const button = $("copyBtn");
+  button.classList.remove("opsix-copied");
+  button.querySelector("span").textContent = "Kopier rapport";
+  copyMsg.textContent = "";
+  copyMsg.classList.remove("show");
+}
+for (const event of ["click", "input", "change"]) {
+  document.addEventListener(event, e => {
+    if (!e.target.closest("#copyBtn")) resetCopyStatus();
+  }, true);
+}
 async function kopierRapport() {
-  const tekst = formaterRapportForNettbrett(rapport.value);
-  const requestVersion = ++copyVersion;
-  clearTimeout(copyTimer);
+  resetCopyStatus();
+  const requestVersion = copyVersion;
   try {
-    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-      throw new Error("Utklippstavle ikke tilgjengelig");
-    }
-    await navigator.clipboard.writeText(tekst);
-
-    // En fullført kopiering fra før tømming skal ikke vise ny status.
+    await navigator.clipboard.writeText(formaterRapportForNettbrett(rapport.value));
     if (requestVersion !== copyVersion) return;
-
-    // Vis bare suksess når kopieringen lykkes
+    $("copyBtn").classList.add("opsix-copied");
+    $("copyBtn").querySelector("span").textContent = "Rapport kopiert";
     copyMsg.textContent = "Rapport kopiert";
   } catch (error) {
     if (requestVersion !== copyVersion) return;
-    console.warn("Kopiering mislyktes:", error);
     copyMsg.textContent = "Kunne ikke kopiere. Marker rapporten og kopier manuelt.";
+    copyMsg.classList.add("show");
   }
-  copyMsg.classList.add("show");
-  copyTimer = setTimeout(() => {
-    copyMsg.classList.remove("show");
-  }, 4000);
 }
 
 function nullstillSkjema() {
@@ -2372,11 +2384,8 @@ function nullstillSkjema() {
   opsixForrigeTransportKategori = "";
   document.body.dataset.opsixRespRecheck = "false";
   // Avslutt gammel statusvisning, også ved pågående kopiering.
-  copyVersion++;
-  clearTimeout(copyTimer);
-  copyTimer = null;
-  copyMsg.textContent = "";
-  copyMsg.classList.remove("show");
+  resetCopyStatus();
+  autoAnestesilege = false;
   beholdteFeltgrupper.clear();
   beholdteSeksjoner.clear();
   document.querySelectorAll("input").forEach(el => {
@@ -3070,48 +3079,168 @@ function buildFollowNeedLine() {
     // Referanser for formuleringene:
     // Merck Manual: Modified Glasgow Coma Scale for Infants and Children
     // RCH Melbourne: Neurological Observations / Altered Conscious State.
-    const E = [
-      ["4", "Spontant"], ["3", "Ved tiltale/lyd"],
-      ["2", "Ved smertestimulus"], ["1", "Ingen øyeåpning"]
-    ];
-    const MOTOR_VERBAL = [
-      ["6", "Følger oppfordring"], ["5", "Lokaliserer smerte"],
-      ["4", "Trekker seg unna smerte"], ["3", "Unormal fleksjon"],
-      ["2", "Unormal ekstensjon"], ["1", "Ingen respons"]
-    ];
-    const MOTOR_PREVERBAL = [
-      ["6", "Spontane, målrettede bevegelser"],
-      ["5", "Trekker seg unna berøring"],
-      ["4", "Trekker seg unna smerte"], ["3", "Unormal fleksjon"],
-      ["2", "Unormal ekstensjon"], ["1", "Ingen respons"]
-    ];
-    const VERBAL = [
-      ["5", "Orientert / aldersadekvat tale"],
-      ["4", "Forvirret"],
-      ["3", "Upassende ord"],
-      ["2", "Uforståelige lyder"],
-      ["1", "Ingen verbal respons"]
-    ];
-    const PREVERBAL = [
-      ["5", "Kurrer/pludrer, aldersadekvat lydrespons"],
-      ["4", "Irritabel gråt"],
-      ["3", "Gråt ved smertestimulus"],
-      ["2", "Stønner/jamrer ved smertestimulus"],
-      ["1", "Ingen lydrespons"]
-    ];
-    const NEWBORN = [
-      ["5", "Våken, aldersadekvate lyder/gråt"],
-      ["4", "Irritabel gråt"],
-      ["3", "Gråt ved smertestimulus"],
-      ["2", "Stønner/jamrer ved smertestimulus"],
-      ["1", "Ingen lydrespons"]
-    ];
     const definitions = {
-      adult: [E, VERBAL, MOTOR_VERBAL],
-      newborn: [E, NEWBORN, MOTOR_PREVERBAL],
-      preverbal: [E, PREVERBAL, MOTOR_PREVERBAL],
-      verbal: [E, VERBAL, MOTOR_VERBAL]
-    };
+  "adult": [
+    [
+      [
+        "4",
+        "Spontan"
+      ],
+      [
+        "3",
+        "Ved tiltale"
+      ],
+      [
+        "2",
+        "Ved smertestimulering"
+      ],
+      [
+        "1",
+        "Ingen reaksjon"
+      ],
+      [
+        "IT",
+        "Lukket av lokal årsak"
+      ]
+    ],
+    [
+      [
+        "5",
+        "Orientert"
+      ],
+      [
+        "4",
+        "Setninger/desorientert"
+      ],
+      [
+        "3",
+        "Ord, usammenhengende"
+      ],
+      [
+        "2",
+        "Uforståelige lyder"
+      ],
+      [
+        "1",
+        "Ingen reaksjon"
+      ],
+      [
+        "IT",
+        "Faktorer som forhindrer kommunikasjon"
+      ]
+    ],
+    [
+      [
+        "6",
+        "På oppfordring"
+      ],
+      [
+        "5",
+        "Lokalisering av smerte"
+      ],
+      [
+        "4",
+        "Adekvat avverge (fleksjon)"
+      ],
+      [
+        "3",
+        "Unormal fleksjonsbevegelse"
+      ],
+      [
+        "2",
+        "Ekstensjonsbevegelse"
+      ],
+      [
+        "1",
+        "Ingen reaksjon"
+      ],
+      [
+        "IT",
+        "Paralyse eller faktorer som hindrer bevegelse"
+      ]
+    ]
+  ],
+  "preverbal": [
+    [
+      [
+        "4",
+        "Spontan"
+      ],
+      [
+        "3",
+        "På oppfordring"
+      ],
+      [
+        "2",
+        "Ved smertestimulering"
+      ],
+      [
+        "1",
+        "Ingen åpning"
+      ],
+      [
+        "IT",
+        "Lukket av lokal årsak"
+      ]
+    ],
+    [
+      [
+        "5",
+        "Våken/koselyder/babling"
+      ],
+      [
+        "4",
+        "Irritabel/gråt/kan trøstes"
+      ],
+      [
+        "3",
+        "Inadekvat gråting"
+      ],
+      [
+        "2",
+        "Uforståelige lyder"
+      ],
+      [
+        "1",
+        "Ingen respons"
+      ],
+      [
+        "IT",
+        "Faktorer som forhindrer kommunikasjon"
+      ]
+    ],
+    [
+      [
+        "6",
+        "Normal spontanmotorikk/adlyder ordre"
+      ],
+      [
+        "5",
+        "Lokaliserer smerte/trekker seg unna ved berøring"
+      ],
+      [
+        "4",
+        "Fleksjon-avverge (drar til seg)"
+      ],
+      [
+        "3",
+        "Fleksorrespons (dekortikasjon)"
+      ],
+      [
+        "2",
+        "Ekstensorrespons (decerebrasjon)"
+      ],
+      [
+        "1",
+        "Ingen respons"
+      ],
+      [
+        "IT",
+        "Paralyse eller faktorer som hindrer bevegelse"
+      ]
+    ]
+  ]
+};
 
     const container = document.createElement("div");
     container.className = "opsix-gcs-controls";
@@ -3128,31 +3257,19 @@ function buildFollowNeedLine() {
     details.className = "opsix-gcs-details hidden";
     details.hidden = true;
 
-    const scaleTitle = document.createElement("p");
-    scaleTitle.className = "opsix-gcs-scale-title";
-    details.append(scaleTitle);
-
-    // Kategorien Barn kan bety alt fra en preverbal ettåring til en ungdom.
-    // Derfor må operatøren eksplisitt velge vurderingsnivå.
-    const levelLabel = document.createElement("label");
-    levelLabel.className = "opsix-gcs-label opsix-gcs-level-label";
-    levelLabel.textContent = "Vurdering etter språk-/utviklingsnivå";
-    const levelSelect = document.createElement("select");
-    levelSelect.id = "opsixGcsLevel";
-    levelSelect.className = "opsix-gcs-select";
-    levelSelect.setAttribute("aria-label", "Velg GCS-vurdering for barn");
-    for (const [value, label] of [
-      ["", "Velg vurdering"],
-      ["preverbal", "Preverbal / ikke aldersadekvat tale"],
-      ["verbal", "Verbal / aldersadekvat tale"]
-    ]) {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = label;
-      levelSelect.append(option);
-    }
-    levelLabel.append(levelSelect);
-    details.append(levelLabel);
+    const ageSwitch = document.createElement("div");
+    ageSwitch.className = "opsix-gcs-age-switch";
+    ageSwitch.setAttribute("role", "group");
+    ageSwitch.setAttribute("aria-label", "GCS aldersgruppe");
+    const ageButtons = [["preverbal", "Under 5 år"], ["adult", "Fra 5 år"]].map(([value, text]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.dataset.mode = value;
+      ageSwitch.append(button);
+      return button;
+    });
+    details.append(ageSwitch);
 
     const headings = ["Øyeåpning (E)", "Verbal respons (V)", "Motorisk respons (M)"];
     const selects = headings.map((heading, i) => {
@@ -3180,7 +3297,7 @@ function buildFollowNeedLine() {
 
     const currentCategory = () => getSpedbarnValue() || "Nei";
     let previousCategory = currentCategory();
-    let previousLevel = "";
+    let selectedMode = ["Nyfødt", "Spedbarn"].includes(previousCategory) ? "preverbal" : "adult";
 
     function markForRecheck() {
       if (!clean(field.value)) return;
@@ -3199,13 +3316,6 @@ function buildFollowNeedLine() {
       refreshWarning();
     }
 
-    function mode() {
-      const category = currentCategory();
-      if (category === "Nyfødt") return "newborn";
-      if (category === "Spedbarn") return "preverbal";
-      if (category === "Barn") return levelSelect.value;
-      return "adult";
-    }
     function fillSelect(select, options) {
       select.replaceChildren();
       const empty = document.createElement("option");
@@ -3220,55 +3330,39 @@ function buildFollowNeedLine() {
       }
     }
     function refreshDescriptions() {
-      const category = currentCategory();
-      const selectedMode = mode();
-      const isChild = category === "Barn";
-      levelLabel.hidden = !isChild;
-      levelLabel.classList.toggle("hidden", !isChild);
-      scaleTitle.textContent = category === "Nyfødt" ? "Pediatrisk GCS – nyfødt" :
-        category === "Spedbarn" ? "Pediatrisk GCS – spedbarn" :
-        isChild ? "GCS – barn (velg utviklingsnivå)" : "GCS – voksen";
-      const currentDefinitions = definitions[selectedMode] || definitions.adult;
-      selects.forEach((select, index) => {
-        fillSelect(select, currentDefinitions[index]);
-        // Barn: velg utviklingsnivå før E/V/M kan registreres.
-        select.disabled = isChild && !selectedMode;
-      });
-      note.textContent = category === "Nyfødt"
-        ? "Nyfødte, særlig premature: vurder beskrivelsene med klinisk skjønn og etter lokal prosedyre."
-        : isChild
-          ? "Velg vurderingsnivå etter faktisk språk-/utviklingsnivå, ikke alder alene."
-          : "";
-      note.hidden = !note.textContent;
+      field.dataset.gcsMode = selectedMode;
+      ageButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === selectedMode)));
+      selects.forEach((select, index) => fillSelect(select, definitions[selectedMode][index]));
+      note.textContent = "IT = ikke testbar. Ingen numerisk totalskår ved IT.";
       refreshWarning();
     }
-    function resetSelections() {
-      selects.forEach(select => { select.value = ""; });
-    }
+    function resetSelections() { selects.forEach(select => { select.value = ""; }); }
     function categoryChanged() {
       const category = currentCategory();
       if (category === previousCategory) return;
       previousCategory = category;
-      previousLevel = "";
-      levelSelect.value = "";
-      markForRecheck();
-      refreshDescriptions();
-      // Behold eventuell eksisterende totalskår, men aldri gamle delvalg.
+      const next = ["Nyfødt", "Spedbarn"].includes(category) ? "preverbal" : category === "Barn" ? selectedMode : "adult";
+      if (next !== selectedMode) { markForRecheck(); selectedMode = next; refreshDescriptions(); }
       lagRapport();
     }
     window.opsixGcsCategoryChanged = categoryChanged;
-    levelSelect.addEventListener("change", () => {
-      if (currentCategory() !== "Barn") return;
-      if (levelSelect.value !== previousLevel) {
-        markForRecheck();
-        previousLevel = levelSelect.value;
-      }
+    ageButtons.forEach(button => button.addEventListener("click", () => {
+      if (selectedMode === button.dataset.mode) return;
+      markForRecheck();
+      selectedMode = button.dataset.mode;
       refreshDescriptions();
       lagRapport();
+    }));
+    document.addEventListener("opsix:reset", () => {
+      selectedMode = "adult";
+      previousCategory = "Nei";
+      field.dataset.recheckRequired = "false";
+      refreshDescriptions();
+      refreshWarning();
     });
     selects.forEach(select => select.addEventListener("change", () => {
       const values = selects.map(s => s.value);
-      if (!values.every(Boolean) || (currentCategory() === "Barn" && !levelSelect.value)) return;
+      if (!values.every(Boolean)) { markForRecheck(); lagRapport(); return; }
       field.value = values.join("+");
       confirmRecheck();
       field.dispatchEvent(new Event("input", { bubbles: true }));
@@ -3293,7 +3387,7 @@ function buildFollowNeedLine() {
       details.hidden = !nowOpen;
       toggle.setAttribute("aria-expanded", String(nowOpen));
       toggle.textContent = nowOpen ? "Lukk" : "E / V / M";
-      if (nowOpen && currentCategory() === "Barn" && !levelSelect.value) levelSelect.focus();
+      if (nowOpen) ageButtons.find(button => button.dataset.mode === selectedMode)?.focus();
     });
 
     const row = wrapper.closest(".opsix-vitals-secondary");
