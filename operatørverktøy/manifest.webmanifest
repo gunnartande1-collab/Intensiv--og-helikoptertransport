@@ -1,3 +1,4 @@
+
 {
   "id": "/operatørverktøy/",
   "name": "OPSIX Operatørverktøy",
@@ -10,12 +11,12 @@
   "theme_color": "#071426",
   "icons": [
     {
-      "src": "opsix-x-192.png",
+      "src": "/assets/opsix-x-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "opsix-x-512.png",
+      "src": "/assets/opsix-x-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

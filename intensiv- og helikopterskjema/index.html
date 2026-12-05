@@ -1,15 +1,21 @@
 <!doctype html>
 <html lang="no">
 
-  <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
-    <meta name="robots" content="noindex, nofollow, nosnippet, noarchive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Intensiv- og helikoptertransport</title>
-    <link rel="stylesheet" href="../style.css?v=20261115-1">
-  </head>
+  <meta name="robots" content="noindex, nofollow, nosnippet, noarchive">
+  <meta name="theme-color" content="#2f3136">
+
+  <title>Intensiv- og helikoptertransport | OPSIX</title>
+
+  <link rel="icon" href="/assets/opsix-x-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/opsix-x-192.png">
+
+  <link rel="stylesheet" href="./style.css?v=20261125-align-2">
+</head>
 
   <body>
 
@@ -21,22 +27,37 @@
             Intensiv- og helikoptertransport
           </h1>
 
-          <button
-            id="themeToggle"
-            class="themeToggle"
-            type="button"
-            aria-label="Bytt til dagvisning"
-            aria-pressed="false"
-            title="Bytt til dagvisning"
-          >
-            <span
-              id="themeIcon"
-              class="themeIcon"
-              aria-hidden="true"
-            >☀</span>
+          <div class="opsix-header-actions">
+            <button id="opsixDisplayButton" class="opsix-header-button" type="button"
+              aria-label="Visningsinnstillinger" title="Visningsinnstillinger"
+              aria-controls="opsixDisplayControls" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m10 3-.5 2.3a7 7 0 0 0-1.6.9L5.7 5.5l-2 3.4 1.7 1.6a7 7 0 0 0 0 2.9l-1.7 1.6 2 3.4 2.2-.7a7 7 0 0 0 1.6.9L10 21h4l.5-2.4a7 7 0 0 0 1.6-.9l2.2.7 2-3.4-1.7-1.6a7 7 0 0 0 0-2.9l1.7-1.6-2-3.4-2.2.7a7 7 0 0 0-1.6-.9L14 3z"/>
+                <circle cx="12" cy="12" r="2.8"/>
+              </svg>
+            </button>
+          </div>
 
-            <span id="themeLabel">Dag</span>
-          </button>
+          <div id="opsixDisplayControls" class="opsix-display-controls" hidden>
+            <label class="opsix-theme-picker" for="opsixThemeSelect">
+              <span class="opsix-visually-hidden">Visningsmodus</span>
+              <select id="opsixThemeSelect">
+                <option value="system" selected>Følg systemet</option>
+                <option value="day">☀ Dag</option>
+                <option value="dim">◐ Dempet</option>
+                <option value="night">☾ Natt</option>
+              </select>
+            </label>
+            <label class="opsix-theme-picker" for="opsixTextSize">
+              <span class="opsix-visually-hidden">Tekststørrelse</span>
+              <select id="opsixTextSize">
+                <option value="normal">Tekst: nettleserstandard</option>
+                <option value="large">Tekst 115 %</option>
+                <option value="extra-large">Tekst 130 %</option>
+              </select>
+            </label>
+          </div>
 
         </div>
         <div class="hasteLabel">Rekvirert hastegrad</div>
@@ -53,13 +74,13 @@
             <span class="hasteCardText">Vurdering for intervensjon. Transport så raskt som mulig.</span>
           </button>
 
-          <button type="button" class="hasteCard haste-samme" data-haste="Samme døgn (V1)">
-            <span class="hasteCardTitle">Samme døgn</span>
+          <button type="button" class="hasteCard haste-samme" data-haste="Vanlig 1">
+            <span class="hasteCardTitle">Vanlig 1</span>
             <span class="hasteCardText">Transport bør gjennomføres samme dag.</span>
           </button>
 
-          <button type="button" class="hasteCard haste-planlagt" data-haste="Planlagt transport (V2)">
-            <span class="hasteCardTitle">Planlagt</span>
+          <button type="button" class="hasteCard haste-planlagt" data-haste="Vanlig 2 (planlagt)">
+            <span class="hasteCardTitle">Vanlig 2</span>
             <span class="hasteCardText">Transport som kan planlegges frem i tid.</span>
           </button>
 
@@ -70,11 +91,6 @@
           <label class="minorTitle">Anbefalt følgebehov fra rekvirent</label>
 
           <div class="followRow">
-
-            <label class="followChip">
-              <input type="checkbox" name="followNeed" id="follow_none" value="Ikke behov">
-              <span>Ikke behov</span>
-            </label>
 
             <label class="followChip">
               <input
@@ -91,7 +107,7 @@
                 name="followNeed"
                 value="Anestesi-/intensivsykepleier"
               >
-              <span>Anestesi-/intensivsykepleier</span>
+              <span>Anestesi-/<wbr>intensivsykepleier</span>
             </label>
 
             <label class="followChip">
@@ -155,23 +171,13 @@
 
           <div class="formGroup">
 
-            <div class="section">Barn?</div>
+            <div class="section">Pasientkategori</div>
 
             <div class="smLine">
 
               <label class="medChip spedChip">
                 <input type="radio" name="spedbarn" class="spedRadio" data-value="Nei" id="spedbarn_nei">
-                <span>Nei</span>
-              </label>
-
-              <label class="medChip spedChip childTooltip" data-tooltip="0–4uker">
-                <input type="radio" name="spedbarn" class="spedRadio" data-value="Nyfødt" id="spedbarn_nyfodt">
-                <span>Nyfødt</span>
-              </label>
-
-              <label class="medChip spedChip childTooltip" data-tooltip="1mnd–1år">
-                <input type="radio" name="spedbarn" class="spedRadio" data-value="Spedbarn" id="spedbarn_spedbarn">
-                <span>Spedbarn</span>
+                <span>Voksen</span>
               </label>
 
               <label class="medChip spedChip childTooltip" data-tooltip="1–18år">
@@ -179,11 +185,21 @@
                 <span>Barn</span>
               </label>
 
+              <label class="medChip spedChip childTooltip" data-tooltip="1mnd–1år">
+                <input type="radio" name="spedbarn" class="spedRadio" data-value="Spedbarn" id="spedbarn_spedbarn">
+                <span>Spedbarn</span>
+              </label>
+
+              <label class="medChip spedChip childTooltip" data-tooltip="0–4uker">
+                <input type="radio" name="spedbarn" class="spedRadio" data-value="Nyfødt" id="spedbarn_nyfodt">
+                <span>Nyfødt</span>
+              </label>
+
             </div>
 
             <div id="spedbarnExtraWrap" class="hidden">
 
-              <label class="specLabel" data-tooltip="Gestasjonsalder">GA</label>
+              <label class="specLabel" data-tooltip="Gestasjonsalder i uker og dager">Gestasjonsalder (GA)</label>
 
               <div class="gestWrap">
 
@@ -205,9 +221,9 @@
 
               <div class="section">Transportform</div>
 
-              <div class="chipRow transportRow">
+              <div class="smLine transportRow">
 
-                <label class="medChip">
+                <label class="medChip spedChip">
                   <input
                     type="radio"
                     name="transport"
@@ -219,7 +235,12 @@
                   <span>Kuvøse</span>
                 </label>
 
-                <label class="medChip">
+                <label class="medChip spedChip hidden" id="transport_bare_label">
+                  <input type="radio" name="transport" class="chk binOpt" data-group="transport" data-value="Båre" id="transport_bare">
+                  <span>Båre</span>
+                </label>
+
+                <label class="medChip spedChip">
                   <input
                     type="radio"
                     name="transport"
@@ -231,7 +252,7 @@
                   <span>Pedimate</span>
                 </label>
 
-                <label class="medChip">
+                <label class="medChip spedChip">
                   <input
                     type="radio"
                     name="transport"
@@ -243,7 +264,7 @@
                   <span>Barn i bag</span>
                 </label>
 
-                <label class="medChip">
+                <label class="medChip spedChip">
                   <input
                     type="radio"
                     name="transport"
@@ -262,34 +283,33 @@
           </div>
 
           <div id="weightWrap">
-            <label id="vektLabel" for="vekt">Vekt (kg)</label>
-            <input
-              id="vekt"
-              type="number"
-              inputmode="decimal"
-              min="0"
-              step="0.1"
-              placeholder=""
-            >
+            <label id="vektLabel" for="vekt">Vekt</label>
+            <div class="weightInputRow">
+              <input id="vekt" type="number" inputmode="decimal" min="0" step="any">
+              <div class="weightUnits" role="group" aria-label="Vektenhet">
+                <button type="button" data-weight-unit="kg" aria-pressed="true">kg</button>
+                <button type="button" data-weight-unit="g" aria-pressed="false">gram</button>
+              </div>
+            </div>
           </div>
 
           <div id="acuteTop" class="hidden">
 
-            <label class="bigSection">Aktuelt</label>
-            <textarea id="acuteHovedproblem" class="autoGrow" placeholder="Skriv en kort rapport"></textarea>
+            <label class="bigSection" for="acuteHovedproblem">Aktuelt</label>
+            <textarea id="acuteHovedproblem" class="autoGrow"></textarea>
 
             <div class="section airwaySection">Luftveier</div>
 
             <div class="binaryRow airwayRow">
 
               <label class="binaryOpt">
-                <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="Spontan uten O2" id="acute_air_spont_uten">
-                <span>Spontan uten O2</span>
+                <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="Spontan u/O2" id="acute_air_spont_uten">
+                <span>Spontan u/O₂</span>
               </label>
 
               <label class="binaryOpt">
-                <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="Spontan med O2" id="acute_air_spont_med">
-                <span>Spontan med O2</span>
+                <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="Spontan m/O2" id="acute_air_spont_med">
+                <span>Spontan m/O₂</span>
               </label>
 
               <label class="binaryOpt">
@@ -298,9 +318,14 @@
               </label>
 
               <label class="binaryOpt">
-                <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="NIV (CPAP/BiPAP)" id="acute_air_niv">
-                <span>NIV (CPAP/BiPAP)</span>
-              </label>
+                <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="CPAP" id="acute_air_niv">
+                 <span>CPAP</span>
+               </label>
+
+               <label class="binaryOpt">
+                 <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="BiPAP" id="acute_air_bipap">
+                 <span>BiPAP</span>
+               </label>
 
               <label class="binaryOpt">
                 <input type="radio" name="acuteAirway" class="chk binOpt" data-group="acuteAirway" data-value="Intubert" id="acute_air_intubert">
@@ -337,7 +362,7 @@
                     type="text"
                     inputmode="decimal"
                   >
-                  <span>% FiO2</span>
+                  <span>% FiO₂</span>
                 </div>
 
                 <div class="unitInputWrap">
@@ -353,20 +378,19 @@
 
             </div>
 
-            <div id="acuteNivWrap" class="hidden">
-
-              <div class="inlineRow" style="margin-top:10px;">
-                <div class="unitInputWrap">
-                  <input
-                    id="acuteNivFio2"
-                    type="text"
-                    inputmode="decimal"
-                  >
-                  <span>% FiO2</span>
-                </div>
-              </div>
-
-            </div>
+             <div id="acuteNivWrap" class="hidden">
+               <div class="inlineRow" style="margin-top:10px;">
+                 <div class="unitInputWrap"><input id="acuteCpapPressure" type="text" inputmode="decimal" aria-label="CPAP-trykk i cmH2O"><span>cmH₂O</span></div>
+                 <div class="unitInputWrap"><input id="acuteNivFio2" type="text" inputmode="decimal" aria-label="CPAP FiO2 prosent"><span>% FiO₂</span></div>
+               </div>
+             </div>
+             <div id="acuteBiPAPWrap" class="hidden">
+               <div class="inlineRow" style="margin-top:10px;">
+                 <div class="unitInputWrap"><input id="acuteBiPAPIPAP" type="text" inputmode="decimal" aria-label="IPAP cmH2O" aria-description="Innåndingstrykk"><span class="pressureTooltip" data-tooltip="Innåndingstrykk">IPAP</span></div>
+                 <div class="unitInputWrap"><input id="acuteBiPAPEPAP" type="text" inputmode="decimal" aria-label="EPAP cmH2O" aria-description="Utåndingstrykk"><span class="pressureTooltip" data-tooltip="Utåndingstrykk">EPAP</span></div>
+                 <div class="unitInputWrap"><input id="acuteBiPAPFio2" type="text" inputmode="decimal" aria-label="BiPAP FiO2 prosent"><span>% FiO₂</span></div>
+               </div>
+             </div>
 
             <div id="acuteIntubWrap" class="hidden">
 
@@ -378,7 +402,7 @@
                     type="text"
                     inputmode="decimal"
                   >
-                  <span>% FiO2</span>
+                  <span>% FiO₂</span>
                 </div>
 
                 <div class="unitInputWrap">
@@ -421,7 +445,7 @@
                     <td class="toggleCell" data-toggle="acute_tr_o2">
                       <div class="toggleInner">
                         <input id="acute_tr_o2" name="acuteTrach" class="chk acuteTrachOpt" type="radio" data-name="O2 via trakeostomi">
-                        <span>O2 via trakeostomi</span>
+                        <span>O₂ via trakeostomi</span>
                       </div>
                     </td>
                   </tr>
@@ -465,7 +489,7 @@
                       type="text"
                       inputmode="decimal"
                     >
-                    <span>% FiO2</span>
+                    <span>% FiO₂</span>
                   </div>
 
                   <div class="unitInputWrap">
@@ -497,27 +521,28 @@
           <div id="fullTop" class="hidden">
 
             <div class="formGroup">
-              <label>Aktuelt</label>
-              <textarea id="hovedproblem" class="autoGrow" placeholder="Skriv en kort rapport"></textarea>
+              <label class="bigSection" for="hovedproblem">Aktuelt</label>
+              <textarea id="hovedproblem" class="autoGrow"></textarea>
 
               <label>Tidligere</label>
-              <textarea id="tidligere" class="autoGrow" placeholder="Relevant sykehistorie"></textarea>
+              <textarea id="tidligere" class="autoGrow"></textarea>
             </div>
 
             <div class="section airwaySection">Luftveier</div>
 
             <div class="binaryRow airwayRow">
-              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Spontan uten O2" id="air_spont_uten"><span>Spontan uten O2</span></label>
-              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Spontan med O2" id="air_spont_med"><span>Spontan med O2</span></label>
-              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Spontant med high flow" id="air_highflow"><span>Spontant med high flow</span></label>
-              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="NIV (CPAP/BiPAP)" id="air_niv"><span>NIV (CPAP/BiPAP)</span></label>
+              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Spontan u/O2" id="air_spont_uten"><span>Spontan u/O₂</span></label>
+              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Spontan m/O2" id="air_spont_med"><span>Spontan m/O₂</span></label>
+              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Spontant med high flow" id="air_highflow"><span>Spontant m/high flow</span></label>
+              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="CPAP" id="air_niv"><span>CPAP</span></label>
+              <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="BiPAP" id="air_bipap"><span>BiPAP</span></label>
               <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Intubert" id="air_intubert"><span>Intubert</span></label>
               <label class="binaryOpt"><input type="radio" name="airwayMain" class="chk binOpt" data-group="airwayMain" data-value="Trakeostomi" id="air_trach"><span>Trakeostomi</span></label>
             </div>
 
             <div id="spontO2Wrap" class="hidden">
               <div class="intubRow" style="margin-top:10px;">
-                <span>Antall liter O2</span>
+                <span>Antall liter O₂</span>
                 <div class="unitInputWrap">
                   <input id="spontO2Liter" type="text" inputmode="decimal" placeholder=" ">
                   <span>l/min</span>
@@ -535,7 +560,7 @@
                     type="text"
                     inputmode="decimal"
                   >
-                  <span>% FiO2</span>
+                  <span>% FiO₂</span>
                 </div>
 
                 <div class="unitInputWrap">
@@ -551,18 +576,25 @@
 
             </div>
 
-            <div id="nivWrap" class="hidden">
-              <div class="inlineRow" style="margin-top:10px;">
-                <div class="unitInputWrap">
-                  <input
-                    id="nivFio2"
-                    type="text"
-                    inputmode="decimal"
-                  >
-                  <span>% FiO2</span>
-                </div>
-              </div>
-            </div>
+             <div id="nivWrap" class="hidden">
+               <div class="inlineRow" style="margin-top:10px;">
+                 <div class="unitInputWrap">
+                   <input id="cpapPressure" type="text" inputmode="decimal" aria-label="CPAP-trykk i cmH2O">
+                   <span>cmH₂O</span>
+                 </div>
+                 <div class="unitInputWrap">
+                   <input id="nivFio2" type="text" inputmode="decimal" aria-label="CPAP FiO2 prosent">
+                   <span>% FiO₂</span>
+                 </div>
+               </div>
+             </div>
+             <div id="biPAPWrap" class="hidden">
+               <div class="inlineRow" style="margin-top:10px;">
+                 <div class="unitInputWrap"><input id="biPAPIPAP" type="text" inputmode="decimal" aria-label="IPAP cmH2O" aria-description="Innåndingstrykk"><span class="pressureTooltip" data-tooltip="Innåndingstrykk">IPAP</span></div>
+                 <div class="unitInputWrap"><input id="biPAPEPAP" type="text" inputmode="decimal" aria-label="EPAP cmH2O" aria-description="Utåndingstrykk"><span class="pressureTooltip" data-tooltip="Utåndingstrykk">EPAP</span></div>
+                 <div class="unitInputWrap"><input id="biPAPFio2" type="text" inputmode="decimal" aria-label="BiPAP FiO2 prosent"><span>% FiO₂</span></div>
+               </div>
+             </div>
 
             <div id="intubWrap" class="hidden">
 
@@ -573,7 +605,7 @@
                     type="text"
                     inputmode="decimal"
                   >
-                  <span>% FiO2</span>
+                  <span>% FiO₂</span>
                 </div>
 
                 <div class="unitInputWrap">
@@ -621,7 +653,7 @@
                     type="radio"
                     data-name="O2 via trakeostomi"
                   >
-                  <span>O2 via trakeostomi</span>
+                  <span>O₂ via trakeostomi</span>
                 </label>
 
                 <label class="medChip">
@@ -664,7 +696,7 @@
                       type="text"
                       inputmode="decimal"
                     >
-                    <span>% FiO2</span>
+                    <span>% FiO₂</span>
                   </div>
 
                   <div class="unitInputWrap">
@@ -692,30 +724,25 @@
             </div>
 
             <div class="section vpTitle">Vitalparametre</div>
-            <div class="inlineVitals">
-              <div class="vpField"><span>RF</span><input id="rf" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></div>
-              <div class="vpField"><span>SpO2</span><input id="spo2" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></div>
-              <div class="vpField"><span>Puls</span><input id="puls" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></div>
-              <div class="btWrap"><div class="btMini"><span>SYS</span><input id="btSys" maxlength="3" inputmode="numeric"></div><div class="btSlash">/</div><div class="btMini"><span>DIA</span><input id="btDia" maxlength="3" inputmode="numeric"></div><div class="vpField"><span>MAP</span><input id="map" maxlength="3" inputmode="numeric"></div></div>
-              <div class="vpField"><span>Tmp</span><input id="temp" type="text" maxlength="4" autocomplete="off"></div>
-
-              <div class="vpField vpGcsField">
-
-                <span
-                  title="GCS: Skriv totalskår 3–15 eller tast tre siffer for Øye + Verbal + Motorisk. Eksempel: 456 blir 4+5+6."
-                >
-                  GCS
-                </span>
-
-                <input
-                  id="gcs"
-                  type="text"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  aria-label="GCS. Skriv totalskår 3 til 15 eller tre siffer for øye, verbal og motorisk respons."
-                  title="Skriv 15 direkte, eller tast 456 for 4+5+6."
-                >
-
+            <div class="inlineVitals" aria-label="Vitalparametre">
+              <div class="opsix-vitals-row opsix-vitals-primary">
+                <div class="vpField"><span>RF</span><input id="rf" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+                <div class="vpField"><span>SpO₂</span><input id="spo2" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+                <div class="vpField"><span>Puls</span><input id="puls" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+                <div class="btWrap" aria-label="Blodtrykk">
+                  <div class="btMini"><span>SYS</span><input id="btSys" maxlength="3" inputmode="numeric" aria-label="Systolisk blodtrykk"></div>
+                  <div class="btSlash" aria-hidden="true">/</div>
+                  <div class="btMini"><span>DIA</span><input id="btDia" maxlength="3" inputmode="numeric" aria-label="Diastolisk blodtrykk"></div>
+                </div>
+              </div>
+              <div class="opsix-vitals-row opsix-vitals-secondary">
+                <div class="vpField"><span>MAP</span><input id="map" maxlength="3" inputmode="numeric"></div>
+                <div class="vpField"><span>Tmp</span><input id="temp" type="text" maxlength="4" autocomplete="off"></div>
+                <div class="vpField vpGcsField">
+                  <span title="GCS: totalskår 3–15 eller tre siffer for øye, verbal og motorisk respons">GCS</span>
+                  <input id="gcs" type="text" inputmode="numeric" autocomplete="off"
+                    aria-label="GCS. Totalskår 3 til 15 eller tre siffer for øye, verbal og motorisk respons.">
+                </div>
               </div>
             </div>
           </div> <!-- fullTop -->
@@ -751,7 +778,7 @@
           </div>
 
           <div class="medGroup">
-            <div class="medGroupTitle">Andre medikamenter / infusjoner</div>
+            <div class="medGroupTitle">Andre medikamenter</div>
 
             <div class="chipRow medicationOtherRow">
               <label class="medChip">
@@ -770,13 +797,28 @@
               </label>
 
               <label class="medChip">
-                <input type="checkbox" name="medicationOther" value="Blod">
-                <span>Blod</span>
+                <input type="checkbox" name="medicationOther" value="Glukose">
+                <span>Glukose</span>
               </label>
 
-              <label class="medChip">
+              <label class="medChip" title="Røde blodceller, plasma, trombocytter og koagulasjonsfaktorer">
+                <input type="checkbox" name="medicationOther" value="Fullblod">
+                <span>Fullblod</span>
+              </label>
+
+              <label class="medChip" title="Røde blodceller">
+                <input type="checkbox" name="medicationOther" value="SAG">
+                <span>SAG</span>
+              </label>
+
+              <label class="medChip" title="Koagulasjonsfaktorer og plasmaproteiner">
                 <input type="checkbox" name="medicationOther" value="Plasma">
                 <span>Plasma</span>
+              </label>
+
+              <label class="medChip" title="Blodplater">
+                <input type="checkbox" name="medicationOther" value="Trombocyttkonsentrat">
+                <span>Trombocyttkonsentrat</span>
               </label>
             </div>
 
@@ -796,36 +838,40 @@
                   <span>Ingen tilganger</span>
                 </label>
 
-                <label class="medChip">
-                  <input id="til_cvk" class="chk til" type="checkbox" data-name="CVK">
-                  <span>CVK</span>
-                </label>
+                <div class="equipmentPair">
+                  <label class="medChip">
+                    <input id="til_cvk" class="chk til" type="checkbox" data-name="CVK">
+                    <span>CVK</span>
+                  </label>
 
-                <div id="cvkWrap" class="hidden">
-                  <select id="cvkLumen" class="pvkSelect">
-                    <option value="">Lumen</option>
-                    <option value="1 lumen">1 lumen</option>
-                    <option value="2 lumen">2 lumen</option>
-                    <option value="3 lumen">3 lumen</option>
-                    <option value="4 lumen">4 lumen</option>
-                    <option value="5 lumen">5 lumen</option>
-                  </select>
+                  <div id="cvkWrap" class="hidden">
+                    <select id="cvkLumen" class="pvkSelect" aria-label="Antall lumen for CVK">
+                      <option value="">Lumen</option>
+                      <option value="1 lumen">1 lumen</option>
+                      <option value="2 lumen">2 lumen</option>
+                      <option value="3 lumen">3 lumen</option>
+                      <option value="4 lumen">4 lumen</option>
+                      <option value="5 lumen">5 lumen</option>
+                    </select>
+                  </div>
                 </div>
 
-                <label class="medChip">
-                  <input id="til_pvk" class="chk til" type="checkbox" data-name="PVK">
-                  <span>PVK</span>
-                </label>
+                <div class="equipmentPair">
+                  <label class="medChip">
+                    <input id="til_pvk" class="chk til" type="checkbox" data-name="PVK">
+                    <span>PVK</span>
+                  </label>
 
-                <div id="pvkWrap" class="hidden">
-                  <select id="pvkAntall" class="pvkSelect">
-                    <option value="">Antall</option>
-                    <option value="1">1 stk</option>
-                    <option value="2">2 stk</option>
-                    <option value="3">3 stk</option>
-                    <option value="4">4 stk</option>
-                    <option value="5">5 stk</option>
-                  </select>
+                  <div id="pvkWrap" class="hidden">
+                    <select id="pvkAntall" class="pvkSelect" aria-label="Antall PVK">
+                      <option value="">Antall</option>
+                      <option value="1">1 stk</option>
+                      <option value="2">2 stk</option>
+                      <option value="3">3 stk</option>
+                      <option value="4">4 stk</option>
+                      <option value="5">5 stk</option>
+                    </select>
+                  </div>
                 </div>
 
               </div>
@@ -852,17 +898,7 @@
                     <span>Ingen utstyr</span>
                   </label>
 
-                  <label class="medChip akuttSkjulUtstyr">
-                    <input id="utst_arterie" class="chk dren" type="checkbox" data-name="Arteriekran">
-                    <span>Arteriekran</span>
-                  </label>
-
-                  <label class="medChip akuttSkjulUtstyr">
-                    <input id="dren_thorax" class="chk dren" type="checkbox" data-name="Thoraxdren">
-                    <span>Thoraxdren</span>
-                  </label>
-
-                  <div class="pumpRow">
+                  <div class="pumpRow equipmentPair">
                     <label class="medChip">
                       <input
                         id="utst_pumper"
@@ -873,7 +909,7 @@
                       <span>Sprøytepumper</span>
                     </label>
 
-                    <select id="utstPumpeAntall" class="inlineSelect hidden">
+                    <select id="utstPumpeAntall" class="inlineSelect hidden" aria-label="Antall sprøytepumper">
                       <option value="">Antall</option>
                       <option>1</option>
                       <option>2</option>
@@ -887,6 +923,27 @@
                       <option>10</option>
                     </select>
                   </div>
+
+                  <label class="medChip akuttSkjulUtstyr">
+                    <input id="utst_arterie" class="chk dren" type="checkbox" data-name="Arteriekran">
+                    <span>Arteriekran</span>
+                  </label>
+
+                  <label class="medChip akuttSkjulUtstyr">
+                    <input id="dren_thorax" class="chk dren" type="checkbox" data-name="Thoraxdren">
+                    <span>Thoraxdren</span>
+                  </label>
+
+                  <label class="medChip akuttSkjulUtstyr">
+                    <input id="utst_ventrikkelsonde" class="chk dren" type="checkbox" data-name="Ventrikkelsonde">
+                    <span>Ventrikkelsonde</span>
+                  </label>
+
+                  <label class="medChip akuttSkjulUtstyr">
+                    <input id="utst_urinkateter" class="chk dren" type="checkbox" data-name="Urinkateter">
+                    <span>Urinkateter</span>
+                  </label>
+
 
                 </div> <!-- chipRow -->
 
@@ -1009,6 +1066,11 @@
                 <input id="hlrMinusDato" placeholder="Dato">
               </div>
 
+               <div id="opsixRespRecheck" class="hidden opsix-recheck-row" role="status">
+                 <span>Respiratorstatus må bekreftes på nytt etter endret luftveisstatus.</span>
+                 <button id="opsixRespConfirm" type="button">Bekreft respiratorstatus</button>
+               </div>
+
               <div id="respMinusTextWrap" class="hidden doctorRow">
                 <input id="respMinusLege" placeholder="Lege respirator -">
                 <input id="respMinusDato" placeholder="Dato">
@@ -1102,7 +1164,7 @@
             <div class="versionInfo">
               <span class="versionNumber">
                 Versjon
-                <span id="currentVersion" data-version="v.1.0.1">1.0.1</span>
+                <span id="currentVersion">Ukjent</span>
               </span>
 
               <button
@@ -1129,7 +1191,7 @@
       </div>
 
       <footer class="opsix-footer">
-        © 2026 OPSIX™ · Utviklet av Gunnar Tande
+        © 2026 OPSIX · Utviklet av Gunnar Tande
       </footer>
 
     </div>
@@ -1185,11 +1247,11 @@
         >
           Lukk
         </button>
-
+ 
       </div>
 
     </dialog>
 
-    <script src="../script.js?v=20261115-1"></script>
+    <script src="./script.js?v=20261125-align-2"></script>
   </body>
 </html>
