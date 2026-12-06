@@ -2799,9 +2799,7 @@ function buildFollowNeedLine() {
       }
     }
 
-    async function loadVersionHistory() {
-      
-    async function loadVersionHistory() {
+      async function loadVersionHistory() {
       if (releasesLoaded || releasesLoading) return;
 
       releasesLoading = true;
