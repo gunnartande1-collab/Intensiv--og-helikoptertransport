@@ -1,0 +1,27 @@
+
+name: OPSIX - Deploy intensiv release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  deploy:
+    if: >-
+      startsWith(github.event.release.tag_name, 'intensiv-v') &&
+      github.event.release.prerelease == false
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Trigger Cloudflare Pages deployment
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            --output /dev/null \
+            --request POST "$DEPLOY_HOOK"

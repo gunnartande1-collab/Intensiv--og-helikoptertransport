@@ -97,9 +97,56 @@ try {
   fs.writeFileSync(htmlPath, originalHtml);
 }
 
-/* Ferdig */
 
-console.log('');
-console.log('OPSIX: Bygging fullført.');
-console.log('OPSIX: ' + publicFiles.length + ' filer klare.');
-console.log('OPSIX: Publiseringsmappe: dist/');
+/* Generer intensivskjemaets versjonshistorikk */
+
+execFileSync(
+  process.execPath,
+  [path.join(root, 'intensiv/generate-releases.cjs')],
+  {
+    cwd: root,
+    stdio: 'inherit'
+  }
+);
+
+
+/* Generer intensivskjemaets versjonshistorikk */
+
+execFileSync(
+  process.execPath,
+  [path.join(root, 'intensiv/generate-releases.cjs')],
+  {
+    cwd: root,
+    stdio: 'inherit'
+  }
+);
+
+/* Generer intensivskjemaets versjonshistorikk */
+
+execFileSync(
+  process.execPath,
+  [path.join(root, 'intensiv/generate-releases.cjs')],
+  {
+    cwd: root,
+    stdio: 'inherit'
+  }
+);
+
+
+/*Generer intensivskjemaets versjonshistorikk */
+
+execFileSync(
+   process.execPath,
+   [path.join(root, 'intensiv/generate-releases.cjs')],
+     {
+    cwd: root,
+    stdio: 'inherit'
+  }
+);
+
+/* Ferdog*/
+
+console.log(``);
+console.log(`OPSIX: Bygning fullført.`);
+console.log(`OPSIX: ` + (publicFiles.length + 1) + ` filer klare.`);
+console.log(`OPSIX: Publiseringsmappe: dist/`);

@@ -13,3 +13,8 @@
   Cross-Origin-Embedder-Policy: require-corp
   X-Robots-Tag: noindex, nofollow, nosnippet, noarchive
   X-XSS-Protection: 0
+
+# OPSIX - Intensiv versjonshistorikk
+
+/intensiv/releases.json
+  Cache-Control: no-cache, must-revalidate

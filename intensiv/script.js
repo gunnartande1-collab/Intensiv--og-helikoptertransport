@@ -2800,41 +2800,62 @@ function buildFollowNeedLine() {
     }
 
     async function loadVersionHistory() {
+      
+    async function loadVersionHistory() {
       if (releasesLoaded || releasesLoading) return;
 
-      const owner = encodeURIComponent(GITHUB_OWNER);
-      const repo = encodeURIComponent(GITHUB_REPO);
-      const apiUrl = "https://api.github.com/repos/" + owner + "/" + repo + "/releases?per_page=" + MAX_RELEASES;
       releasesLoading = true;
-      setStatus("Henter versjonshistorikk fra GitHub…");
+      setStatus("Henter versjonshistorikk…");
 
       const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 3500);
+      const timeout = window.setTimeout(
+        () => controller.abort(),
+        3500
+      );
+
       try {
-        const response = await fetch(apiUrl, {
-          headers: { Accept: "application/vnd.github+json" },
+        const response = await fetch("./releases.json", {
+          cache: "no-cache",
+          credentials: "same-origin",
+          redirect: "error",
           signal: controller.signal
         });
+
         if (!response.ok) {
-          throw new Error("GitHub svarte med status " + response.status);
+          throw new Error(
+            "OPSIX svarte med status " + response.status
+          );
         }
+
         const releases = await response.json();
-        if (!Array.isArray(releases)) {
-          throw new Error("Ugyldig svar fra GitHub");
+
+        if (!Array.isArray(releases) || releases.length === 0) {
+          throw new Error("Ugyldig versjonshistorikk");
         }
+
         renderVersionHistory(releases);
         releasesLoaded = true;
+
       } catch (error) {
-        console.warn("Kunne ikke hente versjonshistorikk fra GitHub:", error);
-        renderVersionHistory(SAVED_RELEASES);
-        list.prepend(createElement("p", "versionHistoryStatus",
-          "Viser lagret versjonshistorikk fra 15. november 2026. GitHub kunne ikke nås."
-        ));
+
+        console.warn(
+          "Kunne ikke hente versjonshistorikk:",
+          error
+        );
+
+        setStatus(
+          "Versjonshistorikken er midlertidig utilgjengelig. " +
+          "Lukk vinduet og prøv igjen."
+        );
+
       } finally {
+
         window.clearTimeout(timeout);
         releasesLoading = false;
+
       }
     }
+
 
     /* ================================================
        ÅPNE OG LUKKE POPUP
