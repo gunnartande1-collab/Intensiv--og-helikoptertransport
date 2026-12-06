@@ -84,12 +84,10 @@ async function generateReleases() {
       !release.draft &&
       !release.prerelease &&
       release.published_at &&
-     
-      (
-        /^intensiv-v\d+\.\d+\.\d+$/.test(release.tag_name) ||
-        ['v.1.0.0', 'v.1.0.1', 'v.1.1.0'].includes(release.tag_name)
+      /^intensiv-v\d+\.\d+\.\d+$/.test(
+        release.tag_name
       )
-
+    )
 
     .map(release => ({
       tag_name: release.tag_name,
