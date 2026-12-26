@@ -36,7 +36,24 @@ const publicFiles = [
   'operatørverktøy/index.html',
   'operatørverktøy/klokker.css',
   'operatørverktøy/klokker.js',
-  'operatørverktøy/manifest.webmanifest'
+  'operatørverktøy/manifest.webmanifest',
+
+  
+  'dutytid/index.html',
+  'dutytid/style.css',
+  'dutytid/app.js',
+  'dutytid/regler.js',
+  'dutytid/historikk.js',
+  'dutytid/varsler.js',
+  'dutytid/tid.js',
+  'dutytid/manifest.json',
+  'dutytid/sw.js',
+
+  'dutytid/icons/opsix-logo.png',
+  'dutytid/icons/apple-touch-icon.png',
+  'dutytid/icons/icon-192.png',
+  'dutytid/icons/icon-512.png',
+  'dutytid/icons/icon-maskable.png'
 ];
 
 /* Kontroller at alle nødvendige filer finnes */
