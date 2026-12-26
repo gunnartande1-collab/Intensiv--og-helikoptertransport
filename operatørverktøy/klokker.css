@@ -625,3 +625,57 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
 .events-table th,.events-table td {padding:5px 3px;text-align:center;border-bottom:1px solid var(--border);}
 .floating-clocks .pane#stoppeklokke .events-panel {grid-column:1 / -1;}
 .floating-clocks .pane#stoppeklokke {min-height:0;}
+
+
+/* OPSIX V1.2.1 TEST â€“ stÃ¸rre ikoner og justerbar klokkebredde */
+.floating-clocks .tool > .tabs {
+  container-type: inline-size;
+  grid-template-columns: var(--clock-track, minmax(0,1.75fr)) repeat(var(--visible-tools,5),minmax(0,1fr));
+}
+.floating-clocks .tabs > .tab {
+  min-height: clamp(62px, 9cqw, 91px);
+  grid-template-rows: minmax(27px,1fr) auto minmax(0,auto);
+  padding: 4px 2px;
+  font-size: clamp(9px,1.4cqw,12px);
+}
+.floating-clocks .tab-symbol {
+  height: clamp(26px,4.5cqw,39px);
+  font-size: clamp(25px,4.2cqw,37px);
+}
+.floating-clocks .tab-symbol svg,
+.floating-clocks [data-tab="stoppeklokke"] .tab-symbol svg {
+  display: block;
+  width: clamp(25px,4.3cqw,37px);
+  height: clamp(25px,4.3cqw,37px);
+  max-width: 100%;
+}
+.floating-clocks .floating-clock { position:relative; padding-right:10px; }
+.floating-clocks .clock-width-handle {
+  position:absolute; inset-block:7px; right:0;
+  width:10px; border-right:3px solid transparent; border-radius:4px;
+  cursor:col-resize; touch-action:none;
+}
+.floating-clocks .clock-width-handle:hover,
+.floating-clocks .clock-width-handle:focus-visible {
+  border-right-color:#a5d5ff; background:#6e9fcd33;
+  outline:none;
+}
+.floating-clocks .tool > .tabs.is-resizing-clock { user-select:none; }
+@media(max-width:620px) {
+ .floating-clocks .tool > .tabs {
+   grid-template-columns:var(--clock-track,minmax(0,1.75fr)) repeat(var(--visible-tools,5),minmax(0,1fr));
+ }
+ .floating-clocks .tabs > .tab {font-size:clamp(8px,1.8cqw,11px);}
+ .floating-clocks .tab-symbol {font-size:clamp(24px,4.5cqw,34px);}
+ .floating-clocks .tab-symbol svg,
+ .floating-clocks [data-tab="stoppeklokke"] .tab-symbol svg {width:clamp(24px,4.5cqw,34px);height:clamp(24px,4.5cqw,34px);}
+}
+
+/* Bakgrunnsvinduet er fortsatt Ã¥pent for sikker drift; oppstartskortet komprimeres mens PiP kjÃ¸rer. */
+.startup.startup-running {max-width:680px;margin-top:12px;padding:13px 17px;}
+.startup.startup-running .startup-brand {margin-bottom:10px;}
+.startup.startup-running .startup-brand h1 {font-size:18px;}
+.startup.startup-running .startup-group,
+.startup.startup-running .startup-help,
+.startup.startup-running .startup-launch {display:none;}
+.startup.startup-running::after {content:'Flytende knapperekke er aktiv. Bruk Â«Endre oppsettÂ» for Ã¥ justere valg.';display:block;color:#b8d7ee;font-size:12px;}

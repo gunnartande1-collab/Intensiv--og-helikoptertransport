@@ -78,6 +78,63 @@ const floatingTime = $('floatingTime');
 
 const floatingDate = $('floatingDate');
 
+// Endre bredden på klokken uten å endre hele Picture-in-Picture-vinduet.
+const clockWidthHandle = $('clockWidthHandle');
+const floatingTabs = tool.querySelector('.tabs');
+let customClockWidth = null;
+try {
+  const stored = Number(localStorage.getItem('opsix-clock-width-v121'));
+  if (Number.isFinite(stored) && stored >= 100) customClockWidth = stored;
+} catch {}
+function applyClockWidth() {
+  if (!floatingWindow || !customClockWidth) return;
+  const total = floatingTabs.clientWidth;
+  if (!total) return;
+  const upper = Math.max(100, Math.floor(total * .42));
+  const width = Math.min(Math.max(100, customClockWidth), upper);
+  floatingTabs.style.setProperty('--clock-track', `minmax(0,${width}px)`);
+  fitFloatingClock();
+}
+function setClockWidth(value, persist=true) {
+  customClockWidth = Math.max(100, Math.round(value));
+  applyClockWidth();
+  if (persist) try {localStorage.setItem('opsix-clock-width-v121', String(customClockWidth));} catch {}
+}
+let clockDrag = null;
+clockWidthHandle.addEventListener('pointerdown', event => {
+  if (!floatingWindow) return;
+  event.preventDefault();
+  clockDrag={x:event.clientX, width:$('floatingClock').getBoundingClientRect().width};
+  clockWidthHandle.setPointerCapture(event.pointerId);
+  floatingTabs.classList.add('is-resizing-clock');
+});
+clockWidthHandle.addEventListener('pointermove', event => {
+  if (!clockDrag) return;
+  setClockWidth(clockDrag.width + event.clientX - clockDrag.x, false);
+});
+function finishClockDrag() {
+  if (!clockDrag) return;
+  clockDrag=null;
+  floatingTabs.classList.remove('is-resizing-clock');
+  if(customClockWidth) try {localStorage.setItem('opsix-clock-width-v121',String(customClockWidth));} catch {}
+}
+clockWidthHandle.addEventListener('pointerup', finishClockDrag);
+clockWidthHandle.addEventListener('pointercancel', finishClockDrag);
+clockWidthHandle.addEventListener('lostpointercapture', finishClockDrag);
+clockWidthHandle.addEventListener('keydown', event=>{
+  if(!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const width=$('floatingClock').getBoundingClientRect().width;
+  setClockWidth(width+(event.key==='ArrowRight'?16:-16));
+});
+clockWidthHandle.addEventListener('dblclick',()=>{
+  customClockWidth=null;
+  floatingTabs.style.removeProperty('--clock-track');
+  try {localStorage.removeItem('opsix-clock-width-v121');}catch{}
+  fitFloatingClock();
+});
+
+
 const osloTime = new Intl.DateTimeFormat('nb-NO', {
 
  timeZone:'Europe/Oslo', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
@@ -437,6 +494,7 @@ floatingLaunch.addEventListener('click', async () => {
      if (tool.ownerDocument !== popupDocument) return;
 
      tool.classList.remove('floating-expanded', 'floating-panel-above');
+     floatingTabs.style.removeProperty('--clock-track');
 
      toolHome.insertBefore(tool, toolNext);
 
@@ -445,6 +503,7 @@ floatingLaunch.addEventListener('click', async () => {
      $('floatingClock').hidden = true;
 
      floatingNotice.hidden = true;
+     document.getElementById('startupShell').classList.remove('startup-running');
 
      tab(lastTool);
 
@@ -468,15 +527,23 @@ floatingLaunch.addEventListener('click', async () => {
 
    popupDocument.body.append(tool);
 
+   applyClockWidth();
+
    displayedSecond = undefined;
 
    renderFloatingClock(Date.now());
 
    floatingNotice.hidden = false;
+   // Edge tillater ikke at en nettside minimerer et vanlig PWA-vindu.
+   // Vis derfor en enkel bakgrunnsstatus og gi PiP-vinduet fokus når mulig.
+   document.getElementById('startupShell').classList.add('startup-running');
+   try { popup.focus(); } catch {}
 
    if (popup.ResizeObserver) {
 
      floatingLayoutObserver = new popup.ResizeObserver(() => {
+
+       applyClockWidth();
 
        fitFloatingClock();
 
@@ -509,7 +576,10 @@ floatingLaunch.addEventListener('click', async () => {
 
 });
 
-$('returnFloating').addEventListener('click', () => floatingWindow?.close());
+$('editFloatingSetup').addEventListener('click', () => {
+  document.getElementById('startupShell').classList.toggle('startup-running');
+});
+$('returnFloating').addEventListener('click' , () => floatingWindow?.close());
 
 function syncFloatingAppearance() {
 

@@ -12,14 +12,14 @@
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261226-2">
-    <script src="klokker.js?v=20261226-2" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261226-3">
+    <script src="klokker.js?v=20261226-3" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
       <div class="startup-brand"><span class="startup-x">✕</span><div><h1 id="startupTitle">OPSIX Operatørverktøy</h1><p>Velg rolle og verktøy før oppstart</p></div></div>
       <fieldset class="startup-group"><legend>Rolle</legend>
-        <div class="role-options"><label><input type="radio" name="opsixRole" value="lak" checked><span>🚁 LAK</span></label><label><input type="radio" name="opsixRole" value="operator"><span>🎧 Operatør</span></label></div>
+        <div class="role-options"><label><input type="radio" name="opsixRole" value="lak" checked><span>LAK</span></label><label><input type="radio" name="opsixRole" value="operator"><span>MO</span></label></div>
       </fieldset>
       <fieldset class="startup-group"><legend>Vis verktøy i den flytende knapperekken</legend>
         <div class="tool-options">
@@ -37,11 +37,12 @@
       </fieldset>
       <button type="button" class="btn primary startup-launch" id="startOpsix">▶ Start operatørverktøy</button>
       <p id="startupError" role="alert" hidden></p>
-      <p class="startup-help">Den flytende knapperekken vises over andre vinduer i Edge. La denne appen stå åpen i bakgrunnen.</p>
+      <p class="startup-help">Knapperekken vises over andre vinduer. Edge tillater ikke at denne appen minimerer sitt eget oppstartsvindu automatisk. Bytt til et annet arbeidsvindu etter oppstart; la appen fortsette å kjøre.</p>
     </section>
     <section class="tool floating-notice" id="floatingNotice" aria-labelledby="floatingNoticeTitle" hidden>
         <h1 id="floatingNoticeTitle">Flytende verktøy er åpne</h1>
-        <p>Du kan endre rolle og knappene i oppstartsvinduet under. De aktive klokkene fortsetter å gå.</p>
+        <p>Knapperekken er aktiv. For å endre oppsettet, lukk den flytende rekken og start på nytt. Aktive klokker må ikke nullstilles.</p>
+        <button class="btn" id="editFloatingSetup" type="button">Endre oppsett</button>
         <button class="btn" id="returnFloating" type="button">Vis verktøyene i fanen igjen</button>
     </section>
     <main class="tool" id="clockTool">
@@ -88,6 +89,7 @@
             <div class="floating-clock" id="floatingClock" hidden>
                 <time id="floatingTime" aria-label="Norsk tid"></time>
                 <time id="floatingDate"></time>
+                <div id="clockWidthHandle" class="clock-width-handle" role="separator" tabindex="0" aria-label="Juster bredden på klokken" aria-orientation="vertical" title="Dra for å gjøre klokken bredere eller smalere. Dobbeltklikk for standardbredde."></div>
             </div>
             <button class="tab" data-tab="metronom" aria-selected="false">
                 <span class="tab-symbol brand-small" aria-hidden="true">
