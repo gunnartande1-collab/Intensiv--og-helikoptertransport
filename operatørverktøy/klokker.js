@@ -370,8 +370,10 @@ function applyVisibleTools() {
   for (const button of tabs) {
     const id=button.dataset.tab;
     const urgent = (id==='helikopter' && state.heli.start!==null)
-      || (id==='pause' && pendingPauseAlarms.size>0)
-      || (id==='nedtelling' && state.count.finished);
+      || (id==='metronom' && state.metro.running)
+      || (id==='pause' && (pendingPauseAlarms.size>0 || state.pauses.some(p=>!p.triggered && p.time>Date.now())))
+      || (id==='nedtelling' && (state.count.running || state.count.paused || state.count.finished))
+      || (id==='stoppeklokke' && (state.stop.running || eventState.start!==null));
     const nextHidden=String(!selectedTools.has(id) && !urgent);
     if(button.dataset.hiddenByRole!==nextHidden) { button.dataset.hiddenByRole=nextHidden; layoutChanged=true; }
   }
@@ -392,7 +394,7 @@ document.querySelectorAll('input[name="opsixRole"]').forEach(input=>input.addEve
 }));
 toolChoices.forEach(input=>input.addEventListener('change',()=>{readSelectedTools();saveStartupPreferences();}));
 function saveStartupPreferences(){
-  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:toolChoices.filter(x=>x.checked).map(x=>x.dataset.toolChoice)})); } catch{}
+  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:toolChoices.filter(x=>x.checked).map(x=>x.dataset.toolChoice)})); document.getElementById('setupSaved').textContent='✓ Oppsett lagret lokalt'; } catch { document.getElementById('setupSaved').textContent='Kan ikke lagre oppsett i denne nettleseren'; }
 }
 try {
   const pref=JSON.parse(localStorage.getItem('opsix-startup-v12')||'null');
@@ -722,14 +724,17 @@ function renderMetroPulse() {
   const button=tabs.find(tab=>tab.dataset.tab==='metronom');
   if(!button || !state.metro.running || !audio || audio.state!=='running') {
     lastPulseIndex=-1;
-    button?.classList.remove('metro-pulse'); return;
+    $('beatDisplay').classList.remove('metro-pulse');
+    button?.classList.toggle('metro-running',!!state.metro.running); return;
   }
   const step=Math.floor((audio.currentTime-state.metro.anchor)/metroInterval());
   if(step<0 || step===lastPulseIndex) return;
   lastPulseIndex=step;
-  button.classList.remove('metro-pulse');
-  void button.offsetWidth;
-  button.classList.add('metro-pulse');
+  button.classList.add('metro-running');
+  const panel=$('beatDisplay');
+  panel.classList.remove('metro-pulse');
+  void panel.offsetWidth;
+  panel.classList.add('metro-pulse');
 }
 
 
@@ -1148,7 +1153,7 @@ $('countReset').addEventListener('click', () => {
 
 });
 
-// Hendelser (rier/kramper) lagres kun i minnet i denne testversjonen.
+// Hendelser (rier/kramper) lagres lokalt og gjenopprettes ved neste oppstart.
 const eventState={start:null,events:[]};
 const eventToggle=$('eventToggle');
 function eventTimestamp(ms){ return new Date(ms).toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}); }
@@ -1157,7 +1162,7 @@ function drawEvents(){
   const rows=$('eventRows');
   rows.replaceChildren();
   const items=eventState.events;
-  if(!items.length){const tr=rows.insertRow();const td=tr.insertCell();td.colSpan=5;td.textContent='Ingen registrerte hendelser';}
+  if(!items.length){const tr=rows.insertRow();const td=tr.insertCell();td.colSpan=5;td.textContent=eventState.start!==null?'En hendelse pågår':'Ingen registrerte hendelser';}
   items.forEach((e,i)=>{
     const tr=rows.insertRow();
     const gap=i===0?'–':formatEventDuration(Math.max(0,e.from-items[i-1].to));
@@ -1176,11 +1181,11 @@ eventToggle.addEventListener('click',()=>{
     eventState.events.push({from:eventState.start,to:now});
     eventState.start=null;
   }
-  drawEvents();render();
+  drawEvents();render();saveSession();
 });
 $('eventClear').addEventListener('click',()=>{
   if(!confirm('Slette alle registrerte hendelser?'))return;
-  eventState.start=null; eventState.events=[];drawEvents();
+  eventState.start=null; eventState.events=[];drawEvents();saveSession();
 });
 drawEvents();
 
@@ -1191,26 +1196,29 @@ $('stopStart').addEventListener('click', () => {
  const now = Date.now();
 
  if (stopwatch.running) {
-
+   if(eventState.start !== null) {
+     // Avslutt en pågående hendelse ved pause, slik at loggen samsvarer.
+     eventState.events.push({from:eventState.start,to:now});
+     eventState.start=null;
+     drawEvents();
+   }
    stopwatch.elapsed += now - stopwatch.start;
-
  } else {
-
    stopwatch.start = now;
-
  }
-
  stopwatch.running = !stopwatch.running;
-
- render();
+ render();saveSession();
 
 });
 
 $('stopReset').addEventListener('click', () => {
 
+ if(eventState.start!==null || eventState.events.length){
+   if(!confirm('Nullstille stoppeklokken og slette tilhørende hendelser?')) return;
+ }
  Object.assign(state.stop, {running:false, elapsed:0, start:0});
-
- render();
+ eventState.start=null;eventState.events=[];drawEvents();
+ render();saveSession();
 
 });
 
@@ -1726,6 +1734,8 @@ function renderLanding() {
  $('heliBadge').hidden = !active;
 
  $('heliBadge').textContent = time;
+ heliTab.classList.toggle('heli-acknowledged',active && heli.acknowledged);
+ $('heliAck').setAttribute('aria-label',heli.acknowledged?'Landingsvarsel kvittert':'Kvitter landingsvarsel');
 
  return active ? time : '';
 
@@ -1736,14 +1746,12 @@ $('feedbackButton').addEventListener('click',()=>{window.open(CONFIG.feedbackUrl
 $('versionButton').addEventListener('click',()=>$('versionDialog').showModal());$('closeVersion').addEventListener('click',()=>$('versionDialog').close());
 
 function confirmBeforeLeaving(event) {
-
+ if(!hasLiveActivity()) return;
+ saveSession();
  event.preventDefault();
-
- event.returnValue = '1';
-
+ event.returnValue = '';
 }
-
-window.addEventListener('beforeunload', confirmBeforeLeaving);
+window.addEventListener('beforeunload',confirmBeforeLeaving);
 
 function updateActiveClockIndicator(now) {
 
@@ -1805,7 +1813,9 @@ function render(){const now=Date.now(),m=state.metro,c=state.count,s=state.stop;
 
  $('countBadge').textContent = showCountdown ? displayedTime : '';
 
- const showStopwatch = s.running || elapsed > 0;
+  const showStopwatch = s.running || elapsed > 0;
+  if(eventState.start!==null) $('eventStatus').textContent = 'Hendelse pågår – '+fmtStop(now-eventState.start);
+  applyVisibleTools();
 
  $('stopBadge').hidden = !showStopwatch;
 
@@ -1879,12 +1889,125 @@ function runClockUpdates(target) {
 
 }
 
+
+// OPSIX lokal sesjonslagring. Kun tidsstempler, verktøystatus og knappevalg.
+// Ingen pasientidentifikatorer. Lagres per nettleserprofil/arbeidsstasjon.
+const SESSION_KEY='opsix-operatortools-session-v122';
+let restoredSession=false;
+let lastSessionSave=0;
+function hasLiveActivity(){
+ return state.metro.running || state.count.running || state.count.paused || state.count.finished ||
+  state.stop.running || state.stop.elapsed>0 || eventState.start!==null || eventState.events.length>0 ||
+  state.breaths.length>0 || state.heli.start!==null || state.pauses.some(p=>!p.triggered || p.time>Date.now()) || pendingPauseAlarms.size>0;
+}
+function saveSession(force=false){
+ const now=Date.now();
+ if(!force && now-lastSessionSave<2000) return;
+ lastSessionSave=now;
+ try {
+  const c=state.count, s=state.stop, h=state.heli;
+  const snapshot={version:1,savedAt:now,
+   metro:{bpm:state.metro.bpm,wasRunning:state.metro.running},
+   count:{running:c.running,paused:c.paused,finished:c.finished,edited:c.edited,initial:c.initial,remaining:remaining(),end:c.running?c.end:null},
+   stop:{running:s.running,elapsed:s.elapsed+(s.running?now-s.start:0)},
+   breaths:state.breaths.slice(-500),
+   pauses:state.pauses.map(p=>({type:p.type,label:p.label,time:p.time,triggered:!!p.triggered})),
+   heli:{active:h.start!==null, duration:h.duration,warning:h.warning, elapsed:h.start!==null?Math.max(0,performance.now()-h.start):0, acknowledged:h.acknowledged},
+   events:{start:eventState.start,items:eventState.events.slice(-250)}
+  };
+  localStorage.setItem(SESSION_KEY,JSON.stringify(snapshot));
+ }catch{}
+}
+function restoreSession(){
+ let data;
+ try{data=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');}catch{return;}
+ if(!data || data.version!==1 || !Number.isFinite(data.savedAt))return;
+ const now=Date.now();
+ if(data.savedAt>now+60000 || now-data.savedAt>24*3600000)return;
+ const delta=now-data.savedAt;
+ let important=false;
+ try {
+  const m=data.metro||{};
+  if(Number.isFinite(m.bpm) && m.bpm>0 && m.bpm<1000) state.metro.bpm=m.bpm;
+  // WebAudio kan ikke gjenopptas lydløst ved sidelasting.
+  state.metro.running=false;
+  if(m.wasRunning)important=true;
+  const c=data.count||{};
+  if(c.running && Number.isFinite(c.end)){
+    const left=c.end-now;
+    state.count.running=left>0;
+    state.count.finished=left<=0;
+    state.count.remaining=Math.max(0,left);
+    state.count.end=c.end;
+    state.count.initial=Number(c.initial)||0;
+    state.count.edited=false;
+    state.count.paused=false;
+    important=true;
+  }else{
+    state.count.running=false;
+    state.count.paused=!!c.paused;
+    state.count.finished=!!c.finished;
+    state.count.remaining=Math.max(0,Number(c.remaining)||0);
+    state.count.initial=Math.max(0,Number(c.initial)||0);
+    state.count.edited=false;
+    if(c.paused||c.finished)important=true;
+  }
+  const s=data.stop||{};
+  if(Number.isFinite(s.elapsed) && s.elapsed>=0){
+    state.stop.running=!!s.running;
+    state.stop.elapsed=s.elapsed;
+    state.stop.start=state.stop.running?now:0;
+    if(s.running)state.stop.elapsed+=delta;
+    if(s.running || s.elapsed>0)important=true;
+  }
+  if(Array.isArray(data.breaths))state.breaths=data.breaths.filter(v=>Number.isFinite(v)&&v<=now).slice(-500);
+  if(Array.isArray(data.pauses)){
+    state.pauses=data.pauses.filter(p=>p&&['Matpause','Skjermpause'].includes(p.type)&&Number.isFinite(p.time)).map(p=>{
+     const field=pauseFields.find(([type])=>type===p.type)?.[1];
+     return {type:p.type,field,time:p.time,label:p.label,triggered:!!p.triggered};
+    }).filter(p=>p.field);
+    for(const p of state.pauses){p.field.write(p.label);if(!p.triggered)important=true;}
+  }
+  const h=data.heli||{};
+  if(h.active && Number.isFinite(h.duration)&&h.duration>0 && Number.isFinite(h.elapsed)){
+    state.heli.start=performance.now()-h.elapsed-delta;
+    state.heli.duration=h.duration;
+    state.heli.warning=Math.max(0,Number(h.warning)||0);
+    state.heli.acknowledged=!!h.acknowledged;
+    state.heli.lastAlarm=null;
+    landingWarning.write(formatCountdown(h.warning));
+    important=true;
+  }
+  const e=data.events||{};
+  if(Array.isArray(e.items))eventState.events=e.items.filter(x=>x&&Number.isFinite(x.from)&&Number.isFinite(x.to)&&x.to>=x.from&&x.to<=now).slice(-250);
+  if(Number.isFinite(e.start)&&e.start>0&&e.start<=now){eventState.start=e.start;important=true;
+    if(!state.stop.running){state.stop.running=true;state.stop.start=now;}
+  }
+  if(eventState.events.length)important=true;
+  restoredSession=true;
+  updateBpmView();drawEvents();
+  const notice=document.getElementById('recoveryNotice');
+  if(important){
+   notice.hidden=false;
+   document.getElementById('recoveryDetail').textContent='Tider og hendelser er hentet fra denne PC-en. Kontroller dem før videre bruk. Metronomlyd må startes på nytt; varsler som forfalt mens appen var lukket, kan ha vært uhørt.';
+  }
+ }catch(err){console.warn('Kunne ikke gjenopprette hele OPSIX-sesjonen',err);}
+}
+document.getElementById('recoveryDismiss').addEventListener('click',()=>{
+ document.getElementById('recoveryNotice').hidden=true;
+ getAudio();
+});
+window.addEventListener('pagehide',()=>saveSession(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSession(true);});
+
 document.addEventListener('visibilitychange', render);
 
 window.addEventListener('focus', render);
 
+restoreSession();
 updateBpmView();
 readSelectedTools();
 runClockUpdates(window);
+window.setInterval(()=>saveSession(),2000);
 
 })();

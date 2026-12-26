@@ -12,8 +12,8 @@
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261226-3">
-    <script src="klokker.js?v=20261226-3" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261226-4">
+    <script src="klokker.js?v=20261226-4" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
@@ -37,11 +37,13 @@
       </fieldset>
       <button type="button" class="btn primary startup-launch" id="startOpsix">▶ Start operatørverktøy</button>
       <p id="startupError" role="alert" hidden></p>
+      <p id="setupSaved" class="setup-saved" role="status">Valgene lagres lokalt på denne arbeidsstasjonen.</p>
+      <div id="recoveryNotice" class="recovery-notice" role="status" hidden><strong id="recoveryTitle">Tidligere klokker gjenopprettet</strong><p id="recoveryDetail"></p><button type="button" class="btn" id="recoveryDismiss">Forstått</button></div>
       <p class="startup-help">Knapperekken vises over andre vinduer. Edge tillater ikke at denne appen minimerer sitt eget oppstartsvindu automatisk. Bytt til et annet arbeidsvindu etter oppstart; la appen fortsette å kjøre.</p>
     </section>
     <section class="tool floating-notice" id="floatingNotice" aria-labelledby="floatingNoticeTitle" hidden>
         <h1 id="floatingNoticeTitle">Flytende verktøy er åpne</h1>
-        <p>Knapperekken er aktiv. For å endre oppsettet, lukk den flytende rekken og start på nytt. Aktive klokker må ikke nullstilles.</p>
+        <p>Knapperekken er aktiv. Du kan endre synlige knapper i oppstartsvinduet uten å stoppe aktive klokker.</p>
         <button class="btn" id="editFloatingSetup" type="button">Endre oppsett</button>
         <button class="btn" id="returnFloating" type="button">Vis verktøyene i fanen igjen</button>
     </section>
@@ -213,7 +215,7 @@
                 </div>
                 <section class="events-panel" aria-label="Hendelsesregistrering">
                   <h2>Hendelsesregistrering <small>(rier, kramper og annet)</small></h2>
-                  <p class="events-hint">Registrer start og slutt for hver hendelse. Stoppeklokken fortsetter uavhengig.</p>
+                  <p class="events-hint">Hendelsesregistrering starter stoppeklokken ved behov. Pause avslutter en pågående hendelse, og nullstilling rydder begge deler.</p>
                   <div class="events-actions">
                     <button type="button" class="btn primary" id="eventToggle">▶ Start hendelse</button>
                     <button type="button" class="btn" id="eventClear" disabled>Fjern hendelser</button>
@@ -380,7 +382,7 @@
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>
     </main>
     <dialog id="versionDialog">
-        <h2>Versjonslogg</h2><p><b>V1.2.0 TEST – 26.12.2026</b><br>Oppstartsprofiler, tilpasset knapperekke, hendelsesregistrering og oppdatert metronom.</p>
+        <h2>Versjonslogg</h2><p><b>V1.2.2 TEST – 26.12.2026</b><br>Lokal lagring og gjenoppretting, forbedret hendelseslogg og varsler, puls i metronompanelet.</p>
         <p>
             <b>V1.1.0 – 09.11.2026</b>
             <br>
