@@ -154,7 +154,7 @@ body[data-text-size]:not([data-text-size="normal"]) .settings-menu { grid-templa
 }
 .time-parts[hidden] { display: none; }
 
-/* Felles hÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸yde fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸lger det hÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸yeste verktÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸yet, ogsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥ ved stÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸rre tekst. */
+/* Felles hÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸yde fÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸lger det hÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸yeste verktÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸yet, ogsÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¥ ved stÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸rre tekst. */
 .tool-panes { display: grid; }
 .tool-panes > .pane { grid-area: 1 / 1; min-width: 0; }
 .tool-panes > .pane[hidden] { display: block !important; visibility: hidden; pointer-events: none; }
@@ -240,7 +240,7 @@ body[data-text-size]:not([data-text-size="normal"]) .settings-menu { grid-templa
   #heliBox { padding-inline: 9px; }
 }
 
-/* Felles tidsvisning og redigerbare felt for klokkeverktÃƒÂ¸yene. */
+/* Felles tidsvisning og redigerbare felt for klokkeverktÃƒÆ’Ã‚Â¸yene. */
 .time-card, #pause {
   --clock-number-size: clamp(24px, calc(8.5vw * var(--text-scale, 1)), calc(36px * var(--text-scale, 1)));
   --time-column: max(51px, calc(var(--clock-number-size) * 1.42));
@@ -340,7 +340,7 @@ body[data-theme="dag"] .display .time-value { color: inherit; }
 
 .bottom-links { border-top: 1px solid var(--border); }
 
-/* En felles enhetsrad for hvert verktÃƒÂ¸y. */
+/* En felles enhetsrad for hvert verktÃƒÆ’Ã‚Â¸y. */
 .time-unit-headings {
   display: flex;
   justify-content: center;
@@ -469,7 +469,7 @@ body.floating-clocks {
   width: 100%;
   background: var(--panel);
 }
-/* Fire kompakte verktÃ¸y har felles minimumshÃ¸yde. De to Ã¸vrige fÃ¸lger innholdet. */
+/* Fire kompakte verktÃƒÂ¸y har felles minimumshÃƒÂ¸yde. De to ÃƒÂ¸vrige fÃƒÂ¸lger innholdet. */
 .floating-clocks .tool-panes > .pane { min-height: 0; grid-area: auto; padding: 6px 9px 4px; }
 .floating-clocks .tool-panes > .pane:is(#metronom, #nedtelling, #stoppeklokke, #pusteteller) { min-height: 180px; }
 .floating-clocks .tool-panes .display {
@@ -548,7 +548,7 @@ body.floating-clocks {
 }
 
 @media (max-width: 579px) {
-  /* Enkeltkolonne gir mer naturlig hÃ¸yde; alle fire kompakte paneler fÃ¥r lik stÃ¸rrelse. */
+  /* Enkeltkolonne gir mer naturlig hÃƒÂ¸yde; alle fire kompakte paneler fÃƒÂ¥r lik stÃƒÂ¸rrelse. */
   .floating-clocks .tool-panes > .pane:is(#metronom, #nedtelling, #stoppeklokke, #pusteteller) { min-height: 305px; }
 }
 
@@ -564,3 +564,64 @@ body.floating-clocks {
   }
   .floating-clocks .tab-symbol svg { width: 24px; height: 24px; }
 }
+
+/* OPSIX V1.2.0 TEST â€“ oppstart og fleksibel flytende knapperekke */
+body:not(.floating-clocks) { background:#071426; }
+body:not(.floating-clocks) > #clockTool { display:none; }
+body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px auto; }
+.startup { max-width:680px; margin:24px auto; padding:24px; border:1px solid #7691b4; border-radius:18px; background:linear-gradient(150deg,#132943,#0b1a30); color:#f4f8ff; font:15px/1.45 system-ui, sans-serif; box-shadow:0 14px 35px #0005; }
+.startup-brand { display:flex; align-items:center; gap:16px; margin-bottom:20px; }
+.startup-x { display:grid; place-items:center; width:52px; height:52px; flex-shrink:0; border:2px solid #99b1cc; border-radius:14px; color:#f84e64; font-weight:900; font-size:30px; }
+.startup h1 { text-align:left; font-size:23px; letter-spacing:0; margin:0 0 3px; }
+.startup p { margin:0; color:#c8d7e9; }
+.startup-group { border:1px solid #526d8d; border-radius:10px; padding:14px; margin:0 0 16px; min-width:0; }
+.startup-group legend { font-weight:750; padding:0 7px; }
+.role-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.role-options label { display:block; position:relative; cursor:pointer; }
+.role-options input { position:absolute; opacity:0; width:1px; height:1px; }
+.role-options span { display:block; padding:13px; text-align:center; background:#223b57; border:2px solid #58718d; border-radius:10px; font-weight:750; }
+.role-options input:checked+span { background:#195b94; border-color:#a9d7ff; }
+.role-options input:focus-visible+span { outline:3px solid #8bd3ff; }
+.tool-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; }
+.tool-options label { display:flex; align-items:center; gap:8px; cursor:pointer; }
+.tool-options input { width:19px; height:19px; accent-color:#54a9ff; }
+.startup-appearance { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+.startup-appearance legend { grid-column:1 / -1; }
+.startup-appearance label { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:650; }
+.startup-appearance select { min-width:0; width:100%; background:#243e5a; color:#fff; border:1px solid #91aac4; border-radius:7px; padding:8px; }
+.startup-launch { width:100%; padding:12px; font-size:16px; }
+.startup-help { font-size:12px; padding-top:12px; }
+#startupError { color:#ffb9c6; font-weight:750; margin-top:8px; }
+@media(max-width:520px){.startup{margin:8px;padding:15px}.tool-options{grid-template-columns:1fr}.startup h1{font-size:20px}}
+
+/* Krymp knappene med tilgjengelig PiP-bredde, uten Ã¥ bryte raden. */
+.floating-clocks .tool > .tabs { display:grid; grid-template-columns:minmax(0,1.48fr) repeat(var(--visible-tools, 5),minmax(0,1fr)); gap:clamp(1px,.3vw,4px); padding:3px; min-height:0; overflow-x:hidden; }
+.floating-clocks .tabs > .tab { min-width:0; min-height:clamp(51px,9vw,80px); grid-template-rows:minmax(19px,1fr) auto minmax(0,auto); padding:3px 1px; font-size:clamp(8px,1.15vw,11px); gap:1px; overflow:hidden; border-radius:8px; }
+.floating-clocks .tab-symbol { height:clamp(17px,3vw,26px); font-size:clamp(17px,3vw,24px); }
+.floating-clocks .tab-symbol svg, .floating-clocks .tab-symbol svg path { max-width:100%; }
+.floating-clocks .tab-symbol svg { width:clamp(17px,3vw,28px); height:clamp(17px,3vw,28px); }
+.floating-clocks .tab-label { min-width:0; font-size:inherit; max-width:100%; line-height:1.2; overflow:hidden; text-overflow:ellipsis; }
+.floating-clocks .tab-status { font-size:clamp(7px,1vw,10px); max-width:100%; overflow:hidden; text-overflow:clip; line-height:1.15; }
+.floating-clocks .floating-clock { width:100%; min-width:0; overflow:hidden; }
+.floating-clocks #floatingTime { display:block; font-variant-numeric:tabular-nums lining-nums; font-feature-settings:'tnum' 1; letter-spacing:0; white-space:nowrap; max-width:100%; }
+.floating-clocks #floatingDate { font-variant-numeric:tabular-nums; white-space:nowrap; max-width:100%; }
+.floating-clocks .tabs > .tab:hover { filter:brightness(1.22); border-color:#b2d8fa; }
+.floating-clocks .tabs > .tab:focus-visible { outline:2px solid #bfe7ff; outline-offset:-3px; }
+.floating-clocks .tabs > .tab.metro-pulse { animation:opsix-metro-pulse .18s ease-out; }
+@keyframes opsix-metro-pulse { 0% {box-shadow:inset 0 0 0 3px #e2faff; filter:brightness(1.65);} 100% {box-shadow:none;filter:brightness(1);} }
+@media (prefers-reduced-motion:reduce) { .floating-clocks .tabs > .tab.metro-pulse { animation:none; outline:2px solid #b9e4ff; } }
+/* Override eldre mobile regler som tvang seks knapper inn i en bred rad. */
+@media(max-width:620px){ .floating-clocks .tool > .tabs { grid-template-columns:minmax(0,1.48fr) repeat(var(--visible-tools, 5),minmax(0,1fr)); gap:1px; padding:2px; } .floating-clocks .tabs > .tab {font-size:clamp(7px,1.8vw,10px); } }
+.tab[data-hidden-by-role="true"] { display:none !important; }
+.events-panel { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; min-width:0; }
+.events-panel h2 { margin:0 0 5px; font-size:15px; }
+.events-panel h2 small {font-weight:400;font-size:11px;}
+.events-hint {margin:0 0 10px;font-size:11px; color:var(--muted);}
+.events-actions {display:flex;gap:8px;}
+.events-actions .btn {flex:1;min-width:0;font-size:12px;padding:6px; min-height:36px;}
+#eventStatus {font-size:11px;margin:8px 0; color:var(--muted);}
+.events-scroll {max-height:150px;overflow:auto;}
+.events-table {border-collapse:collapse;width:100%;min-width:280px;font-size:11px;font-variant-numeric:tabular-nums;}
+.events-table th,.events-table td {padding:5px 3px;text-align:center;border-bottom:1px solid var(--border);}
+.floating-clocks .pane#stoppeklokke .events-panel {grid-column:1 / -1;}
+.floating-clocks .pane#stoppeklokke {min-height:0;}

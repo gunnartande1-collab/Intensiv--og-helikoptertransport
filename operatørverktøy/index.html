@@ -12,13 +12,36 @@
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261125-1">
-    <script src="klokker.js?v=20261125-1" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261226-2">
+    <script src="klokker.js?v=20261226-2" defer></script>
 </head>
 <body data-theme="natt">
+    <section class="startup" id="startupShell" aria-labelledby="startupTitle">
+      <div class="startup-brand"><span class="startup-x">✕</span><div><h1 id="startupTitle">OPSIX Operatørverktøy</h1><p>Velg rolle og verktøy før oppstart</p></div></div>
+      <fieldset class="startup-group"><legend>Rolle</legend>
+        <div class="role-options"><label><input type="radio" name="opsixRole" value="lak" checked><span>🚁 LAK</span></label><label><input type="radio" name="opsixRole" value="operator"><span>🎧 Operatør</span></label></div>
+      </fieldset>
+      <fieldset class="startup-group"><legend>Vis verktøy i den flytende knapperekken</legend>
+        <div class="tool-options">
+          <label><input type="checkbox" data-tool-choice="helikopter" checked> Helikoptervarsling</label>
+          <label><input type="checkbox" data-tool-choice="metronom" checked> Metronom</label>
+          <label><input type="checkbox" data-tool-choice="pause" checked> Pause</label>
+          <label><input type="checkbox" data-tool-choice="stoppeklokke" checked> Stoppeklokke</label>
+          <label><input type="checkbox" data-tool-choice="pusteteller" checked> Pusteteller</label>
+          <label><input type="checkbox" data-tool-choice="nedtelling"> Nedtelling</label>
+        </div>
+      </fieldset>
+      <fieldset class="startup-group startup-appearance"><legend>Visning</legend>
+        <label>Fargetema<select id="startupTheme"><option value="system">Følg systemet</option><option value="natt" selected>Natt</option><option value="dempet">Dempet</option><option value="dag">Dag</option></select></label>
+        <label>Tekststørrelse<select id="startupTextSize"><option value="normal">100 %</option><option value="large">120 %</option><option value="extra">140 %</option></select></label>
+      </fieldset>
+      <button type="button" class="btn primary startup-launch" id="startOpsix">▶ Start operatørverktøy</button>
+      <p id="startupError" role="alert" hidden></p>
+      <p class="startup-help">Den flytende knapperekken vises over andre vinduer i Edge. La denne appen stå åpen i bakgrunnen.</p>
+    </section>
     <section class="tool floating-notice" id="floatingNotice" aria-labelledby="floatingNoticeTitle" hidden>
         <h1 id="floatingNoticeTitle">Flytende verktøy er åpne</h1>
-        <p>La denne fanen stå åpen mens du bruker verktøystripen.</p>
+        <p>Du kan endre rolle og knappene i oppstartsvinduet under. De aktive klokkene fortsetter å gå.</p>
         <button class="btn" id="returnFloating" type="button">Vis verktøyene i fanen igjen</button>
     </section>
     <main class="tool" id="clockTool">
@@ -186,6 +209,16 @@
                     <button id="stopStart" class="btn primary">▶ Start</button>
                     <button id="stopReset" class="btn">↻ Nullstill</button>
                 </div>
+                <section class="events-panel" aria-label="Hendelsesregistrering">
+                  <h2>Hendelsesregistrering <small>(rier, kramper og annet)</small></h2>
+                  <p class="events-hint">Registrer start og slutt for hver hendelse. Stoppeklokken fortsetter uavhengig.</p>
+                  <div class="events-actions">
+                    <button type="button" class="btn primary" id="eventToggle">▶ Start hendelse</button>
+                    <button type="button" class="btn" id="eventClear" disabled>Fjern hendelser</button>
+                  </div>
+                  <p id="eventStatus" role="status">Ingen hendelse pågår</p>
+                  <div class="events-scroll"><table class="events-table"><thead><tr><th>Nr.</th><th>Fra kl.</th><th>Til kl.</th><th>Varighet</th><th>Opphold</th></tr></thead><tbody id="eventRows"><tr><td colspan="5">Ingen registrerte hendelser</td></tr></tbody></table></div>
+                </section>
             </section>
             <section class="pane" id="pusteteller" aria-label="Pusteteller">
                 <div class="display breath-display" id="breathBox">
@@ -339,13 +372,13 @@
             </section>
         </div>
         <div class="bottom-links">
-            <button id="versionButton">V1.1.0 · Versjonslogg</button>
+            <button id="versionButton">V1.2.0 TEST · Versjonslogg</button>
             <button id="feedbackButton">Send tilbakemelding ↗</button>
         </div>
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>
     </main>
     <dialog id="versionDialog">
-        <h2>Versjonslogg</h2>
+        <h2>Versjonslogg</h2><p><b>V1.2.0 TEST – 26.12.2026</b><br>Oppstartsprofiler, tilpasset knapperekke, hendelsesregistrering og oppdatert metronom.</p>
         <p>
             <b>V1.1.0 – 09.11.2026</b>
             <br>
