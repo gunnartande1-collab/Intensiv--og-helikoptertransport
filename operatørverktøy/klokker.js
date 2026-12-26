@@ -351,7 +351,7 @@ const startupError = document.getElementById('startupError');
 const selectedTools = new Set();
 const toolNames = ['helikopter','metronom','pause','stoppeklokke','pusteteller','nedtelling'];
 const defaults = {
-  lak:['helikopter','metronom','pause','stoppeklokke','pusteteller'],
+  lak:['helikopter'],
   operator:['metronom','pause','stoppeklokke','pusteteller']
 };
 const toolChoices = [...document.querySelectorAll('[data-tool-choice]')];
@@ -394,7 +394,7 @@ document.querySelectorAll('input[name="opsixRole"]').forEach(input=>input.addEve
 }));
 toolChoices.forEach(input=>input.addEventListener('change',()=>{readSelectedTools();saveStartupPreferences();}));
 function saveStartupPreferences(){
-  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:toolChoices.filter(x=>x.checked).map(x=>x.dataset.toolChoice)})); document.getElementById('setupSaved').textContent='✓ Oppsett lagret lokalt'; } catch { document.getElementById('setupSaved').textContent='Kan ikke lagre oppsett i denne nettleseren'; }
+  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:toolChoices.filter(x=>x.checked).map(x=>x.dataset.toolChoice)})); } catch { /* Valgene fungerer fremdeles i denne økten. */ }
 }
 try {
   const pref=JSON.parse(localStorage.getItem('opsix-startup-v12')||'null');
@@ -415,6 +415,12 @@ startOpsix.addEventListener('click',()=>{
   document.body.dataset.textSize=textSize.value;
   syncFloatingAppearance();
   // Direkte klikk – nødvendig for Document Picture-in-Picture.
+  if(floatingWindow) {
+    // Endringer i knappevalgene brukes umiddelbart uten å starte en ny PiP.
+    document.getElementById('startupShell').classList.add('startup-running');
+    startOpsix.textContent='▶ Start operatørverktøy';
+    return;
+  }
   floatingLaunch.click();
 });
 
@@ -506,6 +512,7 @@ floatingLaunch.addEventListener('click', async () => {
 
      floatingNotice.hidden = true;
      document.getElementById('startupShell').classList.remove('startup-running');
+     startOpsix.textContent='▶ Start operatørverktøy';
 
      tab(lastTool);
 
@@ -579,7 +586,10 @@ floatingLaunch.addEventListener('click', async () => {
 });
 
 $('editFloatingSetup').addEventListener('click', () => {
-  document.getElementById('startupShell').classList.toggle('startup-running');
+  const shell=document.getElementById('startupShell');
+  const showingSettings=shell.classList.contains('startup-running');
+  shell.classList.toggle('startup-running', !showingSettings);
+  startOpsix.textContent=showingSettings ? '✓ Bruk valgte verktøy' : '▶ Start operatørverktøy';
 });
 $('returnFloating').addEventListener('click' , () => floatingWindow?.close());
 

@@ -12,22 +12,22 @@
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261226-4">
-    <script src="klokker.js?v=20261226-4" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261226-5">
+    <script src="klokker.js?v=20261226-5" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
-      <div class="startup-brand"><span class="startup-x">✕</span><div><h1 id="startupTitle">OPSIX Operatørverktøy</h1><p>Velg rolle og verktøy før oppstart</p></div></div>
+      <div class="startup-brand"><img class="startup-logo" src="/assets/opsix-x-192.png" width="52" height="52" alt="OPSIX-logo"><div><h1 id="startupTitle">Operatørverktøy</h1><p>Velg rolle og verktøy før oppstart</p></div></div>
       <fieldset class="startup-group"><legend>Rolle</legend>
         <div class="role-options"><label><input type="radio" name="opsixRole" value="lak" checked><span>LAK</span></label><label><input type="radio" name="opsixRole" value="operator"><span>MO</span></label></div>
       </fieldset>
       <fieldset class="startup-group"><legend>Vis verktøy i den flytende knapperekken</legend>
         <div class="tool-options">
           <label><input type="checkbox" data-tool-choice="helikopter" checked> Helikoptervarsling</label>
-          <label><input type="checkbox" data-tool-choice="metronom" checked> Metronom</label>
-          <label><input type="checkbox" data-tool-choice="pause" checked> Pause</label>
-          <label><input type="checkbox" data-tool-choice="stoppeklokke" checked> Stoppeklokke</label>
-          <label><input type="checkbox" data-tool-choice="pusteteller" checked> Pusteteller</label>
+          <label><input type="checkbox" data-tool-choice="metronom"> Metronom</label>
+          <label><input type="checkbox" data-tool-choice="pause"> Pause</label>
+          <label><input type="checkbox" data-tool-choice="stoppeklokke"> Stoppeklokke</label>
+          <label><input type="checkbox" data-tool-choice="pusteteller"> Pusteteller</label>
           <label><input type="checkbox" data-tool-choice="nedtelling"> Nedtelling</label>
         </div>
       </fieldset>
@@ -37,13 +37,11 @@
       </fieldset>
       <button type="button" class="btn primary startup-launch" id="startOpsix">▶ Start operatørverktøy</button>
       <p id="startupError" role="alert" hidden></p>
-      <p id="setupSaved" class="setup-saved" role="status">Valgene lagres lokalt på denne arbeidsstasjonen.</p>
       <div id="recoveryNotice" class="recovery-notice" role="status" hidden><strong id="recoveryTitle">Tidligere klokker gjenopprettet</strong><p id="recoveryDetail"></p><button type="button" class="btn" id="recoveryDismiss">Forstått</button></div>
-      <p class="startup-help">Knapperekken vises over andre vinduer. Edge tillater ikke at denne appen minimerer sitt eget oppstartsvindu automatisk. Bytt til et annet arbeidsvindu etter oppstart; la appen fortsette å kjøre.</p>
+      <p class="startup-help">Etter oppstart må dette vinduet holdes åpent. Ikke lukk det med X. Minimer det med den vanlige minimer-knappen i vinduet, slik at bare den flytende knapperekken er synlig.</p>
     </section>
-    <section class="tool floating-notice" id="floatingNotice" aria-labelledby="floatingNoticeTitle" hidden>
-        <h1 id="floatingNoticeTitle">Flytende verktøy er åpne</h1>
-        <p>Knapperekken er aktiv. Du kan endre synlige knapper i oppstartsvinduet uten å stoppe aktive klokker.</p>
+    <section class="tool floating-notice" id="floatingNotice" aria-label="Betjening av flytende verktøy" hidden>
+        <p>La dette vinduet stå åpent mens du bruker knapperekken. Du kan minimere vinduet, men ikke lukke det med X.</p>
         <button class="btn" id="editFloatingSetup" type="button">Endre oppsett</button>
         <button class="btn" id="returnFloating" type="button">Vis verktøyene i fanen igjen</button>
     </section>
