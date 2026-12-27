@@ -12,8 +12,8 @@
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261227-134">
-    <script src="klokker.js?v=20261227-134" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261227-137">
+    <script src="klokker.js?v=20261227-137" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
@@ -217,16 +217,16 @@
                     <button id="stopStart" class="btn primary">▶ Start</button>
                     <button id="stopReset" class="btn">↻ Nullstill</button>
                 </div>
-                <section class="events-panel" aria-label="Hendelsesregistrering">
+                <details class="events-panel" aria-label="Hendelsesregistrering"><summary>Registrer hendelser <span>Valgfritt</span></summary>
                   <h2>Hendelsesregistrering <small>(rier, kramper og annet)</small></h2>
-                  <p class="events-hint">Hendelsesregistrering starter stoppeklokken ved behov. Pause avslutter en pågående hendelse, og nullstilling rydder begge deler.</p>
+                  
                   <div class="events-actions">
                     <button type="button" class="btn primary" id="eventToggle">▶ Start hendelse</button>
                     <button type="button" class="btn" id="eventClear" disabled>Fjern hendelser</button>
                   </div>
                   <p id="eventStatus" role="status">Ingen hendelse pågår</p>
                   <div class="events-scroll"><table class="events-table"><thead><tr><th>Nr.</th><th>Fra kl.</th><th>Til kl.</th><th>Varighet</th><th>Opphold</th></tr></thead><tbody id="eventRows"><tr><td colspan="5">Ingen registrerte hendelser</td></tr></tbody></table></div>
-                </section>
+                </details>
             </section>
             <section class="pane" id="pusteteller" aria-label="Pusteteller">
                 <div class="display breath-display" id="breathBox">
@@ -297,9 +297,11 @@
                 </div>
             </section>
             <section class="pane" id="helikopter" aria-label="Helikoptervarsling" hidden inert>
-                <div class="heli-machine-row"><label for="heliMachineSearch">Ressurs</label><div class="heli-picker"><input id="heliMachineSearch" class="heli-machine-search" type="text" placeholder="Søk eller velg ressurs …" autocomplete="off" aria-label="Søk etter ressurs" aria-expanded="false"><button id="heliPickerToggle" class="heli-picker-toggle" type="button" aria-label="Vis ressurser" aria-expanded="false">⌄</button><div id="heliPickerResults" class="heli-picker-results" hidden></div></div><select id="heliMachine" class="heli-machine-select" aria-label="Valgt ressurs" hidden></select><input id="heliCustomName" class="heli-custom-name" type="text" maxlength="36" placeholder="Skriv maskinnavn" aria-label="Egendefinert maskinnavn" hidden></div>
+                <div class="heli-machine-row"><label for="heliCustomName">Ressursnavn</label><input id="heliCustomName" class="heli-custom-name" type="text" maxlength="36" placeholder="F.eks. LA 1-1, RH Rygge, HEP-01" aria-label="Ressursnavn"><select id="heliMachine" class="heli-machine-select" aria-label="Lagret ressurs" hidden></select></div>
+                <div class="heli-mode-row" role="group" aria-label="Velg klokkevisning"><button type="button" class="heli-mode is-active" data-heli-mode="ete" aria-pressed="true">ETE · Tid igjen</button><button type="button" class="heli-mode" data-heli-mode="eta" aria-pressed="false">ETA · Klokkeslett</button></div>
                 <div class="display heli-display time-card" id="heliBox">
                     <div class="time-unit-headings time-unit-headings-end" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
+                    <div class="heli-eta-entry" hidden><label for="heliEtaInput">Forventet landing (ETA)</label><input type="time" id="heliEtaInput" step="60" aria-label="Forventet klokkeslett for landing"></div>
                     <div class="time-row heli-entry-row">
                         <span class="time-label">ETE</span>
                         <div id="heliDuration" class="time-parts time-value adjustable-time" role="group" aria-label="Tid til forventet landing" aria-describedby="heliError">
@@ -381,7 +383,7 @@
             </section>
         </div>
         <div class="bottom-links">
-            <button id="versionButton">V1.3.4 TEST · Versjonslogg</button>
+            <button id="versionButton">V1.3.6 TEST · Versjonslogg</button>
             <button id="feedbackButton">Send tilbakemelding ↗</button>
         </div>
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>
