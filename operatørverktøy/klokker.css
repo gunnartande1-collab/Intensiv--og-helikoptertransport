@@ -986,3 +986,19 @@ body[data-theme="dag"] .heli-picker-results{background:#f5f9fd;}
 body[data-theme="dag"] .heli-picker-heading{color:#2e577c;}
 body[data-theme="dag"] .heli-picker-option{color:#152a40;}
 body[data-theme="dag"] .heli-picker-option:hover{background:#c6e2f6;}
+
+/* V1.3.3: stabil ETE / ETA veksling og klikkbar nullstilling. */
+.heli-time-selector{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin:0 0 9px;}
+.heli-time-mode{border:1px solid #6f90b4;border-radius:8px;background:#193552;color:#dcecff;padding:7px 5px;font:700 12px system-ui;cursor:pointer;min-height:34px;}
+.heli-time-mode.active{background:#2b75bd;border-color:#a1d0ff;color:#fff;}
+.heli-time-mode:focus-visible{outline:3px solid #94d6ff;outline-offset:2px;}
+.heli-eta-row{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:64px;}
+.heli-eta-row label{font-size:12px;font-weight:700;}
+.heli-eta-row input{background:#10273f;border:1px solid #779cbe;color:#fff;border-radius:8px;padding:7px 9px;font:750 18px system-ui;min-width:130px;}
+.heli-eta-row strong{font-size:clamp(18px,2.5vw,30px);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.heli-eta-row[hidden],.heli-eta-row [hidden],.heli-entry-row[hidden],.heli-controls button[hidden]{display:none!important;}
+.heli-controls #heliReset,.floating-clocks .heli-controls button[id^="heliReset"]{position:relative;z-index:2;cursor:pointer;pointer-events:auto;visibility:visible;}
+body[data-theme="dag"] .heli-time-mode{color:#193b60;background:#dce9f6;}
+body[data-theme="dag"] .heli-time-mode.active{color:#fff;background:#2265a7;}
+body[data-theme="dag"] .heli-eta-row input{color:#12263e;background:#fff;}
+@media(max-width:650px){.heli-eta-row{flex-wrap:wrap;}.heli-time-mode{font-size:11px;} }
