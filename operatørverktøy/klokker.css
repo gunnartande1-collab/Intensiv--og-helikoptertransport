@@ -870,3 +870,66 @@ body:not(.floating-clocks) .startup.startup-running {
  body:not(.floating-clocks) .startup.startup-running {padding:17px;}
  .floating-notice-actions {grid-template-columns:1fr;}
 }
+
+/* OPSIX V1.2.6 TEST: stabile paneler og lesbar hendelsesregistrering */
+.floating-clocks .tool > .tool-panes:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.floating-clocks .tool-panes > .pane {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+}
+.floating-clocks .pane#stoppeklokke .events-panel {
+  grid-column: 1 / -1;
+  overflow-x: auto;
+  min-width: 0;
+}
+.floating-clocks .pane#stoppeklokke .events-panel table {
+  width: 100%;
+  min-width: 440px;
+}
+.floating-clocks .pane#stoppeklokke .events-panel th,
+.floating-clocks .pane#stoppeklokke .events-panel td {
+  white-space: nowrap;
+}
+.floating-clocks .tabs > .tab {font-size:clamp(10px, 1.4cqw, 12px);}
+.floating-clocks .tab-symbol {font-size:clamp(23px, min(5.5cqw, calc(var(--opsix-strip-height) * .42)), 46px);}
+.floating-clocks .tab-symbol svg {width:clamp(23px, min(5.5cqw, calc(var(--opsix-strip-height) * .42)), 46px); height:clamp(23px, min(5.5cqw, calc(var(--opsix-strip-height) * .42)), 46px);}
+
+/* V1.3.0 - flerkilde helikoptervarsling */
+.heli-count-wrap{display:grid;grid-template-columns:1fr minmax(125px,170px);align-items:center;gap:6px 12px;padding:10px 12px;background:#172b45;border:1px solid #526b89;border-radius:11px;margin:10px 0}
+.heli-count-wrap[hidden]{display:none!important}
+.heli-count-wrap>label{font-weight:750;font-size:13px}
+.heli-count-wrap select,.heli-machine-select,.heli-custom-name{min-width:0;width:100%;height:37px;padding:6px 8px;background:#15253e;color:#fff;border:1px solid #7891ad;border-radius:8px;font:600 13px system-ui}
+.heli-count-wrap small{grid-column:1/-1;color:var(--muted);font-size:11px}
+.heli-machine-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(100px,1fr) minmax(130px,1.5fr);align-items:center;gap:8px;margin-bottom:9px}
+.heli-machine-row label{font-size:13px;font-weight:750}
+.heli-machine-row .heli-custom-name{grid-column:2}
+.heli-custom-name[hidden]{display:none!important}
+.floating-clocks .tool-panes>.pane[data-heli-number]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.floating-clocks .heli-machine-row{grid-column:1/-1;grid-row:1;display:flex;justify-content:flex-start;margin:0 0 3px;gap:8px}
+.floating-clocks .heli-machine-row label{white-space:nowrap;font-size:12px}
+.floating-clocks .heli-machine-select{max-width:230px;height:30px}
+.floating-clocks .heli-custom-name{max-width:180px;height:30px}
+.floating-clocks .tabs>.tab .tab-label{overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
+.floating-clocks .tabs>.tab[data-tab^="helikopter"]{min-width:0}
+body[data-theme="dag"] .heli-count-wrap{background:#e3e9f0}
+body[data-theme="dag"] .heli-count-wrap select,body[data-theme="dag"] .heli-machine-select,body[data-theme="dag"] .heli-custom-name{background:#fff;color:#142338}
+@media(max-width:600px){.heli-machine-row{grid-template-columns:1fr}.heli-machine-row .heli-custom-name{grid-column:1}.floating-clocks .heli-machine-row{flex-wrap:wrap}}
+
+/* Helikopterpanelet: valg pÃ¥ egen rad uten overlapp med tidsfelt */
+.floating-clocks .tool-panes>.pane:is(#helikopter,#helikopter2,#helikopter3,#helikopter4)>.heli-machine-row{grid-column:1/-1;grid-row:1;z-index:1}
+@media(min-width:580px){
+ .floating-clocks .tool-panes>.pane:is(#helikopter,#helikopter2,#helikopter3,#helikopter4)>.display{grid-column:1;grid-row:2}
+ .floating-clocks .tool-panes>.pane:is(#helikopter,#helikopter2,#helikopter3,#helikopter4)>.heli-controls{grid-column:2;grid-row:2}
+}
+.display.heli-alert{background:#702333;border-color:#ffadb7;color:#fff}
+.display.heli-alert span{color:#fff}
+.display.heli-overtime{border-color:#e18b42}

@@ -12,8 +12,8 @@
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261227-125">
-    <script src="klokker.js?v=20261227-125" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261227-130">
+    <script src="klokker.js?v=20261227-130" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
@@ -31,6 +31,7 @@
           <label><input type="checkbox" data-tool-choice="nedtelling"> Nedtelling</label>
         </div>
       </fieldset>
+      <div class="heli-count-wrap" id="heliCountWrap"><label for="heliCount">Antall helikopterklokker</label><select id="heliCount" aria-label="Antall uavhengige helikopterklokker"><option value="1">1 klokke</option><option value="2">2 klokker</option><option value="3">3 klokker</option><option value="4">4 klokker</option></select><small>Hver klokke har eget maskinnavn, tid og varsel.</small></div>
       <fieldset class="startup-group startup-appearance"><legend>Visning</legend>
         <label>Fargetema<select id="startupTheme"><option value="system">Følg systemet</option><option value="natt" selected>Natt</option><option value="dempet">Dempet</option><option value="dag">Dag</option></select></label>
         <label>Tekststørrelse<select id="startupTextSize"><option value="normal">100 %</option><option value="large">120 %</option><option value="extra">140 %</option></select></label>
@@ -296,6 +297,7 @@
                 </div>
             </section>
             <section class="pane" id="helikopter" aria-label="Helikoptervarsling" hidden inert>
+                <div class="heli-machine-row"><label for="heliMachine">Maskinnavn / ressurs</label><select id="heliMachine" class="heli-machine-select" aria-label="Velg maskinnavn"></select><input id="heliCustomName" class="heli-custom-name" type="text" maxlength="36" placeholder="Skriv maskinnavn" aria-label="Egendefinert maskinnavn" hidden></div>
                 <div class="display heli-display time-card" id="heliBox">
                     <div class="time-unit-headings time-unit-headings-end" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
                     <div class="time-row heli-entry-row">
@@ -379,7 +381,7 @@
             </section>
         </div>
         <div class="bottom-links">
-            <button id="versionButton">V1.2.0 TEST · Versjonslogg</button>
+            <button id="versionButton">V1.3.1 TEST · Versjonslogg</button>
             <button id="feedbackButton">Send tilbakemelding ↗</button>
         </div>
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>
