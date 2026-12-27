@@ -4,6 +4,11 @@ export const M = 60000;
 
 export function beregn(vakt, now = Date.now()) {
   const start = vakt.start;
+  // A closed shift is evaluated at its actual end, never at a later clock time.
+  const stopped=vakt.endedAt!=null;
+  const endError=stopped&&(!Number.isFinite(vakt.endedAt)||vakt.endedAt<start||vakt.endedAt>now||Boolean(vakt.active));
+  if(stopped&&!endError)now=vakt.endedAt;
+  const incomplete=vakt.historyConfirmed===false;
   const raw = [...vakt.log, ...(vakt.active ? [{...vakt.active, b: now}] : [])];
   const clockError = !Number.isFinite(now) || now < start ||
     vakt.log.some(e => !Number.isFinite(e.a) || !Number.isFinite(e.b) || e.b > now || e.a < start || e.b <= e.a) ||
@@ -12,7 +17,7 @@ export function beregn(vakt, now = Date.now()) {
     .filter(e=>Number.isFinite(e.a)&&Number.isFinite(e.b)&&e.b>e.a).sort((a,b)=>a.a-b.a);
   const movement = raw.some(e=>e.kind==="Forflytning");
   const overlap = sorted.some((e,i)=>i>0 && e.a<sorted[i-1].b);
-  const uncertain = Boolean(clockError || movement || overlap);
+  const uncertain = Boolean(clockError || movement || overlap || endError || incomplete);
   const busy = [];
   for(const e of sorted) {
     const last=busy.at(-1);
@@ -29,6 +34,10 @@ export function beregn(vakt, now = Date.now()) {
   // A qualifying 2h interval ending at q.b is still fully inside the 14h
   // window until q.b+12h inclusive. No qualifying gap: first check at start+14h.
   let q=null, four=null, alert=null, dutySince=start;
+  const rollingBoundary=()=>Math.max(start+14*H,q?q.b+12*H:0);
+  // At the exact instant a qualifying period is still fully in the window,
+  // the rule is not triggered until the next millisecond. The DISPLAY uses
+  // the boundary without +1 ms so a rested crew sees 12:00, not 12:01.
   const threshold=()=>Math.max(start+14*H,q?q.b+12*H+1:0);
   const historyEvents=[];
   const trigger=(at,reason)=>{
@@ -53,7 +62,7 @@ export function beregn(vakt, now = Date.now()) {
         if(alert)historyEvents.push({at:p.a+4*H,kind:"rest-complete",reason:alert.reason});
         four={...p}; alert=null; dutySince=p.b;
       }
-      restEvents.push({...p,duration,ongoing:!vakt.active&&p.b===now});
+      restEvents.push({...p,duration,ongoing:!stopped&&!vakt.active&&p.b===now});
     } else {
       const limits=[];
       if(p.b>=threshold()) limits.push({at:threshold(),reason:"14-timersregelen"});
@@ -65,7 +74,12 @@ export function beregn(vakt, now = Date.now()) {
   }
   const latestEnd=Math.max(start,...vakt.log.map(e=>e.b));
   const currentRest=vakt.active?0:Math.max(0,now-latestEnd);
-  const currentBusy=vakt.active?Math.max(0,now-(busy.at(-1)?.a??vakt.active.a)):0;
+  // An alert registered exactly now has zero duration until the clock ticks.
+  // Do not count an earlier, separated mission as part of that new mission.
+  // Adjacent intervals with zero gap, however, remain continuous.
+  const lastBusy=busy.at(-1);
+  const currentBusy=lastBusy?.b===now?Math.max(0,now-lastBusy.a):
+    vakt.active?Math.max(0,now-vakt.active.a):0;
   const left=Math.max(start,now-14*H);
   const recent=segments.map(p=>({...p,a:Math.max(left,p.a),b:Math.min(now,p.b)})).filter(p=>p.b>p.a);
   const longest=Math.max(0,...recent.filter(p=>p.free).map(p=>p.b-p.a));
@@ -73,13 +87,18 @@ export function beregn(vakt, now = Date.now()) {
   // Active duty is cumulative mission time since the last qualifying reset,
   // excluding all gaps. Preserve the whole-shift total separately.
   const activeDuty=sorted.filter(e=>e.kind==="Oppdrag").reduce((sum,e)=>sum+Math.max(0,e.b-Math.max(dutySince,e.a)),0);
-  const deadline=threshold();
+  // Remaining duty is the earliest rule boundary if activity continues
+  // (or if ongoing rest is interrupted now), not 14h minus mission time.
+  // A triggered requirement stays at zero until 4h continuous free time.
+  const deadline=rollingBoundary();
   const remaining=alert?0:Math.max(0,deadline-now);
   const eightRemaining=vakt.type==="48"&&four?Math.max(0,8*H-currentBusy):null;
   const projection=alert?0:Math.min(remaining,eightRemaining??Infinity);
+  const dutyRemaining=uncertain||!["24","48"].includes(vakt.type)?null:projection;
   const projectedAt=now+projection;
-  return {uncertain,clockError,movement,overlap,segments,recent,restEvents,historyEvents,q,four,alert,deadline,
-    used,activeDuty,dutySince,remaining,projection,projectedAt,eightRemaining,currentRest,currentBusy,longest,
+  const resetRemaining=stopped||vakt.active||uncertain?null:Math.max(0,(alert?4:2)*H-currentRest);
+  return {uncertain,clockError,movement,overlap,endError,incomplete,stopped,resetRemaining,segments,recent,restEvents,historyEvents,q,four,alert,deadline,
+    used,activeDuty,dutySince,dutyRemaining,remaining,projection,projectedAt,eightRemaining,currentRest,currentBusy,longest,
     total:sorted.filter(e=>e.kind==="Oppdrag").reduce((s,e)=>s+e.b-e.a,0),
     freeTotal:restEvents.reduce((s,e)=>s+e.duration,0),
     count:raw.filter(e=>e.kind==="Oppdrag").length,
