@@ -934,71 +934,91 @@ body[data-theme="dag"] .heli-count-wrap select,body[data-theme="dag"] .heli-mach
 .display.heli-alert span{color:#fff}
 .display.heli-overtime{border-color:#e18b42}
 
-/* V1.3.2 TEST - inntil ti helikoptre, fast knapperekke, sÃ¸kbar ressursmeny. */
-.floating-clocks .tool>.tabs{
- grid-template-columns:minmax(155px,1.65fr) repeat(var(--visible-tools,5),minmax(100px,1fr));
- overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;
- scrollbar-color:#547394 transparent;
+/* V1.3.3 TEST â€“ unified helicopter panel and inline resource selection. */
+.floating-clocks .tool > .tabs {
+  grid-template-columns: minmax(175px,1.65fr) repeat(var(--visible-tools,5), minmax(112px,1fr));
+  overflow-x: auto!important;
+  overflow-y: hidden!important;
+  scrollbar-width: thin;
+  scrollbar-color: #6989ad transparent;
 }
-.floating-clocks .tool>.tabs:has(.tab:nth-child(9):not([data-hidden-by-role="true"])){
- grid-template-columns:minmax(170px,190px) repeat(var(--visible-tools,5),minmax(108px,1fr));
+.floating-clocks .tabs > .tab { height:100%!important; align-self:stretch; }
+.floating-clocks .tabs > .tab .tab-symbol { font-size:clamp(26px, calc(var(--opsix-strip-height,92px)*.39), 40px); }
+/* Resource search is an inline view, never a popup overlay. */
+.heli-machine-row {
+  position:static; z-index:auto;
+  display:grid; grid-template-columns:80px minmax(0,1fr);
+  align-items:center; gap:8px 12px;
+  margin-bottom:10px; min-width:0;
 }
-.floating-clocks .tabs>.tab{height:100%!important;align-self:stretch;}
-.floating-clocks .tab-symbol .heli-type-icon{
- width:clamp(32px,calc(var(--opsix-strip-height)*.55),58px)!important;
- height:clamp(23px,calc(var(--opsix-strip-height)*.46),48px)!important;
- object-fit:contain;display:block;filter:drop-shadow(0 1px 1px #0008);
+.heli-machine-row > label { font-size:13px; font-weight:750; white-space:nowrap; }
+.heli-picker {
+  display:flex; align-items:center; min-width:0; gap:7px;
 }
-.heli-machine-row{display:grid;grid-template-columns:70px minmax(170px,1fr);gap:7px 11px;align-items:center;position:relative;z-index:3;}
-.heli-machine-row .heli-picker{position:relative;min-width:0;display:flex;align-items:stretch;}
-.heli-machine-row .heli-machine-search{height:38px;width:100%;min-width:0;padding:7px 35px 7px 12px;border-radius:9px;border:1px solid #718dad;background:#142942;color:white;font:650 13px system-ui;}
-.heli-machine-row .heli-picker-toggle{position:absolute;right:2px;top:2px;height:34px;width:34px;background:transparent;border:0;color:inherit;font-size:24px;cursor:pointer;}
-.heli-machine-row .heli-machine-select[hidden]{display:none!important;}
-.heli-machine-row .heli-picker-results{position:absolute;top:calc(100% + 4px);right:0;left:0;max-height:210px;overflow-y:auto;background:#152a45;border:1px solid #7295bb;border-radius:10px;z-index:99;box-shadow:0 8px 28px #000a;padding:5px;}
-.heli-picker-results[hidden]{display:none!important;}
-.heli-picker-heading{font:750 11px system-ui;color:#a9d1f5;padding:7px 10px 3px;border-top:1px solid #435b74;}
-.heli-picker-heading:first-child{border-top:0;}
-.heli-picker-option{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:transparent;color:#f6faff;border-radius:6px;font:600 13px system-ui;cursor:pointer;}
-.heli-picker-option:hover,.heli-picker-option:focus-visible{background:#31618c;outline:none;}
-.heli-picker-empty{font:12px system-ui;color:#d5dfea;margin:8px;}
-.heli-machine-row .heli-custom-name{grid-column:2;max-width:none;width:100%;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"]{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:6px 12px;align-content:start;align-items:center;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-machine-row{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:70px minmax(0,1fr);margin:0 0 3px;z-index:9;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"]>.display{grid-column:1;grid-row:2;min-width:0;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-controls{grid-column:2;grid-row:2;min-width:0;}
-.floating-clocks .heli-machine-row .heli-machine-search{height:35px;max-width:340px;}
-.floating-clocks .heli-machine-row .heli-custom-name{grid-column:2;max-width:340px;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-card .time-label{font-size:12px;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-card{padding:10px 7px;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-card .time-row{gap:4px;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-segment{gap:2px;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-step{min-height:24px;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"] .heli-controls .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.floating-clocks .tool-panes>.pane[id^="helikopter"] .heli-controls .btn{min-height:40px;}
-@media(max-width:680px){
- .floating-clocks .tool-panes>.pane[id^="helikopter"]{grid-template-columns:1fr;}
- .floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-machine-row,
- .floating-clocks .tool-panes>.pane[id^="helikopter"]>.display,
- .floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-controls{grid-column:1;grid-row:auto;}
+.heli-machine-search {
+  height:42px; width:100%; min-width:0; padding:9px 11px;
+  border:1px solid #718dad; border-radius:9px;
+  color:var(--text); background:var(--field);
+  font:650 14px system-ui;
 }
-body[data-theme="dag"] .heli-machine-search{background:#fff;color:#12263e;}
-body[data-theme="dag"] .heli-picker-results{background:#f5f9fd;}
-body[data-theme="dag"] .heli-picker-heading{color:#2e577c;}
-body[data-theme="dag"] .heli-picker-option{color:#152a40;}
-body[data-theme="dag"] .heli-picker-option:hover{background:#c6e2f6;}
-
-/* V1.3.3: stabil ETE / ETA veksling og klikkbar nullstilling. */
-.heli-time-selector{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin:0 0 9px;}
-.heli-time-mode{border:1px solid #6f90b4;border-radius:8px;background:#193552;color:#dcecff;padding:7px 5px;font:700 12px system-ui;cursor:pointer;min-height:34px;}
-.heli-time-mode.active{background:#2b75bd;border-color:#a1d0ff;color:#fff;}
-.heli-time-mode:focus-visible{outline:3px solid #94d6ff;outline-offset:2px;}
-.heli-eta-row{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:64px;}
-.heli-eta-row label{font-size:12px;font-weight:700;}
-.heli-eta-row input{background:#10273f;border:1px solid #779cbe;color:#fff;border-radius:8px;padding:7px 9px;font:750 18px system-ui;min-width:130px;}
-.heli-eta-row strong{font-size:clamp(18px,2.5vw,30px);font-variant-numeric:tabular-nums;white-space:nowrap;}
-.heli-eta-row[hidden],.heli-eta-row [hidden],.heli-entry-row[hidden],.heli-controls button[hidden]{display:none!important;}
-.heli-controls #heliReset,.floating-clocks .heli-controls button[id^="heliReset"]{position:relative;z-index:2;cursor:pointer;pointer-events:auto;visibility:visible;}
-body[data-theme="dag"] .heli-time-mode{color:#193b60;background:#dce9f6;}
-body[data-theme="dag"] .heli-time-mode.active{color:#fff;background:#2265a7;}
-body[data-theme="dag"] .heli-eta-row input{color:#12263e;background:#fff;}
-@media(max-width:650px){.heli-eta-row{flex-wrap:wrap;}.heli-time-mode{font-size:11px;} }
+.heli-picker-toggle {
+  position:static; flex:0 0 auto;
+  min-width:62px; height:42px; padding:7px 11px;
+  border:1px solid #718dad; border-radius:9px;
+  background:#263e5d; color:#fff; font:700 13px system-ui;
+  cursor:pointer;
+}
+.heli-picker-results {
+  position:static; z-index:auto; grid-column:1/-1;
+  max-height:230px; width:100%; overflow-y:auto;
+  background:#132a46; border:1px solid #607e9e;
+  border-radius:10px; box-shadow:none; padding:5px;
+  overscroll-behavior:contain;
+}
+.heli-picker-results[hidden], .heli-machine-select[hidden], .heli-custom-name[hidden] {display:none!important;}
+.heli-picker-heading {padding:7px 10px 4px; font:750 12px system-ui; color:#bad8f4; border-top:1px solid #3a5067;}
+.heli-picker-heading:first-child {border-top:0;}
+.heli-picker-option {display:block; width:100%; text-align:left; padding:9px 10px; border:0; border-radius:6px; background:transparent; color:#fff; font:650 14px system-ui; cursor:pointer;}
+.heli-picker-option:hover,.heli-picker-option:focus-visible {background:#2c567e;outline:2px solid #8bbcf0;outline-offset:-2px;}
+.heli-picker-empty {padding:8px; color:var(--muted); font-size:13px;}
+.heli-machine-row .heli-custom-name {grid-column:2; width:100%; max-width:360px;}
+/* In choosing mode, only show the inline selector. It never covers times. */
+.pane.heli-choosing > .display, .pane.heli-choosing > .heli-controls { display:none!important; }
+.pane.heli-choosing > .heli-machine-row { margin-bottom:0; }
+.pane.heli-choosing .heli-picker { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+.pane.heli-choosing .heli-picker-results {display:block;grid-column:1/-1;}
+/* Operational helicopter panels: keep time editing and controls comfortably sized. */
+.floating-clocks .tool-panes > .pane[id^="helikopter"] {
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:12px 16px; align-items:start; align-content:start;
+  padding:12px;
+}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-machine-row { grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:80px minmax(0,1fr); }
+.floating-clocks .tool-panes > .pane[id^="helikopter"] > .display {grid-column:1;grid-row:2;min-width:0;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-controls {grid-column:2;grid-row:2;min-width:0;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"].heli-choosing > .heli-machine-row { grid-column:1/-1; }
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .time-card {padding:14px 12px;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .time-card .time-row {gap:9px;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .time-card .time-label {font-size:13px;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .time-step {min-height:28px;min-width:28px;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .heli-controls .actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .heli-controls .btn {min-height:42px;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"].heli-choosing > .display,
+.floating-clocks .tool-panes > .pane[id^="helikopter"].heli-choosing > .heli-controls {display:none!important;}
+@media(max-width:760px) {
+ .floating-clocks .tool-panes > .pane[id^="helikopter"] {grid-template-columns:minmax(0,1fr);}
+ .floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-machine-row,
+ .floating-clocks .tool-panes > .pane[id^="helikopter"] > .display,
+ .floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-controls {grid-column:1;grid-row:auto;}
+}
+@media(max-width:410px) {
+ .heli-machine-row, .floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-machine-row {grid-template-columns:1fr;}
+ .heli-machine-row .heli-custom-name {grid-column:1;}
+ .heli-machine-row > label {white-space:normal;}
+}
+body[data-theme="dag"] .heli-picker-results {background:#f5f9fd;}
+body[data-theme="dag"] .heli-picker-heading {color:#2e577c;}
+body[data-theme="dag"] .heli-picker-option {color:#152a40;}
+body[data-theme="dag"] .heli-picker-option:hover {background:#d3e8f8;}
+body[data-theme="dag"] .heli-picker-toggle {background:#e3e9f0;color:#142338;}

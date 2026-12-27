@@ -31,7 +31,7 @@
           <label><input type="checkbox" data-tool-choice="nedtelling"> Nedtelling</label>
         </div>
       </fieldset>
-      <div class="heli-count-wrap" id="heliCountWrap"><label for="heliCount">Antall helikopterklokker</label><select id="heliCount" aria-label="Antall uavhengige helikopterklokker"><option value="1">1 klokke</option><option value="2">2 klokker</option><option value="3">3 klokker</option><option value="4">4 klokker</option><option value="5">5 klokker</option><option value="6">6 klokker</option><option value="7">7 klokker</option><option value="8">8 klokker</option><option value="9">9 klokker</option><option value="10">10 klokker</option></select><small>Hver klokke har egen ressurs, tid og varsling.</small></div>
+      <div class="heli-count-wrap" id="heliCountWrap"><label for="heliCount">Antall helikopterklokker</label><select id="heliCount" aria-label="Antall uavhengige helikopterklokker"><option value="1">1 klokke</option><option value="2">2 klokker</option><option value="3">3 klokker</option><option value="4">4 klokker</option><option value="5">5 klokker</option><option value="6">6 klokker</option><option value="7">7 klokker</option><option value="8">8 klokker</option><option value="9">9 klokker</option><option value="10">10 klokker</option></select><small>Hver klokke har eget maskinnavn, tid og varsel.</small></div>
       <fieldset class="startup-group startup-appearance"><legend>Visning</legend>
         <label>Fargetema<select id="startupTheme"><option value="system">Følg systemet</option><option value="natt" selected>Natt</option><option value="dempet">Dempet</option><option value="dag">Dag</option></select></label>
         <label>Tekststørrelse<select id="startupTextSize"><option value="normal">100 %</option><option value="large">120 %</option><option value="extra">140 %</option></select></label>
@@ -108,7 +108,7 @@
                 <span class="tab-label">Metronom</span>
             </button>
             <button class="tab" data-tab="helikopter" aria-selected="false">
-                <span class="tab-symbol"><img class="heli-type-icon" src="heli-icons/heli-neutral.svg" alt="" aria-hidden="true"></span>
+                <span class="tab-symbol" aria-hidden="true">🚁</span>
                 <span class="tab-label">Helikopter</span>
                 <small id="heliBadge" class="tab-status" hidden></small>
             </button>
@@ -297,19 +297,10 @@
                 </div>
             </section>
             <section class="pane" id="helikopter" aria-label="Helikoptervarsling" hidden inert>
-                <div class="heli-machine-row"><label for="heliMachineSearch">Ressurs</label><div class="heli-picker"><input id="heliMachineSearch" class="heli-machine-search" type="text" placeholder="Søk eller velg ressurs …" autocomplete="off" aria-label="Søk etter ressurs" aria-expanded="false"><button id="heliPickerToggle" class="heli-picker-toggle" type="button" aria-label="Vis ressurser" aria-expanded="false">⌄</button><div id="heliPickerResults" class="heli-picker-results" hidden></div></div><select id="heliMachine" class="heli-machine-select" aria-label="Valgt ressurs" hidden></select><input id="heliCustomName" class="heli-custom-name" type="text" maxlength="36" placeholder="Skriv ressurs" aria-label="Egendefinert ressurs" hidden></div>
+                <div class="heli-machine-row"><label for="heliMachineSearch">Ressurs</label><div class="heli-picker"><input id="heliMachineSearch" class="heli-machine-search" type="text" placeholder="Søk eller velg ressurs …" autocomplete="off" aria-label="Søk etter ressurs" aria-expanded="false"><button id="heliPickerToggle" class="heli-picker-toggle" type="button" aria-label="Vis ressurser" aria-expanded="false">⌄</button><div id="heliPickerResults" class="heli-picker-results" hidden></div></div><select id="heliMachine" class="heli-machine-select" aria-label="Valgt ressurs" hidden></select><input id="heliCustomName" class="heli-custom-name" type="text" maxlength="36" placeholder="Skriv maskinnavn" aria-label="Egendefinert maskinnavn" hidden></div>
                 <div class="display heli-display time-card" id="heliBox">
                     <div class="time-unit-headings time-unit-headings-end" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
-                    <div class="heli-time-selector" role="group" aria-label="Velg tidsangivelse">
-                        <button type="button" class="heli-time-mode active" id="heliModeEte" aria-pressed="true">ETE · Tid igjen</button>
-                        <button type="button" class="heli-time-mode" id="heliModeEta" aria-pressed="false">ETA · Klokkeslett</button>
-                    </div>
-                    <div class="heli-eta-row" id="heliEtaRow" hidden>
-                        <label for="heliEtaInput">Forventet landing kl.</label>
-                        <input id="heliEtaInput" type="time" step="1" aria-label="Forventet landing, klokkeslett">
-                        <strong id="heliEtaLive" hidden>--:--:--</strong>
-                    </div>
-                    <div class="time-row heli-entry-row" id="heliEteRow">
+                    <div class="time-row heli-entry-row">
                         <span class="time-label">ETE</span>
                         <div id="heliDuration" class="time-parts time-value adjustable-time" role="group" aria-label="Tid til forventet landing" aria-describedby="heliError">
                             <div class="time-segment">

@@ -325,7 +325,7 @@ function onFloatingWindowResize() {
 
 // Én panelhøyde i en åpen økt hindrer at vinduet hopper for hvert verktøy.
 // Edge bestemmer endelig størrelse og plassering av Document Picture-in-Picture.
-const fixedPanelHeight = 310;
+const fixedPanelHeight = 410;
 function resizeFloatingToContent() {
  if (!floatingWindow) return;
  const maxUsableHeight = Math.max(collapsedFloatingHeight, (floatingWindow.screen.availHeight || 900) - 24);
@@ -438,32 +438,59 @@ function installHeliMachineSelect(number){
   select.append(optgroup);
  }
  select.value='';
- // Custom compact searchable menu; the native select remains the persistence source.
+ // Dedicated resource selection mode. Never overlay operational controls.
  const search=$(`heliMachineSearch${suffix}`), results=$(`heliPickerResults${suffix}`),toggle=$(`heliPickerToggle${suffix}`);
  const options=HELI_RESOURCES.flatMap(group=>group.items.map(([value,label])=>({value,label,group:group.group})));
+ const pane=search.closest('.pane');
+ const picker=search.closest('.heli-picker');
  let open=false;
- function setOpen(value){open=!!value;results.hidden=!open;search.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-expanded',String(open));if(open)showChoices(search.value);}
  function showChoices(query=''){
-   const needle=query.trim().toLocaleLowerCase('nb-NO');results.replaceChildren();
+   const needle=query.trim().toLocaleLowerCase('nb-NO');
    const matches=options.filter(x=>x.value==='__custom__'||x.label.toLocaleLowerCase('nb-NO').includes(needle)||x.group.toLocaleLowerCase('nb-NO').includes(needle));
-   if(!matches.length){const p=document.createElement('p');p.textContent='Ingen treff';p.className='heli-picker-empty';results.append(p);}
-   let lastGroup='';
+   results.replaceChildren();
+   let group='';
+   if(!matches.length){const message=document.createElement('p');message.className='heli-picker-empty';message.textContent='Ingen treff – velg egendefinert maskinnavn.';results.append(message);}
    for(const item of matches){
-     if(item.group!==lastGroup){const heading=document.createElement('div');heading.className='heli-picker-heading';heading.textContent=item.group;results.append(heading);lastGroup=item.group;}
-     const b=document.createElement('button');b.type='button';b.className='heli-picker-option';b.textContent=item.label;b.dataset.value=item.value;
-     b.addEventListener('click',()=>{select.value=item.value;select.dispatchEvent(new Event('change',{bubbles:true}));setOpen(false);if(item.value==='__custom__')custom.focus();});results.append(b);
+     if(item.group!==group){const heading=document.createElement('div');heading.className='heli-picker-heading';heading.textContent=item.group;results.append(heading);group=item.group;}
+     const choice=document.createElement('button');choice.type='button';choice.className='heli-picker-option';choice.textContent=item.label;
+     choice.addEventListener('click',()=>{
+       select.value=item.value;
+       select.dispatchEvent(new Event('change',{bubbles:true}));
+       setOpen(false);
+       if(item.value==='__custom__')custom.focus();
+       else toggle.focus();
+     });
+     results.append(choice);
    }
  }
- function syncPicker(){search.value=select.value==='__custom__'?(custom.value||'Egendefinert'):select.value;}
+ function setOpen(value){
+   open=Boolean(value);
+   pane.classList.toggle('heli-choosing',open);
+   results.hidden=!open;
+   search.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.textContent=open?'Lukk':'Velg';
+   toggle.setAttribute('aria-label',open?'Lukk ressurslisten':'Velg ressurs');
+   if(open){
+      search.value='';
+      showChoices('');
+      // Prevent a previous scroll position from obscuring the resource list.
+      pane.scrollTop=0;
+   } else syncPicker();
+ }
+ function syncPicker(){
+    if(!open)search.value=select.value==='__custom__'?(custom.value||'Egendefinert'):select.value;
+ }
  select.addEventListener('change',()=>{custom.hidden=select.value!=='__custom__';syncPicker();updateHeliNames();saveSession(true);});
- custom.addEventListener('input',()=>{if(select.value==='__custom__')syncPicker();updateHeliNames();saveSession(true);});
- search.addEventListener('focus',()=>{search.select();setOpen(true);});
- search.addEventListener('input',()=>setOpen(true));
- search.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false);if(event.key==='Enter'&&open){event.preventDefault();results.querySelector('.heli-picker-option')?.click();}});
- toggle.addEventListener('click',()=>{setOpen(!open);if(open){search.value='';showChoices('');search.focus();}});
- // When focus moves outside the picker, close it; don't prevent pointer selection.
- const picker=search.closest('.heli-picker');
- picker.addEventListener('focusout',()=>{setTimeout(()=>{if(!picker.contains(picker.ownerDocument.activeElement))setOpen(false);},100);});
+ custom.addEventListener('input',()=>{syncPicker();updateHeliNames();saveSession(true);});
+ search.addEventListener('focus',()=>{if(!open)setOpen(true);});
+ search.addEventListener('input',()=>{if(!open)setOpen(true);showChoices(search.value);});
+ search.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();setOpen(false);toggle.focus();}
+    if(event.key==='Enter'&&open){event.preventDefault();results.querySelector('.heli-picker-option')?.click();}
+ });
+ toggle.addEventListener('click',()=>{setOpen(!open);if(open)search.focus();});
+ // Do not dismiss the list when selecting a result; choice handles closing.
  select._syncPicker=syncPicker;
  syncPicker();
 }
@@ -478,13 +505,7 @@ function updateHeliNames(){
   const title=heliName(number);
   tab.querySelector('.tab-label').textContent=title;
   tab.title=`Helikoptervarsling: ${title}`;
-  const icon=tab.querySelector('.heli-type-icon');
-  if(icon){
-   const name=title.trim().toUpperCase();
-   const kind=/^LA(?:\s|\d|-)/.test(name)?'h145':/^RH(?:\s|-)/.test(name)?'aw101':/^HEP(?:\s|-|\d)/.test(name)?'aw169':'heli-neutral';
-   const path=new URL(`heli-icons/${kind}.svg`, window.location.href).href;
-   if(icon.getAttribute('src')!==path)icon.setAttribute('src',path);
-  }
+
  }
 }
 for(let number=1;number<=HELI_LIMIT;number++)installHeliMachineSelect(number);
@@ -1710,7 +1731,7 @@ for(let number=1;number<=HELI_LIMIT;number++){
  const suffix=number===1?'':String(number);
  const model=number===1?state.heli:{start:null,lastAlarm:null,acknowledged:false};
  const instance={number,suffix,model,tones:new Set(),playback:null,
-  mode:'ete', duration:timeParts(`heliDuration${suffix}`),warning:timeParts(`heliWarning${suffix}`),
+  duration:timeParts(`heliDuration${suffix}`),warning:timeParts(`heliWarning${suffix}`),
   tab:tool.querySelector(`[data-tab="${number===1?'helikopter':`helikopter${number}`}"]`)};
  if(number>1)extraHelis.push({number,get start(){return model.start;},model});
  heliInstances.push(instance);
@@ -1731,94 +1752,29 @@ async function playHeliSound(inst){
 function heliError(inst,message){
  const error=$(`heliError${inst.suffix}`);error.textContent=message;error.hidden=!message;
 }
-// Hver instans har én tidsmodell. ETA er absolutt klokkeslett, ETE er tid igjen.
-const heliClockTime = timestamp => {
- const d=new Date(timestamp);
- return `${fmt2(d.getHours())}:${fmt2(d.getMinutes())}:${fmt2(d.getSeconds())}`;
-};
-function heliEtaToDuration(value,now=Date.now()){
- const match=/^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value||'');
- if(!match)return null;
- const hours=Number(match[1]),minutes=Number(match[2]),seconds=Number(match[3]||0);
- if(hours>23||minutes>59||seconds>59)return null;
- const arrival=new Date(now);arrival.setHours(hours,minutes,seconds,0);
- if(arrival.getTime()<=now)arrival.setDate(arrival.getDate()+1);
- return arrival.getTime()-now;
-}
-function heliRemainingMs(inst){
- if(inst.model.start===null)return null;
- return inst.model.duration-(performance.now()-inst.model.start);
-}
-function setHeliMode(inst,mode,persist=true){
- const {suffix,model,duration}=inst;
- if(mode!=='ete'&&mode!=='eta')return;
- if(model.start===null){
-  if(mode==='eta'&&inst.mode!=='eta'){
-   const entered=duration.read({silent:true});
-   if(entered){
-    const arrival=Date.now()+durationMs(entered);
-    $(`heliEtaInput${suffix}`).value=heliClockTime(arrival);
-   }
-  }else if(mode==='ete'&&inst.mode==='eta'){
-   const remaining=heliEtaToDuration($(`heliEtaInput${suffix}`).value);
-   if(remaining!==null)duration.write(formatCountdown(remaining));
-  }
- }
- inst.mode=mode;
- $(`heliModeEte${suffix}`).classList.toggle('active',mode==='ete');
- $(`heliModeEta${suffix}`).classList.toggle('active',mode==='eta');
- $(`heliModeEte${suffix}`).setAttribute('aria-pressed',String(mode==='ete'));
- $(`heliModeEta${suffix}`).setAttribute('aria-pressed',String(mode==='eta'));
- $(`heliEteRow${suffix}`).hidden=mode!=='ete';
- $(`heliEtaRow${suffix}`).hidden=mode!=='eta';
- if(model.start!==null){
-  $(`heliEtaInput${suffix}`).hidden=true;
-  $(`heliEtaLive${suffix}`).hidden=false;
- }else{
-  $(`heliEtaInput${suffix}`).hidden=false;
-  $(`heliEtaLive${suffix}`).hidden=true;
- }
- if(persist && typeof saveSession==='function')saveSession(true);
-}
 for(const inst of heliInstances){
  const {suffix,model,duration,warning}=inst;
- const etaInput=$(`heliEtaInput${suffix}`);
- $(`heliModeEte${suffix}`).addEventListener('click',()=>{setHeliMode(inst,'ete');render();});
- $(`heliModeEta${suffix}`).addEventListener('click',()=>{setHeliMode(inst,'eta');render();});
- etaInput.addEventListener('change',()=>{
-  if(model.start!==null)return;
-  const remaining=heliEtaToDuration(etaInput.value);
-  if(remaining===null){heliError(inst,'Velg et gyldig ETA-klokkeslett.');return;}
-  duration.write(formatCountdown(remaining));
-  heliError(inst,'');saveSession(true);render();
- });
  for(const field of [duration,warning]){
   field.group.addEventListener('input',()=>{heliError(inst,'');render();});
   field.group.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))$(`heliStart${suffix}`).click();});
  }
  $(`heliStart${suffix}`).addEventListener('click',()=>{
   if(model.start!==null)return;
-  const parts=duration.read(),warn=warning.read();
+  const parts=duration.read(),warn=parts&&warning.read();
   if(!parts||!warn){heliError(inst,'Kontroller timer, minutter og sekunder.');return;}
-  const total=inst.mode==='eta'?heliEtaToDuration(etaInput.value):durationMs(parts);
-  const margin=durationMs(warn);
-  if(total===null){heliError(inst,'Angi et gyldig ETA-klokkeslett.');return;}
+  const total=durationMs(parts),margin=durationMs(warn);
   if(total<=0){heliError(inst,'Angi tid igjen til landing.');return;}
   getAudio();heliError(inst,'');
   Object.assign(model,{start:performance.now(),duration:total,warning:margin,acknowledged:false,lastAlarm:null});
   warning.write(formatCountdown(margin));saveSession(true);render();
  });
  $(`heliReset${suffix}`).addEventListener('click',()=>{
-  // Ikke bruk window.confirm fra hovedvinduet når panelet ligger i Document PiP.
-  // Det kan blokkere/nullstille-trykket i enkelte Edge-oppsett.
+  if(model.start!==null&&!window.confirm(`Nullstill helikopterklokken ${heliName(inst.number)}?`))return;
   stopHeliSound(inst);
-  Object.assign(model,{start:null,lastAlarm:null,acknowledged:false,duration:defaultLandingDuration,warning:defaultLandingWarning});
+  Object.assign(model,{start:null,lastAlarm:null,acknowledged:false});
   duration.write(formatCountdown(defaultLandingDuration));
   warning.write(formatCountdown(defaultLandingWarning));
-  etaInput.value=heliClockTime(Date.now()+defaultLandingDuration);
-  heliError(inst,'');
-  setHeliMode(inst,inst.mode);
-  saveSession(true);render();
+  heliError(inst,'');saveSession(true);render();
  });
  $(`heliAck${suffix}`).addEventListener('click',()=>{
   model.acknowledged=true;stopHeliSound(inst);saveSession(true);render();
@@ -1835,13 +1791,8 @@ function renderHeliInstance(inst){
  }
  const time=ms<=-1000?'−'+formatCountdown(Math.floor(-ms/1000)*1000):formatCountdown(Math.max(0,ms));
  $(`heliTime${suffix}`).textContent=time;
- $(`heliTime${suffix}`).hidden=!active || inst.mode!=='ete';
+ $(`heliTime${suffix}`).hidden=!active;
  duration.group.hidden=active;
- const expectedArrival=Date.now()+ms;
- const etaLive=$(`heliEtaLive${suffix}`);
- etaLive.textContent=heliClockTime(expectedArrival);
- etaLive.hidden=!active || inst.mode!=='eta';
- $(`heliEtaInput${suffix}`).hidden=active;
  warning.readOnly(active);
  const durationParts=duration.read({silent:true}), warningParts=warning.read({silent:true});
  const timelineDuration=active?model.duration:durationParts?durationMs(durationParts):defaultLandingDuration;
@@ -2041,7 +1992,7 @@ function saveSession(force=false){
    breaths:state.breaths.slice(-500),
    pauses:state.pauses.map(p=>({type:p.type,label:p.label,time:p.time,triggered:!!p.triggered})),
    heli:{active:h.start!==null, duration:h.duration,warning:h.warning, elapsed:h.start!==null?Math.max(0,performance.now()-h.start):0, acknowledged:h.acknowledged},
-   helis:heliInstances.map(inst=>({number:inst.number,active:inst.model.start!==null,duration:inst.model.duration,warning:inst.model.warning,elapsed:inst.model.start!==null?Math.max(0,performance.now()-inst.model.start):0,acknowledged:!!inst.model.acknowledged,mode:inst.mode,resource:$(`heliMachine${inst.suffix}`).value,custom:$(`heliCustomName${inst.suffix}`).value})),
+   helis:heliInstances.map(inst=>({number:inst.number,active:inst.model.start!==null,duration:inst.model.duration,warning:inst.model.warning,elapsed:inst.model.start!==null?Math.max(0,performance.now()-inst.model.start):0,acknowledged:!!inst.model.acknowledged,resource:$(`heliMachine${inst.suffix}`).value,custom:$(`heliCustomName${inst.suffix}`).value})),
    events:{start:eventState.start,items:eventState.events.slice(-250)}
   };
   localStorage.setItem(SESSION_KEY,JSON.stringify(snapshot));
@@ -2101,7 +2052,6 @@ function restoreSession(){
   for(const saved of savedHelis){
    const inst=heliInstances.find(x=>x.number===saved.number);
    if(!inst)continue;
-   inst.mode=saved.mode==='eta'?'eta':'ete';
    const machine=$(`heliMachine${inst.suffix}`),custom=$(`heliCustomName${inst.suffix}`);
    if(saved.resource && Array.from(machine.options).some(x=>x.value===saved.resource))machine.value=saved.resource;
    if(typeof saved.custom==='string')custom.value=saved.custom.slice(0,36);
@@ -2116,13 +2066,6 @@ function restoreSession(){
     inst.warning.write(formatCountdown(inst.model.warning));
     important=true;
    }
-  }
-  for(const inst of heliInstances){
-   if(inst.model.start===null){
-    const raw=inst.duration.read({silent:true});
-    $(`heliEtaInput${inst.suffix}`).value=heliClockTime(Date.now()+(raw?durationMs(raw):defaultLandingDuration));
-   }
-   setHeliMode(inst,inst.mode,false);
   }
   updateHeliNames();
   const e=data.events||{};
@@ -2152,10 +2095,6 @@ document.addEventListener('visibilitychange', render);
 window.addEventListener('focus', render);
 
 restoreSession();
-for(const inst of heliInstances){
- if(!restoredSession)setHeliMode(inst,'ete',false);
- $(`heliEtaInput${inst.suffix}`).value ||= heliClockTime(Date.now()+defaultLandingDuration);
-}
 showHeliCountChooser();
 updateHeliNames();
 updateBpmView();
