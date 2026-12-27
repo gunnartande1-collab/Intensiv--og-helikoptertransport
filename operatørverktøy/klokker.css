@@ -709,3 +709,112 @@ body:not(.floating-clocks) > .floating-notice:not([hidden]) p {font-size:13px;li
 body:not(.floating-clocks) > .floating-notice:not([hidden]) .btn {min-height:36px;padding:5px 12px;margin-right:6px;font-size:12px;}
 body:not(.floating-clocks) > .floating-notice[hidden] {display:none;}
 @media(max-width:520px){.tool-options{grid-template-columns:repeat(2,minmax(0,1fr));}.startup-logo{width:42px;height:42px;flex-basis:42px;}}
+
+/* OPSIX V1.2.4 TEST â€“ Ã©n klokkerekke, identisk knappehÃ¸yde, adaptiv skalering */
+.floating-clocks .tool > .tabs {
+  --opsix-strip-height:92px;
+  display:grid;
+  grid-template-columns:var(--clock-track,minmax(0,1.75fr)) repeat(var(--visible-tools,5),minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr);
+  align-items:stretch;
+  box-sizing:border-box;
+  height:var(--opsix-strip-height);
+  min-height:0;
+  max-height:140px;
+  overflow-x:hidden;
+  overflow-y:hidden;
+  padding:3px;
+  gap:3px;
+}
+.floating-clocks .tabs > .tab,
+.floating-clocks .tabs > .tab:not([hidden]) {
+  display:grid;
+  box-sizing:border-box;
+  grid-template-rows:minmax(0,1fr) minmax(12px,auto) 15px;
+  align-items:center;
+  justify-items:center;
+  align-content:stretch;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  min-width:0;
+  padding:3px 2px 2px;
+  gap:1px;
+  overflow:hidden;
+  line-height:1.1;
+  font-size:clamp(9px,1.35cqw,12px);
+}
+.floating-clocks .tab-symbol {
+  display:grid;
+  place-items:center;
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  font-size:clamp(20px, min(5.5cqw, calc(var(--opsix-strip-height) * .40)), 48px);
+  line-height:1;
+}
+.floating-clocks .tab-symbol svg,
+.floating-clocks [data-tab="stoppeklokke"] .tab-symbol svg {
+  width:clamp(20px, min(5.5cqw, calc(var(--opsix-strip-height) * .40)), 48px);
+  height:clamp(20px, min(5.5cqw, calc(var(--opsix-strip-height) * .40)), 48px);
+  max-width:100%;
+  max-height:100%;
+}
+.floating-clocks .tab-label {
+  align-self:center;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:inherit;
+  line-height:1.15;
+}
+.floating-clocks .tab-status {
+  display:block;
+  grid-row:3;
+  height:15px;
+  min-height:15px;
+  max-width:100%;
+  font-size:clamp(8px,1.2cqw,11px);
+  line-height:15px;
+  overflow:hidden;
+  text-overflow:clip;
+  white-space:nowrap;
+}
+.floating-clocks .tab-status[hidden]{display:block!important;visibility:hidden;}
+.floating-clocks .floating-clock {
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+  min-height:0;
+  min-width:0;
+  max-width:100%;
+  gap:3px;
+  overflow:hidden;
+  padding:3px 11px 3px 2px;
+}
+.floating-clocks #floatingTime {
+  display:block;
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  white-space:nowrap!important;
+  overflow:hidden;
+  line-height:1.08;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:'tnum' 1;
+  letter-spacing:0;
+  flex:0 1 auto;
+}
+.floating-clocks #floatingDate {display:block;white-space:nowrap;line-height:1.1;max-width:100%;}
+/* Paneler opprettes utenfor grid-raden; de fÃ¥r ikke endre stripens hÃ¸yde. */
+.floating-clocks .tool.floating-expanded > .tabs {flex:0 0 var(--opsix-strip-height);}
+.floating-clocks .tool > .tabs {flex:0 0 var(--opsix-strip-height);}
+.floating-clocks .tool > .tool-panes {flex:1 1 auto;min-height:0;}
+@media(max-width:620px) {
+  .floating-clocks .tool > .tabs {gap:2px;padding:2px;}
+  .floating-clocks .tabs > .tab {font-size:clamp(8px,1.45cqw,11px);}
+}

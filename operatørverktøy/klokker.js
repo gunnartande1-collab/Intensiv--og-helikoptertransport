@@ -70,7 +70,13 @@ let floatingWindow = null;
 
 let floatingLayoutObserver = null;
 
+// Høyden er felles for klokke og samtlige knapper. Panelet endrer aldri denne.
 const defaultStripHeight = 92;
+const minStripHeight = 76;
+const maxStripHeight = 140;
+let floatingResizeGuard = false;
+let programmaticResizeUntil = 0;
+let clockFitKey = '';
 
 let collapsedFloatingHeight = defaultStripHeight;
 
@@ -157,19 +163,23 @@ function fitFloatingClock() {
 
  if (clock.hidden) return;
 
- const width = clock.clientWidth - 6;
+ const width = Math.max(0, clock.clientWidth - 15);
 
- const height = clock.clientHeight - 2;
+ const height = Math.max(0, clock.clientHeight - 8);
 
  if (width <= 0 || height <= 0) return;
 
+ const fitKey = `${Math.round(width)}:${Math.round(height)}`;
+ if (clockFitKey === fitKey) return;
+ clockFitKey = fitKey;
 
 
- const dateFont = Math.min(15, Math.max(10, width / 13));
+
+ const dateFont = Math.min(16, Math.max(9, Math.min(width / 12, height * .19)));
 
  floatingDate.style.fontSize = `${dateFont.toFixed(1)}px`;
 
- const availableHeight = height - dateFont - 2;
+ const availableHeight = Math.max(10, (height - dateFont - 7) * .88);
 
  const context = floatingWindow.document.createElement('canvas').getContext('2d');
 
@@ -185,9 +195,9 @@ function fitFloatingClock() {
 
  const relativeWidth = context.measureText(timeText).width / 100 - (timeText.length - 1) * .02;
 
- const fontSize = Math.min(64, availableHeight, width / relativeWidth * .97);
+ const fontSize = Math.min(76, availableHeight, width / relativeWidth * .96);
 
- floatingTime.style.fontSize = `${Math.max(15, fontSize).toFixed(1)}px`;
+ floatingTime.style.fontSize = `${Math.max(9, fontSize).toFixed(1)}px`;
 
 }
 
@@ -259,6 +269,38 @@ function panelOpensAbove(popup) {
 
 }
 
+// Picture-in-Picture kan endres i størrelse av operatøren. Alle knapper får
+// identisk høyde; åpne paneler legger seg utenfor selve knapperekken.
+function setStripHeight(height, save = false) {
+ const next = Math.round(Math.min(maxStripHeight, Math.max(minStripHeight, height)));
+ collapsedFloatingHeight = next;
+ floatingTabs.style.setProperty('--opsix-strip-height', `${next}px`);
+ clockFitKey = '';
+ fitFloatingClock();
+ if (save) {
+   try {localStorage.setItem('opsix-strip-height-v124', String(next));} catch {}
+ }
+}
+function onFloatingWindowResize() {
+ if (!floatingWindow || floatingResizeGuard || Date.now() < programmaticResizeUntil) return;
+ if (activeTool) {
+   fitFloatingClock();
+   return;
+ }
+ const observed = Math.round(floatingWindow.innerHeight);
+ const bounded = Math.min(maxStripHeight, Math.max(minStripHeight, observed));
+ setStripHeight(bounded, true);
+ // Behold den faktiske stripen kompakt. Nettleseren kan begrense resizeTo.
+ if (observed > maxStripHeight + 5 || observed < minStripHeight - 5) {
+   try {
+     floatingResizeGuard = true;
+     programmaticResizeUntil = Date.now() + 450;
+     floatingWindow.resizeBy(0, bounded - observed);
+   } catch {}
+   finally {floatingResizeGuard = false;}
+ }
+}
+
 function resizeFloatingToContent() {
 
  if (!floatingWindow) return;
@@ -275,7 +317,10 @@ function resizeFloatingToContent() {
 
  try {
 
-   if (Math.abs(difference) > 2) floatingWindow.resizeBy(0, difference);
+   if (Math.abs(difference) > 2) {
+     programmaticResizeUntil = Date.now() + 450;
+     floatingWindow.resizeBy(0, difference);
+   }
 
  } catch {
 
@@ -289,7 +334,7 @@ function toggleTool(id) {
 
  if (floatingWindow && !activeTool && id) {
 
-   collapsedFloatingHeight = floatingWindow.innerHeight;
+   setStripHeight(collapsedFloatingHeight);
 
    tool.classList.toggle('floating-panel-above', panelOpensAbove(floatingWindow));
 
@@ -460,6 +505,19 @@ floatingLaunch.addEventListener('click', async () => {
    });
 
    floatingWindow = popup;
+   // Bruk sist valgte høyde når Edge støtter programmatisk endring.
+   let savedStripHeight = defaultStripHeight;
+   try { const saved = Number(localStorage.getItem('opsix-strip-height-v124'));
+     if (Number.isFinite(saved) && saved >= minStripHeight && saved <= maxStripHeight) savedStripHeight = saved;
+   } catch {}
+   setStripHeight(savedStripHeight);
+   if (savedStripHeight !== defaultStripHeight) {
+     try {
+       programmaticResizeUntil = Date.now() + 450;
+       popup.resizeBy(0, savedStripHeight - popup.innerHeight);
+     } catch {}
+   }
+   popup.addEventListener('resize', onFloatingWindowResize);
 
    const popupDocument = popup.document;
 
@@ -495,6 +553,8 @@ floatingLaunch.addEventListener('click', async () => {
 
      displayedSecond = undefined;
 
+     clockFitKey = '';
+     floatingTabs.style.removeProperty('--opsix-strip-height');
      floatingTime.style.removeProperty('font-size');
 
      floatingDate.style.removeProperty('font-size');
@@ -527,6 +587,7 @@ floatingLaunch.addEventListener('click', async () => {
    if (!(await stylesheetReady) || popup.closed || floatingWindow !== popup) return;
 
    popupDocument.body.classList.add('floating-clocks');
+   setStripHeight(collapsedFloatingHeight);
 
    syncFloatingAppearance();
 
@@ -561,6 +622,7 @@ floatingLaunch.addEventListener('click', async () => {
      });
 
      floatingLayoutObserver.observe($('floatingClock'));
+     floatingLayoutObserver.observe(floatingTabs);
 
      for (const pane of toolPanels) floatingLayoutObserver.observe(pane);
 
