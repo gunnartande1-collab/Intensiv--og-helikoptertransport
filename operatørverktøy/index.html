@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#071426">
 
-    <title>Operatørverktøy | OPSIX</title>
+    <title>Operatørverktøy | OPSIX V1.3.7 TEST</title>
 
     <link rel="icon" href="/assets/opsix-x-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="/assets/opsix-x-192.png">
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261227-135-layout">
-    <script src="klokker.js?v=20261227-135-layout" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261227-137-reset-eta">
+    <script src="klokker.js?v=20261227-137-reset-eta" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
@@ -209,39 +209,34 @@
                 </div>
             </section>
             <section class="pane" id="stoppeklokke" aria-label="Stoppeklokke" hidden inert>
-                <div class="display time-display time-card">
-                    <div class="time-unit-headings" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
-                    <strong class="time-value" id="stopDisplay">00:00:00</strong>
+              <div class="stop-main">
+                <div class="display time-display time-card stop-clock-card">
+                  <div class="time-unit-headings" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
+                  <strong class="time-value" id="stopDisplay">00:00:00</strong>
                 </div>
-                <div class="actions two">
-                    <button id="stopStart" class="btn primary">▶ Start</button>
-                    <button id="stopReset" class="btn">↻ Nullstill</button>
+                <div class="stop-actions">
+                  <button id="stopStart" class="btn primary" type="button">▶ Start</button>
+                  <button type="button" class="btn" id="eventToggle">▶ Start hendelse</button>
+                  <button id="stopReset" class="btn" type="button">↻ Nullstill</button>
                 </div>
-                <section class="events-panel" aria-label="Hendelsesregistrering">
-                  <h2>Hendelsesregistrering <small>(rier, kramper og annet)</small></h2>
-                  <p class="events-hint">Hendelsesregistrering starter stoppeklokken ved behov. Pause avslutter en pågående hendelse, og nullstilling rydder begge deler.</p>
-                  <div class="events-actions">
-                    <button type="button" class="btn primary" id="eventToggle">▶ Start hendelse</button>
-                    <button type="button" class="btn" id="eventClear" disabled>Fjern hendelser</button>
-                  </div>
-                  <p id="eventStatus" role="status">Ingen hendelse pågår</p>
-                  <div class="events-scroll"><table class="events-table"><thead><tr><th>Nr.</th><th>Fra kl.</th><th>Til kl.</th><th>Varighet</th><th>Opphold</th></tr></thead><tbody id="eventRows"><tr><td colspan="5">Ingen registrerte hendelser</td></tr></tbody></table></div>
-                </section>
+              </div>
+              <section class="events-panel" aria-label="Hendelsesregistrering">
+                <div class="events-heading"><strong>Hendelser</strong><span id="eventStatus" role="status">Ingen hendelse pågår</span></div>
+                <div class="events-scroll"><table class="events-table"><thead><tr><th>Nr.</th><th>Fra kl.</th><th>Til kl.</th><th>Varighet</th><th>Opphold</th></tr></thead><tbody id="eventRows"><tr><td colspan="5">Ingen registrerte hendelser</td></tr></tbody></table></div>
+                <button type="button" id="eventClear" hidden disabled>Fjern hendelser</button>
+              </section>
             </section>
-            <section class="pane" id="pusteteller" aria-label="Pusteteller">
-                <div class="display breath-display" id="breathBox">
-                    <strong id="breathCount">0</strong>
-                    <span>Registrerte pust</span>
-                    <div class="breath-result" id="breathResult" role="status" aria-live="polite" aria-atomic="true">
-                        Registrer minst 2 pust og 10 sekunder for beregning
-                    </div>
-                    <span class="observation" id="breathTime">Observasjon 00:00 / 01:00</span>
-                </div>
-                <button type="button" class="btn primary big-breath" id="breathTap">Registrer pust</button>
-                <div class="actions two">
-                    <button id="breathUndo" class="btn neutral-dark" type="button" disabled>Fjern siste</button>
-                    <button id="breathReset" class="btn danger" type="button">Nullstill</button>
-                </div>
+            <section class="pane" id="pusteteller" aria-label="Pusteteller" hidden inert>
+              <div class="display breath-display" id="breathBox">
+                <span class="rf-heading">Anslått respirasjonsfrekvens</span>
+                <div class="breath-result" id="breathResult" role="status" aria-live="polite" aria-atomic="true">Beregner RF …</div>
+                <div class="breath-meta"><span>Registrerte pust: <strong id="breathCount">0</strong></span><span id="breathTime">Observasjon 00:00</span></div>
+              </div>
+              <button type="button" class="btn primary big-breath" id="breathTap">Registrer pust</button>
+              <div class="actions two">
+                <button id="breathUndo" class="btn neutral-dark" type="button" disabled>Fjern siste</button>
+                <button id="breathReset" class="btn danger" type="button">Nullstill</button>
+              </div>
             </section>
             <section class="pane" id="pause" aria-label="Pause" hidden inert>
                 <div class="display time-card pause-box" id="pauseBox">
@@ -296,13 +291,15 @@
                     <p id="pauseSaveStatus" class="pause-save-status" role="status" aria-live="polite" data-state="empty">Ingen pauser lagret</p>
                 </div>
             </section>
-            <section class="pane" id="helikopter" aria-label="Helikoptervarsling" hidden inert>
-                <div class="heli-machine-row"><label for="heliMachineSearch">Ressurs</label><div class="heli-picker"><input id="heliMachineSearch" class="heli-machine-search" type="text" placeholder="Søk eller velg ressurs …" autocomplete="off" aria-label="Søk etter ressurs" aria-expanded="false"><button id="heliPickerToggle" class="heli-picker-toggle" type="button" aria-label="Vis ressurser" aria-expanded="false">⌄</button><div id="heliPickerResults" class="heli-picker-results" hidden></div></div><select id="heliMachine" class="heli-machine-select" aria-label="Valgt ressurs" hidden></select><input id="heliCustomName" class="heli-custom-name" type="text" maxlength="36" placeholder="Skriv maskinnavn" aria-label="Egendefinert maskinnavn" hidden></div>
-                <div class="display heli-display time-card" id="heliBox">
-                    <div class="time-unit-headings time-unit-headings-end" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
-                    <div class="time-row heli-entry-row">
-                        <span class="time-label">ETE</span>
-                        <div id="heliDuration" class="time-parts time-value adjustable-time" role="group" aria-label="Tid til forventet landing" aria-describedby="heliError">
+            <section class="pane heli-v137" id="helikopter" aria-label="Helikoptervarsling" hidden inert>
+              <div class="heli-left" id="heliBox">
+                <div class="heli-resource-row"><label for="heliCustomName">Ressurs</label><input id="heliCustomName" class="heli-name-input" type="text" maxlength="24" placeholder="LA 1-1 / RH Rygge" autocomplete="off" spellcheck="false"></div>
+                <div class="heli-time-grid">
+                  <div class="heli-time-group">
+                    <label class="heli-field-title">ETE · Tid igjen</label>
+                    <div class="time-unit-headings" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
+                    <div class="heli-time-box">
+                      <div id="heliDuration" class="time-parts time-value adjustable-time" role="group" aria-label="Tid til forventet landing" aria-describedby="heliError">
                             <div class="time-segment">
                                 <input type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Tid til forventet landing – timer" data-max="99" value="00">
                                 <div class="time-steps">
@@ -327,11 +324,23 @@
                                 </div>
                             </div>
                         </div>
-                        <strong class="time-value" id="heliTime" role="timer" hidden>00:03:00</strong>
+                      <strong class="time-value heli-running-value" id="heliTime" role="timer" hidden>00:03:00</strong>
                     </div>
-                    <div class="time-row heli-entry-row heli-warning-setting">
-                        <span class="time-label">Varslingsmargin før landing</span>
-                        <div id="heliWarning" class="time-parts time-value adjustable-time" role="group" aria-label="Varslingsmargin før landing" aria-describedby="heliError">
+                  </div>
+                  <div class="heli-time-group">
+                    <label class="heli-field-title" for="heliETAEdit">ETA · Landing kl.</label>
+                    <div class="time-unit-headings" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
+                    <div class="heli-time-box heli-eta-box">
+                      <input type="time" id="heliETAEdit" class="heli-eta-edit" step="1" aria-label="Forventet landingstid, timer minutter sekunder">
+                      <strong class="time-value heli-eta-value" id="heliETAValue" hidden>00:00:00</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="heli-bottom-grid">
+                  <div class="heli-time-group heli-warning-group">
+                    <label class="heli-field-title">Varslingsmargin før landing</label>
+                    <div class="time-unit-headings" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
+                    <div class="heli-time-box"><div id="heliWarning" class="time-parts time-value adjustable-time" role="group" aria-label="Varslingsmargin før landing" aria-describedby="heliError">
                             <div class="time-segment">
                                 <input type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Varslingsmargin før landing – timer" data-max="99" value="00">
                                 <div class="time-steps">
@@ -355,33 +364,27 @@
                                     <button type="button" class="time-step" data-step="1" aria-label="Øk sekunder: Varslingsmargin før landing">+</button>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <p id="heliError" role="alert" hidden></p>
-                </div>
-                <div class="heli-controls">
-                    <div class="heli-timeline" id="heliTimeline" aria-label="Tidslinje for landing">
-                        <span class="heli-timeline-start">Start</span>
-                        <span class="heli-timeline-end">Landing</span>
-                        <div class="heli-timeline-track">
-                            <progress id="heliProgress" max="180" value="0" aria-label="Nedtellingens fremdrift"></progress>
-                            <span class="heli-tick heli-tick-start" aria-hidden="true"></span>
-                            <span class="heli-tick heli-tick-warning" id="heliWarningTick" aria-hidden="true"></span>
-                            <span class="heli-tick heli-tick-end" aria-hidden="true"></span>
-                        </div>
-                        <span class="heli-timeline-warning" id="heliWarningMark">Varsling</span>
+                        </div></div>
+                  </div>
+                  <div class="heli-controls">
+                    <div class="heli-timeline" id="heliTimeline" aria-label="Tidslinje fra start til landing">
+                      <div class="heli-timeline-labels"><span>Start</span><span>Varsling</span><span>Landing</span></div>
+                      <div class="heli-timeline-track"><progress id="heliProgress" max="180" value="0" aria-label="Fremdrift"></progress><span class="heli-tick heli-tick-warning" id="heliWarningTick"></span></div>
                     </div>
                     <p id="heliAlarm" role="alert" hidden>🔔 Aktiver landingsvarsel!</p>
                     <div class="actions two">
-                        <button id="heliStart" class="btn primary" type="button">▶ Start</button>
-                        <button id="heliAck" class="btn full" type="button" hidden>✓ Varsling aktivert</button>
-                        <button id="heliReset" class="btn" type="button">↻ Nullstill</button>
+                      <button id="heliStart" class="btn primary" type="button">▶ Start</button>
+                      <button id="heliAck" class="btn full" type="button" hidden>✓ Varsling aktivert</button>
+                      <button id="heliReset" class="btn" type="button">↻ Nullstill</button>
                     </div>
+                  </div>
                 </div>
+                <p id="heliError" role="alert" hidden></p>
+              </div>
             </section>
         </div>
         <div class="bottom-links">
-            <button id="versionButton">V1.3.5 TEST · Versjonslogg</button>
+            <button id="versionButton">V1.3.7 TEST · Versjonslogg</button>
             <button id="feedbackButton">Send tilbakemelding ↗</button>
         </div>
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>

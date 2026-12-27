@@ -1066,3 +1066,74 @@ body[data-theme="dag"] .heli-picker-toggle {background:#e3e9f0;color:#142338;}
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+/* V1.3.6: Fritekst i stedet for ressursvelger, kompakt ETE/ETA-valg. */
+.heli-machine-row { display:flex; align-items:center; gap:10px; min-width:0; flex-wrap:wrap; }
+.heli-machine-row > label { font-weight:750; font-size:13px; min-width:58px; }
+.heli-name-input { flex:1 1 180px; min-width:110px; max-width:100%; padding:9px 11px; border-radius:9px; border:1px solid var(--border); background:var(--field); color:var(--text); font:650 14px system-ui; }
+.heli-mode-row { display:flex; gap:5px; flex-wrap:wrap; padding:5px 0 3px; }
+.heli-mode-btn { flex:1 1 130px; cursor:pointer; border:1px solid var(--border); border-radius:8px; padding:7px 8px; background:var(--field); color:var(--text); font:700 12px system-ui; }
+.heli-mode-btn.active { background:#2869b4; border-color:#9bc9fd; color:#fff; }
+.heli-mode-btn:disabled { opacity:.65; cursor:not-allowed; }
+.reset-confirm { background:#a64a28!important; color:#fff!important; border-color:#ffce77!important; }
+.floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-machine-row, 
+.floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-mode-row { grid-column:1 / -1; }
+body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
+
+/* OPSIX V1.3.7 â€“ komplett overstyring for kompakte flytende paneler. */
+#beatDisplay.metro-pulse{animation:none!important;box-shadow:none!important;filter:none!important;outline:none!important}
+#beatDisplay .ecg-trace{transform-origin:center;transition:stroke .1s}
+#beatDisplay.metro-pulse .ecg-trace{animation:opsix-ecg-beat .25s ease-out}
+@keyframes opsix-ecg-beat{0%{stroke:#fff0a0;stroke-width:3.6;filter:drop-shadow(0 0 5px #ff6478)}100%{stroke:currentColor;stroke-width:1.5;filter:none}}
+@media(prefers-reduced-motion:reduce){#beatDisplay.metro-pulse .ecg-trace{animation:none}}
+.pane.heli-v137{display:block!important;min-width:0;padding:10px!important}
+.pane.heli-v137[hidden]{display:none!important}
+.heli-v137 .heli-left{width:100%;min-width:0;display:grid;gap:10px}
+.heli-v137 .heli-resource-row{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;gap:10px}
+.heli-v137 .heli-resource-row label{font-size:13px;font-weight:750}
+.heli-v137 .heli-name-input{width:100%;max-width:none;min-width:0;min-height:40px}
+.heli-v137 .heli-time-grid,.heli-v137 .heli-bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.heli-v137 .heli-time-group{min-width:0}
+.heli-v137 .heli-field-title{font-size:12px;line-height:17px;color:var(--text);font-weight:750;display:block;margin-bottom:5px}
+.heli-v137 .time-unit-headings{font-size:10px;justify-content:center;gap:0;margin:0 0 3px;opacity:.85}
+.heli-v137 .time-unit-headings span{flex:1;min-width:0;text-align:center}
+.heli-v137 .heli-time-box{border:1px solid #7791b3;background:linear-gradient(145deg,#1a304b,#132740);border-radius:10px;min-height:74px;display:flex;align-items:center;justify-content:center;padding:8px 5px;min-width:0}
+.heli-v137 .time-parts.time-value{width:auto!important;max-width:100%;padding:0;border:0;background:none;font-size:clamp(20px,2.4vw,29px);white-space:nowrap;line-height:1.2}
+.heli-v137 .time-segment{--time-column:clamp(33px,4vw,48px);gap:5px}
+.heli-v137 .time-segment input{width:2ch!important;font-variant-numeric:tabular-nums}
+.heli-v137 .time-steps{justify-content:center}
+.heli-v137 .time-step{width:25px;min-height:25px}
+.heli-v137 .time-parts > span{width:11px!important;display:inline-block;text-align:center}
+.heli-v137 .heli-running-value,.heli-v137 .heli-eta-value{font-size:clamp(22px,2.6vw,32px)!important;width:auto!important;letter-spacing:0;white-space:nowrap}
+.heli-v137 .heli-eta-edit{font:800 clamp(19px,2.4vw,29px) system-ui;min-width:0;width:100%;border:0;background:transparent;color:var(--text);text-align:center;color-scheme:dark}
+.heli-v137 .heli-controls{display:flex;flex-direction:column;gap:7px;min-width:0;justify-content:flex-end}
+.heli-v137 .heli-controls .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.heli-v137 .heli-controls .btn{min-height:42px;padding:4px;font-size:13px}
+.heli-v137 .heli-timeline{margin:0;padding:0!important;min-width:0;font-size:10px}
+.heli-v137 .heli-timeline-labels{display:flex;justify-content:space-between;gap:4px;font-weight:650;margin-bottom:6px}
+.heli-v137 .heli-timeline-track{position:relative;width:100%;margin:0}
+.heli-v137 .heli-timeline-track progress{display:block!important;width:100%;margin:0!important;height:10px;accent-color:#60abef}
+.heli-v137 .heli-tick-warning{left:var(--warning-position);height:16px;top:-3px;background:#f5ca72}
+.heli-v137 #heliError,.heli-v137 [id^="heliError"]{font-size:12px}
+.heli-v137 .heli-time-box [hidden],.heli-v137 [hidden]{display:none!important}
+@media(max-width:700px){.heli-v137 .heli-time-grid,.heli-v137 .heli-bottom-grid{grid-template-columns:1fr}.heli-v137 .heli-resource-row{grid-template-columns:80px minmax(0,1fr)}}
+/* Three stopwatch actions + log, never a giant full-page table. */
+#stoppeklokke .stop-main{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.5fr);align-items:center;gap:12px}
+#stoppeklokke .stop-clock-card{margin:0;min-width:0;padding:9px 6px}
+#stoppeklokke .stop-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#stoppeklokke .stop-actions .btn{min-width:0;min-height:46px;font-size:12px;padding:4px;overflow-wrap:anywhere}
+#stoppeklokke .events-panel{margin-top:8px;padding-top:8px;min-width:0}
+#stoppeklokke .events-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;margin-bottom:3px}
+#stoppeklokke .events-heading #eventStatus{margin:0;font-size:11px}
+#stoppeklokke .events-scroll{max-height:115px;overflow:auto}
+#stoppeklokke .events-table{font-size:11px;min-width:290px}
+.floating-clocks .tool-panes > #stoppeklokke{display:block!important}
+.floating-clocks .tool-panes > #stoppeklokke[hidden]{display:none!important}
+@media(max-width:690px){#stoppeklokke .stop-main{grid-template-columns:1fr}#stoppeklokke .stop-actions .btn{font-size:11px}}
+/* RF is primary; taps and observation duration are secondary. */
+#breathBox{gap:8px;min-height:120px;padding:12px}
+#breathBox .rf-heading{font-size:13px;color:var(--muted);font-weight:750;text-align:center}
+#breathBox .breath-result{border:0;margin:0;padding:0;font-size:clamp(24px,4vw,39px);line-height:1.15;font-weight:850;color:var(--text);text-align:center}
+#breathBox .breath-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;border-top:1px solid var(--border);padding-top:8px;color:var(--muted);font-size:12px}
+#breathBox .breath-meta strong{font-size:inherit!important;letter-spacing:0!important;font-weight:750}
+#breathBox.breath-display.observed{background:linear-gradient(145deg,#1c2f4d,#14253f);border-color:#94aac9}
