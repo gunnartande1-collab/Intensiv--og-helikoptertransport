@@ -61,10 +61,10 @@ function playSignal(notes, tones) {
 const state={metro:{running:false,bpm:110,anchor:0,step:0},count:{running:false,remaining:0,initial:0,end:0,finished:false,paused:false},stop:{running:false,elapsed:0,start:0},breaths:[],pauses:[],heli:{start:null,lastAlarm:null,acknowledged:false}};
 
 // Separate helikopterknapper klargjøres før faner og paneler registreres.
-const HELI_LIMIT=4;
+const HELI_LIMIT=10;
 const heliTabTemplate=tool.querySelector('[data-tab="helikopter"]');
 const heliPaneTemplate=tool.querySelector('#helikopter');
-const heliExtraIds=['helikopter2','helikopter3','helikopter4'];
+const heliExtraIds=Array.from({length:HELI_LIMIT-1},(_,i)=>`helikopter${i+2}`);
 for (let number=2;number<=HELI_LIMIT;number++) {
  const tabClone=heliTabTemplate.cloneNode(true);
  tabClone.dataset.tab=`helikopter${number}`;
@@ -325,7 +325,7 @@ function onFloatingWindowResize() {
 
 // Én panelhøyde i en åpen økt hindrer at vinduet hopper for hvert verktøy.
 // Edge bestemmer endelig størrelse og plassering av Document Picture-in-Picture.
-const fixedPanelHeight = 244;
+const fixedPanelHeight = 310;
 function resizeFloatingToContent() {
  if (!floatingWindow) return;
  const maxUsableHeight = Math.max(collapsedFloatingHeight, (floatingWindow.screen.availHeight || 900) - 24);
@@ -438,8 +438,34 @@ function installHeliMachineSelect(number){
   select.append(optgroup);
  }
  select.value='';
- select.addEventListener('change',()=>{custom.hidden=select.value!=='__custom__';updateHeliNames();saveSession(true);});
- custom.addEventListener('input',()=>{updateHeliNames();saveSession(true);});
+ // Custom compact searchable menu; the native select remains the persistence source.
+ const search=$(`heliMachineSearch${suffix}`), results=$(`heliPickerResults${suffix}`),toggle=$(`heliPickerToggle${suffix}`);
+ const options=HELI_RESOURCES.flatMap(group=>group.items.map(([value,label])=>({value,label,group:group.group})));
+ let open=false;
+ function setOpen(value){open=!!value;results.hidden=!open;search.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-expanded',String(open));if(open)showChoices(search.value);}
+ function showChoices(query=''){
+   const needle=query.trim().toLocaleLowerCase('nb-NO');results.replaceChildren();
+   const matches=options.filter(x=>x.value==='__custom__'||x.label.toLocaleLowerCase('nb-NO').includes(needle)||x.group.toLocaleLowerCase('nb-NO').includes(needle));
+   if(!matches.length){const p=document.createElement('p');p.textContent='Ingen treff';p.className='heli-picker-empty';results.append(p);}
+   let lastGroup='';
+   for(const item of matches){
+     if(item.group!==lastGroup){const heading=document.createElement('div');heading.className='heli-picker-heading';heading.textContent=item.group;results.append(heading);lastGroup=item.group;}
+     const b=document.createElement('button');b.type='button';b.className='heli-picker-option';b.textContent=item.label;b.dataset.value=item.value;
+     b.addEventListener('click',()=>{select.value=item.value;select.dispatchEvent(new Event('change',{bubbles:true}));setOpen(false);if(item.value==='__custom__')custom.focus();});results.append(b);
+   }
+ }
+ function syncPicker(){search.value=select.value==='__custom__'?(custom.value||'Egendefinert'):select.value;}
+ select.addEventListener('change',()=>{custom.hidden=select.value!=='__custom__';syncPicker();updateHeliNames();saveSession(true);});
+ custom.addEventListener('input',()=>{if(select.value==='__custom__')syncPicker();updateHeliNames();saveSession(true);});
+ search.addEventListener('focus',()=>{search.select();setOpen(true);});
+ search.addEventListener('input',()=>setOpen(true));
+ search.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false);if(event.key==='Enter'&&open){event.preventDefault();results.querySelector('.heli-picker-option')?.click();}});
+ toggle.addEventListener('click',()=>{setOpen(!open);if(open){search.value='';showChoices('');search.focus();}});
+ // When focus moves outside the picker, close it; don't prevent pointer selection.
+ const picker=search.closest('.heli-picker');
+ picker.addEventListener('focusout',()=>{setTimeout(()=>{if(!picker.contains(picker.ownerDocument.activeElement))setOpen(false);},100);});
+ select._syncPicker=syncPicker;
+ syncPicker();
 }
 function heliName(number){
  const suffix=number===1?'':String(number);const selected=$(`heliMachine${suffix}`);
@@ -452,6 +478,13 @@ function updateHeliNames(){
   const title=heliName(number);
   tab.querySelector('.tab-label').textContent=title;
   tab.title=`Helikoptervarsling: ${title}`;
+  const icon=tab.querySelector('.heli-type-icon');
+  if(icon){
+   const name=title.trim().toUpperCase();
+   const kind=/^LA(?:\s|\d|-)/.test(name)?'h145':/^RH(?:\s|-)/.test(name)?'aw101':/^HEP(?:\s|-|\d)/.test(name)?'aw169':'heli-neutral';
+   const path=new URL(`heli-icons/${kind}.svg`, window.location.href).href;
+   if(icon.getAttribute('src')!==path)icon.setAttribute('src',path);
+  }
  }
 }
 for(let number=1;number<=HELI_LIMIT;number++)installHeliMachineSelect(number);
@@ -495,8 +528,8 @@ function applyVisibleTools() {
   let layoutChanged=false;
   for (const button of tabs) {
     const id=button.dataset.tab;
-    const isExtraHeli=/^helikopter[234]$/.test(id);
-    const extraNumber=isExtraHeli?Number(id.slice(-1)):0;
+    const isExtraHeli=/^helikopter(?:[2-9]|10)$/.test(id);
+    const extraNumber=isExtraHeli?Number(id.slice(10)):0;
     const extra=extraNumber?extraHelis.find(x=>x.number===extraNumber):null;
     const urgent = (id==='helikopter' && state.heli.start!==null)
       || (isExtraHeli && extra?.start!==null)
@@ -2002,6 +2035,7 @@ function restoreSession(){
    if(saved.resource && Array.from(machine.options).some(x=>x.value===saved.resource))machine.value=saved.resource;
    if(typeof saved.custom==='string')custom.value=saved.custom.slice(0,36);
    custom.hidden=machine.value!=='__custom__';
+   machine._syncPicker?.();
    if(saved.active&&Number.isFinite(saved.duration)&&saved.duration>0&&Number.isFinite(saved.elapsed)){
     inst.model.start=performance.now()-saved.elapsed-delta;
     inst.model.duration=saved.duration;

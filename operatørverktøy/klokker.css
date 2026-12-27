@@ -933,3 +933,56 @@ body[data-theme="dag"] .heli-count-wrap select,body[data-theme="dag"] .heli-mach
 .display.heli-alert{background:#702333;border-color:#ffadb7;color:#fff}
 .display.heli-alert span{color:#fff}
 .display.heli-overtime{border-color:#e18b42}
+
+/* V1.3.2 TEST - inntil ti helikoptre, fast knapperekke, sÃ¸kbar ressursmeny. */
+.floating-clocks .tool>.tabs{
+ grid-template-columns:minmax(155px,1.65fr) repeat(var(--visible-tools,5),minmax(100px,1fr));
+ overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;
+ scrollbar-color:#547394 transparent;
+}
+.floating-clocks .tool>.tabs:has(.tab:nth-child(9):not([data-hidden-by-role="true"])){
+ grid-template-columns:minmax(170px,190px) repeat(var(--visible-tools,5),minmax(108px,1fr));
+}
+.floating-clocks .tabs>.tab{height:100%!important;align-self:stretch;}
+.floating-clocks .tab-symbol .heli-type-icon{
+ width:clamp(32px,calc(var(--opsix-strip-height)*.55),58px)!important;
+ height:clamp(23px,calc(var(--opsix-strip-height)*.46),48px)!important;
+ object-fit:contain;display:block;filter:drop-shadow(0 1px 1px #0008);
+}
+.heli-machine-row{display:grid;grid-template-columns:70px minmax(170px,1fr);gap:7px 11px;align-items:center;position:relative;z-index:3;}
+.heli-machine-row .heli-picker{position:relative;min-width:0;display:flex;align-items:stretch;}
+.heli-machine-row .heli-machine-search{height:38px;width:100%;min-width:0;padding:7px 35px 7px 12px;border-radius:9px;border:1px solid #718dad;background:#142942;color:white;font:650 13px system-ui;}
+.heli-machine-row .heli-picker-toggle{position:absolute;right:2px;top:2px;height:34px;width:34px;background:transparent;border:0;color:inherit;font-size:24px;cursor:pointer;}
+.heli-machine-row .heli-machine-select[hidden]{display:none!important;}
+.heli-machine-row .heli-picker-results{position:absolute;top:calc(100% + 4px);right:0;left:0;max-height:210px;overflow-y:auto;background:#152a45;border:1px solid #7295bb;border-radius:10px;z-index:99;box-shadow:0 8px 28px #000a;padding:5px;}
+.heli-picker-results[hidden]{display:none!important;}
+.heli-picker-heading{font:750 11px system-ui;color:#a9d1f5;padding:7px 10px 3px;border-top:1px solid #435b74;}
+.heli-picker-heading:first-child{border-top:0;}
+.heli-picker-option{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:transparent;color:#f6faff;border-radius:6px;font:600 13px system-ui;cursor:pointer;}
+.heli-picker-option:hover,.heli-picker-option:focus-visible{background:#31618c;outline:none;}
+.heli-picker-empty{font:12px system-ui;color:#d5dfea;margin:8px;}
+.heli-machine-row .heli-custom-name{grid-column:2;max-width:none;width:100%;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"]{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:6px 12px;align-content:start;align-items:center;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-machine-row{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:70px minmax(0,1fr);margin:0 0 3px;z-index:9;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"]>.display{grid-column:1;grid-row:2;min-width:0;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-controls{grid-column:2;grid-row:2;min-width:0;}
+.floating-clocks .heli-machine-row .heli-machine-search{height:35px;max-width:340px;}
+.floating-clocks .heli-machine-row .heli-custom-name{grid-column:2;max-width:340px;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-card .time-label{font-size:12px;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-card{padding:10px 7px;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-card .time-row{gap:4px;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-segment{gap:2px;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"] .time-step{min-height:24px;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"] .heli-controls .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.floating-clocks .tool-panes>.pane[id^="helikopter"] .heli-controls .btn{min-height:40px;}
+@media(max-width:680px){
+ .floating-clocks .tool-panes>.pane[id^="helikopter"]{grid-template-columns:1fr;}
+ .floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-machine-row,
+ .floating-clocks .tool-panes>.pane[id^="helikopter"]>.display,
+ .floating-clocks .tool-panes>.pane[id^="helikopter"]>.heli-controls{grid-column:1;grid-row:auto;}
+}
+body[data-theme="dag"] .heli-machine-search{background:#fff;color:#12263e;}
+body[data-theme="dag"] .heli-picker-results{background:#f5f9fd;}
+body[data-theme="dag"] .heli-picker-heading{color:#2e577c;}
+body[data-theme="dag"] .heli-picker-option{color:#152a40;}
+body[data-theme="dag"] .heli-picker-option:hover{background:#c6e2f6;}
