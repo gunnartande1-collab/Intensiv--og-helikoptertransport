@@ -818,3 +818,55 @@ body:not(.floating-clocks) > .floating-notice[hidden] {display:none;}
   .floating-clocks .tool > .tabs {gap:2px;padding:2px;}
   .floating-clocks .tabs > .tab {font-size:clamp(8px,1.45cqw,11px);}
 }
+
+
+/* OPSIX V1.2.5 TEST â€“ samlet og rolig bakgrunnsvindu nÃ¥r PiP er aktivt. */
+.startup-wordmark {display:block; color:#fff; font-size:15px; font-weight:800; letter-spacing:.15em; line-height:1.1; margin-bottom:5px;}
+.startup-logo {border-radius:10px; background:#fff;}
+body:not(.floating-clocks):has(.startup.startup-running) {
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:18px;
+  background:radial-gradient(circle at 50% 38%, #142a45 0%, #08182d 48%, #071426 90%);
+}
+body:not(.floating-clocks) .startup.startup-running {
+  box-sizing:border-box;
+  width:min(100%, 470px);
+  max-width:470px;
+  margin:0;
+  padding:24px;
+  border:1px solid #3b536c;
+  border-radius:17px;
+  background:linear-gradient(145deg,#10243c,#0b1b30);
+  box-shadow:0 18px 60px #0007;
+}
+.startup.startup-running .startup-brand {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:0 0 19px;
+  margin:0 0 17px;
+  border-bottom:1px solid #32475e;
+}
+.startup.startup-running .startup-logo {width:51px;height:51px;flex:0 0 51px;}
+.startup.startup-running .startup-wordmark {font-size:21px;letter-spacing:.065em;margin:0 0 3px;}
+.startup.startup-running .startup-brand h1 {font-size:14px;font-weight:500;color:#bdd0e3;margin:0;}
+.startup.startup-running .startup-brand p {display:none;}
+.startup.startup-running .floating-notice:not([hidden]) {display:block;}
+.startup:not(.startup-running) .floating-notice {display:none!important;}
+.startup .floating-notice[hidden] {display:none!important;}
+.startup .floating-notice {background:transparent;border:0;border-radius:0;margin:0;padding:0;box-shadow:none;color:#fff;}
+.floating-notice-message {display:flex;gap:12px;align-items:flex-start;}
+.floating-info-icon {color:#a5c6e6;width:21px;height:21px;flex:0 0 21px;margin-top:2px;}
+.floating-notice-message strong {font-size:14px;font-weight:700;line-height:1.3;}
+.startup .floating-notice-message p {margin:5px 0 0;font-size:13px;line-height:1.55;color:#bacde0;}
+.floating-notice-actions {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:23px;}
+.floating-notice-actions .btn {min-height:42px;padding:8px 10px;border-radius:9px;font-size:12px;white-space:nowrap;}
+.floating-notice-actions .btn:not(.primary) {background:#1a314b;border-color:#49617e;}
+.floating-notice-actions .btn:hover {filter:brightness(1.13);}
+@media(max-width:420px){
+ body:not(.floating-clocks):has(.startup.startup-running){padding:10px;}
+ body:not(.floating-clocks) .startup.startup-running {padding:17px;}
+ .floating-notice-actions {grid-template-columns:1fr;}
+}

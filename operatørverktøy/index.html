@@ -12,12 +12,12 @@
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261227-124">
-    <script src="klokker.js?v=20261227-124" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261227-125">
+    <script src="klokker.js?v=20261227-125" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
-      <div class="startup-brand"><img class="startup-logo" src="/assets/opsix-x-192.png" width="52" height="52" alt="OPSIX-logo"><div><h1 id="startupTitle">Operatørverktøy</h1><p>Velg rolle og verktøy før oppstart</p></div></div>
+      <div class="startup-brand"><img class="startup-logo" src="/assets/opsix-x-192.png" width="52" height="52" alt="OPSIX-logo"><div><span class="startup-wordmark">OPSIX</span><h1 id="startupTitle">Operatørverktøy</h1><p>Velg rolle og verktøy før oppstart</p></div></div>
       <fieldset class="startup-group"><legend>Rolle</legend>
         <div class="role-options"><label><input type="radio" name="opsixRole" value="lak" checked><span>LAK</span></label><label><input type="radio" name="opsixRole" value="operator"><span>MO</span></label></div>
       </fieldset>
@@ -39,11 +39,16 @@
       <p id="startupError" role="alert" hidden></p>
       <div id="recoveryNotice" class="recovery-notice" role="status" hidden><strong id="recoveryTitle">Tidligere klokker gjenopprettet</strong><p id="recoveryDetail"></p><button type="button" class="btn" id="recoveryDismiss">Forstått</button></div>
       <p class="startup-help">Etter oppstart må dette vinduet holdes åpent. Ikke lukk det med X. Minimer det med den vanlige minimer-knappen i vinduet, slik at bare den flytende knapperekken er synlig.</p>
-    </section>
-    <section class="tool floating-notice" id="floatingNotice" aria-label="Betjening av flytende verktøy" hidden>
-        <p>La dette vinduet stå åpent mens du bruker knapperekken. Du kan minimere vinduet, men ikke lukke det med X.</p>
-        <button class="btn" id="editFloatingSetup" type="button">Endre oppsett</button>
-        <button class="btn" id="returnFloating" type="button">Vis verktøyene i fanen igjen</button>
+      <section class="floating-notice" id="floatingNotice" aria-label="Betjening av flytende verktøy" hidden>
+        <div class="floating-notice-message">
+          <svg class="floating-info-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.5v5.5M12 7.25h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><strong>Hold dette vinduet åpent</strong><p>Du kan minimere vinduet mens du bruker knapperekken. Ikke lukk det med X.</p></div>
+        </div>
+        <div class="floating-notice-actions">
+          <button class="btn primary" id="editFloatingSetup" type="button">Endre oppsett</button>
+          <button class="btn" id="returnFloating" type="button">Lukk flytende visning</button>
+        </div>
+      </section>
     </section>
     <main class="tool" id="clockTool">
         <header class="top">
