@@ -2,6 +2,12 @@
 
 'use strict';
 
+// Initialiseres tidlig: Document PiP kan sende pagehide under opprettelsen.
+let clockWindow = window;
+let clockInterval;
+let clockFrame;
+
+
 const tool = document.getElementById('clockTool');
 
 const $ = id => tool.querySelector('#' + id) ?? document.getElementById(id);
@@ -718,7 +724,7 @@ floatingLaunch.addEventListener('click', async () => {
 
      tab(lastTool);
 
-     runClockUpdates(window);
+     try { runClockUpdates(window); } catch (error) { console.error("OPSIX: gjenoppretting av klokkeoppdatering feilet", error); }
 
      floatingLaunch.focus();
 
@@ -772,14 +778,19 @@ floatingLaunch.addEventListener('click', async () => {
 
    runClockUpdates(popup);
 
- } catch {
+ } catch (error) {
 
-   floatingWindow?.close();
-
-   floatingError.textContent = 'Kunne ikke åpne flytende verktøy. Du kan fortsette å bruke denne fanen.';
-
+   console.error('OPSIX: Kunne ikke opprette flytende verktøy', error);
+   // Viktig: La ikke en sekundær pagehide-feil skjule den opprinnelige årsaken.
+   try { floatingWindow?.close(); } catch (closeError) {
+     console.warn('OPSIX: Kunne ikke lukke ufullstendig PiP-vindu', closeError);
+   }
+   const errorType = error instanceof Error ? error.name : 'Ukjent feil';
+   const errorDescription = error instanceof Error ? error.message : String(error);
+   floatingError.textContent = `Kunne ikke åpne flytende verktøy (${errorType}: ${errorDescription}). Du kan fortsette å bruke denne fanen.`;
    floatingError.hidden = false;
-   startupError.textContent=floatingError.textContent; startupError.hidden=false;
+   startupError.textContent = floatingError.textContent;
+   startupError.hidden = false;
 
  } finally {
 
@@ -1946,17 +1957,15 @@ function render(){const now=Date.now(),m=state.metro,c=state.count,s=state.stop;
 
 }
 
-let clockWindow = window;
-
-let clockInterval;
-
-let clockFrame;
-
 function runClockUpdates(target) {
 
- clockWindow.clearInterval(clockInterval);
+ if (clockInterval !== undefined) {
+   try { clockWindow.clearInterval(clockInterval); } catch (error) { console.warn("OPSIX: clearInterval", error); }
+ }
 
- if (clockFrame !== undefined) clockWindow.cancelAnimationFrame(clockFrame);
+ if (clockFrame !== undefined) {
+   try { clockWindow.cancelAnimationFrame(clockFrame); } catch (error) { console.warn("OPSIX: cancelAnimationFrame", error); }
+ }
 
  clockWindow = target;
 
