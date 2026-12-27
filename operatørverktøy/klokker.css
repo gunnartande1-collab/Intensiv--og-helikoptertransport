@@ -1023,55 +1023,46 @@ body[data-theme="dag"] .heli-picker-option {color:#152a40;}
 body[data-theme="dag"] .heli-picker-option:hover {background:#d3e8f8;}
 body[data-theme="dag"] .heli-picker-toggle {background:#e3e9f0;color:#142338;}
 
-/* V1.3.5: synlig og lokal bekreftelse ved nullstilling av aktiv helikopterklokke. */
-.floating-clocks .heli-controls .btn.reset-confirm-pending,
-.heli-controls .btn.reset-confirm-pending {
- background:#8c2535; border-color:#ffb0b9; color:#fff;
- font-weight:750; white-space:normal; line-height:1.15;
+/* OPSIX V1.3.5 TEST â€“ innholdsstyrt panel uten fast 410px tomflate. */
+.floating-clocks .tool { min-height:0; overflow:hidden; }
+.floating-clocks .tool > .tabs {
+  flex:0 0 var(--opsix-strip-height,92px);
+  height:var(--opsix-strip-height,92px);
+  min-height:0; max-height:140px;
 }
-
-/* V1.3.6 â€“ Tydelig bekreftelse i helikopterpanelet. */
-.floating-clocks .heli-controls .btn.reset-confirm-pending,
-.heli-controls .btn.reset-confirm-pending {
-  background: #aa263b !important;
-  color: #fff !important;
-  border: 2px solid #ffd0d5 !important;
-  box-shadow: 0 0 0 2px #e75c7055;
-  font-weight: 800;
+.floating-clocks .tool > .tool-panes:not([hidden]) {
+  flex:0 1 auto;
+  height:auto;
+  min-height:0;
+  max-height:calc(100dvh - var(--opsix-strip-height,92px));
+  width:100%;
+  align-self:stretch;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scrollbar-gutter:stable;
+  overscroll-behavior:contain;
 }
-
-/* OPSIX 1.3.7: Forenklet helikopter og stoppeklokke */
-.heli-machine-row {display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;gap:9px;}
-.heli-machine-row .heli-custom-name, .floating-clocks .heli-machine-row .heli-custom-name {display:block!important;grid-column:2;max-width:none;width:100%;box-sizing:border-box;min-height:39px;border:1px solid var(--border);border-radius:8px;background:var(--field);color:var(--text);padding:7px 10px;font:600 14px system-ui;}
-.heli-mode-row {display:flex;gap:7px;grid-column:1/-1;}
-.heli-mode {flex:1;min-height:40px;border:1px solid var(--border);border-radius:8px;background:var(--field);color:var(--text);font:700 13px system-ui;cursor:pointer;}
-.heli-mode.is-active {background:#226cbb;border-color:#9dcaff;color:white;}
-.heli-eta-entry {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;width:100%;}
-.heli-eta-entry[hidden], .heli-entry-row[hidden], .time-unit-headings[hidden] {display:none!important;}
-.heli-eta-entry input {min-height:42px;min-width:0;border:1px solid var(--border);border-radius:8px;background:var(--field);color:var(--text);font:750 22px system-ui;padding:5px;}
-.floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-mode-row {grid-row:2;grid-column:1/-1;}
-.floating-clocks .tool-panes > .pane[id^="helikopter"] > .display {grid-row:3;grid-column:1;}
-.floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-controls {grid-row:3;grid-column:2;}
-/* Fremdriftslinjen skal strekke seg fra start- til landingsmerket. */
-.heli-timeline-track {display:block;width:100%;height:12px;margin-top:9px;}
-.heli-timeline #heliProgress {display:block;width:100%;height:12px;box-sizing:border-box;appearance:none;-webkit-appearance:none;border:0;border-radius:6px;overflow:hidden;background:#294661;}
-.heli-timeline #heliProgress::-webkit-progress-bar {background:#294661;border-radius:6px;}
-.heli-timeline #heliProgress::-webkit-progress-value {background:#51aaff;border-radius:6px;}
-.heli-timeline #heliProgress::-moz-progress-bar {background:#51aaff;border-radius:6px;}
-.heli-timeline .heli-tick {top:-2px;}
-.events-panel {display:block; grid-column:1/-1; border:1px solid var(--border);border-radius:10px;padding:0;overflow:clip;margin-top:4px;}
-.events-panel summary {cursor:pointer;padding:11px 13px;font:750 14px system-ui;display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.events-panel summary span {font-size:11px;font-weight:500;color:var(--muted);}
-.events-panel[open] {padding-bottom:10px;}
-.events-panel .events-actions, .events-panel #eventStatus, .events-panel .events-scroll {margin-left:10px;margin-right:10px;}
-.events-panel .events-scroll {max-height:135px;}
-.floating-clocks .pane#stoppeklokke {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:9px;padding:9px;}
-.floating-clocks .pane#stoppeklokke > .display {grid-row:1;grid-column:1;}
-.floating-clocks .pane#stoppeklokke > .actions {grid-row:1;grid-column:2;align-self:center;}
-.floating-clocks .pane#stoppeklokke > .events-panel {grid-row:2;grid-column:1/-1;}
-@media(max-width:760px){
- .floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-mode-row,
- .floating-clocks .tool-panes > .pane[id^="helikopter"] > .display,
- .floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-controls {grid-column:1;grid-row:auto;}
+.floating-clocks .tool-panes > .pane:not([hidden]) {
+  min-height:0;
+  height:auto;
+  align-content:start;
+  align-items:start;
+  padding:12px;
+  box-sizing:border-box;
 }
-@media(max-width:420px){.heli-machine-row, .floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-machine-row{grid-template-columns:1fr;}.heli-machine-row .heli-custom-name {grid-column:1;}}
+.floating-clocks .tool-panes > .pane:is(#metronom,#nedtelling,#stoppeklokke,#pusteteller):not([hidden]) {
+  min-height:0;
+}
+/* Ikke la dekorelementer presse et panel nedover. */
+.floating-clocks .tool-panes .display {margin:0;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"]:not([hidden]) {
+  gap:10px 14px;
+}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .heli-machine-row {margin-bottom:0;}
+.floating-clocks .tool-panes > .pane[id^="helikopter"] .heli-controls {align-self:start;}
+/* Hold betjening lesbar nÃ¥r skjermbredden krever vertikal oppstilling. */
+@media(max-width:760px) {
+  .floating-clocks .tool-panes > .pane[id^="helikopter"]:not([hidden]) {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
