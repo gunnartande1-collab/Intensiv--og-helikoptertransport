@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#071426">
 
-    <title>Operatørverktøy | OPSIX V1.3.9 TEST</title>
+    <title>Operatørverktøy | OPSIX V1.3.10 TEST</title>
 
     <link rel="icon" href="/assets/opsix-x-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="/assets/opsix-x-192.png">
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261228-139">
-    <script src="klokker.js?v=20261228-139" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261228-1310">
+    <script src="klokker.js?v=20261228-1310" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
@@ -210,9 +210,9 @@
             </section>
             <section class="pane" id="stoppeklokke" aria-label="Stoppeklokke" hidden inert>
               <div class="stop-main">
-                <div class="display time-display time-card stop-clock-card">
+                <div class="stop-clock-card">
                   <span class="stop-total-label">Total observasjonstid</span>
-                  <strong class="time-value" id="stopDisplay">00:00:00</strong>
+                  <strong class="stop-total-time" id="stopDisplay">00:00:00</strong>
                 </div>
                 <div class="stop-actions">
                   <button id="stopStart" class="btn primary" type="button">Start intervall</button>
@@ -243,7 +243,7 @@
                         <span class="time-label">Matpause</span>
                         <div id="mealTime" class="time-parts time-value adjustable-time" role="group" aria-label="Matpause">
                             <div class="time-segment">
-                                <input type="text" inputmode="numeric" maxlength="2" autocomplete="off" spellcheck="false" aria-label="Matpause – timer" data-max="23" placeholder="00">
+                                <input type="text" inputmode="numeric" maxlength="2" autocomplete="off" spellcheck="false" aria-label="Matpause – timer" data-max="23">
                                 <div class="time-steps">
                                     <button type="button" class="time-step" data-step="-1" aria-label="Reduser timer">−</button>
                                     <button type="button" class="time-step" data-step="1" aria-label="Øk timer">+</button>
@@ -305,7 +305,7 @@
     <div class="heli-config-column">
       <div class="heli-resource-row"><label for="heliCustomName">Ressurs</label><input id="heliCustomName" class="heli-name-input" type="text" maxlength="24" placeholder="LA 1-1 / RH Rygge" autocomplete="off" spellcheck="false"></div>
       <div class="heli-framed-card heli-warning-card">
-      <button class="heli-warning-toggle" id="heliWarningToggle" type="button" aria-expanded="false" aria-controls="heliWarningArea">▸ Varslingsmargin</button>
+      <button class="heli-warning-toggle" id="heliWarningToggle" type="button" aria-expanded="false" aria-controls="heliWarningArea">▸ Varslingsmargin – ved landing</button>
       <div id="heliWarningArea" class="heli-warning-area" hidden>
         <div class="time-unit-headings" aria-hidden="true"><span>Timer</span><span>Minutter</span><span>Sekunder</span></div>
         <div class="heli-time-box"><div aria-describedby="heliError" aria-label="Varslingsmargin før landing" class="time-parts time-value adjustable-time" id="heliWarning" role="group">
@@ -323,7 +323,6 @@
 </div></div>
       </div>
       </div>
-      <p class="heli-warning-status" id="heliWarningStatus">Varsler ved landing</p>
       <button class="btn primary heli-main-action" id="heliStart" type="button">Start</button>
       <button class="btn" id="heliAck" type="button" hidden>Kvitter varsel</button>
       <p id="heliAlarm" role="alert" hidden>🔔 Aktiver landingsvarsel!</p>
@@ -337,7 +336,7 @@
 </div>
 <span aria-hidden="true">:</span>
 <div class="time-segment">
-<input aria-label="Tid til forventet landing – minutter" autocomplete="off" data-max="59" inputmode="numeric" maxlength="2" type="text" value="03"/>
+<input aria-label="Tid til forventet landing – minutter" autocomplete="off" data-max="59" inputmode="numeric" maxlength="2" type="text" value="00"/>
 </div>
 <span aria-hidden="true">:</span>
 <div class="time-segment">
@@ -357,7 +356,7 @@
 </section>
         </div>
         <div class="bottom-links">
-            <button id="versionButton">V1.3.9 TEST · Versjonslogg</button>
+            <button id="versionButton">V1.3.10 TEST · Versjonslogg</button>
             <button id="feedbackButton">Send tilbakemelding ↗</button>
         </div>
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>

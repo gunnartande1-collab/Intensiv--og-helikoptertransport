@@ -1249,3 +1249,129 @@ body[data-theme="dag"] .heli-v138 .heli-framed-card {
   color: var(--text);
 }
 body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
+
+
+/* OPSIX V1.3.10 TEST â€“ visuelt samordnet helikopter og stoppeklokke */
+/* Toppradens knapper skal holde samme kvadratiske mÃ¥l, med blÃ¥ luft rundt. */
+.floating-clocks .tool > .tabs {
+  padding: 6px !important;
+  gap: 5px !important;
+  align-items: stretch;
+  background: #0b203a;
+  box-sizing: border-box;
+}
+.floating-clocks .tabs > .tab:not([hidden]) {
+  height: calc(var(--opsix-strip-height, 92px) - 12px) !important;
+  min-height: calc(var(--opsix-strip-height, 92px) - 12px) !important;
+  width: calc(var(--opsix-strip-height, 92px) - 12px) !important;
+  min-width: calc(var(--opsix-strip-height, 92px) - 12px) !important;
+  max-width: calc(var(--opsix-strip-height, 92px) - 12px) !important;
+  aspect-ratio: 1 / 1;
+  align-self: center;
+}
+.floating-clocks .tool > .tabs {
+  grid-template-columns: minmax(155px,1.65fr) repeat(var(--visible-tools,6),calc(var(--opsix-strip-height,92px) - 12px)) !important;
+}
+/* Klokkene har ett sett med tydelige, samstilte tallstÃ¸rrelser. */
+.heli-v138 .heli-framed-card { padding: 10px 12px 12px; }
+.heli-v138 .heli-framed-card .heli-time-box { padding: 4px 0 1px; min-height: 64px; }
+.heli-v138 .heli-time-box .time-parts.time-value {
+  font-size: clamp(29px, 3.7vw, 41px) !important;
+  font-weight: 800;
+  letter-spacing: 0;
+  width: 100% !important;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.heli-v138 .heli-time-box .time-segment {
+  inline-size: clamp(37px, 4vw, 58px) !important;
+  width: clamp(37px, 4vw, 58px) !important;
+}
+.heli-v138 .heli-time-box .time-parts > span { inline-size: .36em !important; width: .36em !important; }
+.heli-v138 .heli-eta-value, .heli-v138 .heli-running-value {
+  font-size: clamp(29px,3.7vw,41px) !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.heli-v138 .time-unit-headings { gap: .35em; }
+.heli-v138 .time-unit-headings span { font-size: 11px !important; font-weight: 650; }
+.heli-v138 .heli-warning-toggle { font-size: 14px; }
+.heli-v138 .heli-config-column, .heli-v138 .heli-clock-column { gap: 10px; }
+.heli-v138 .heli-warning-area:not([hidden]) { padding-top: 4px; }
+.heli-v138 .heli-main-action { min-height: 44px; }
+.heli-v138 .heli-two-column.heli-alert,
+.heli-v138 .heli-two-column.heli-overtime,
+.heli-v138 .heli-framed-card.heli-alert,
+.heli-v138 .heli-time-box.heli-alert,
+.heli-v138 .display.heli-alert,
+.heli-v138 .heli-framed-card .heli-time-box.heli-alert {
+  background: transparent !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+}
+.heli-v138 .heli-two-column { gap: 18px; }
+/* RÃ¸d varselmerking begrenses til den aktuelle helikopterfanen, ikke feltflaten. */
+.heli-v138 #heliAlarm { color: var(--muted); }
+/* Stoppeklokke: total tid direkte pÃ¥ bakgrunn; tydeligere intervaller, fÃ¦rre bokser. */
+#stoppeklokke .stop-main {
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1.2fr);
+  gap: 20px;
+  align-items: center;
+}
+#stoppeklokke .stop-clock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 88px;
+  padding: 3px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#stoppeklokke .stop-total-label {font-size: 15px; font-weight: 700; color: var(--muted);}
+#stoppeklokke .stop-total-time {
+  display:block;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+#stoppeklokke .stop-actions {grid-template-columns: 1fr 1fr; gap: 10px;}
+#stoppeklokke .stop-actions .btn {font-size: clamp(14px,1.45vw,17px); min-height: 52px; padding: 6px 10px; overflow-wrap: normal;}
+#stoppeklokke .events-panel {margin-top: 15px; padding: 10px 6px 0; border-top: 1px solid var(--border);}
+#stoppeklokke .events-heading {font-size: 16px; margin-bottom: 9px;}
+#stoppeklokke .events-heading #eventStatus {font-size: 13px;}
+#stoppeklokke .events-table {font-size: 15px; min-width: 540px; width: 100%; border-collapse: collapse;}
+#stoppeklokke .events-table th, #stoppeklokke .events-table td {padding: 9px 10px; white-space: nowrap;}
+#stoppeklokke .events-scroll {max-height: 230px; overflow-y: auto; overflow-x: auto;}
+@media (max-width: 720px) {
+ #stoppeklokke .stop-main {grid-template-columns: 1fr;gap: 10px;}
+ #stoppeklokke .stop-total-time {font-size: 41px;}
+ .heli-v138 .heli-two-column {grid-template-columns: 1fr;}
+}
+
+/* Tidsenhetene er sentrert rett over tallene, ogsÃ¥ i kompakte vinduer. */
+.heli-v138 .heli-framed-card { --time-column: clamp(37px, 4vw, 58px); }
+.heli-v138 .heli-framed-card .time-unit-headings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(11px, 1.35vw, 17px);
+  width: 100%;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.heli-v138 .heli-framed-card .time-unit-headings span {
+  flex: 0 0 var(--time-column);
+  inline-size: var(--time-column);
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+}

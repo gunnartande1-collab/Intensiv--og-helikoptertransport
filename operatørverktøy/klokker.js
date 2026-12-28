@@ -103,6 +103,7 @@ const defaultStripHeight = 92;
 const minStripHeight = 76;
 const maxStripHeight = 140;
 let floatingResizeGuard = false;
+let floatingPreviousWidth = null;
 let programmaticResizeUntil = 0;
 let clockFitKey = '';
 
@@ -312,21 +313,23 @@ function setStripHeight(height, save = false) {
 }
 function onFloatingWindowResize() {
  if (!floatingWindow || floatingResizeGuard || Date.now() < programmaticResizeUntil) return;
- if (activeTool) {
-   fitFloatingClock();
-   return;
+ const width=Math.round(floatingWindow.innerWidth);
+ // Bare endret bredde kan endre knappestørrelsen; ren høyde-dragging skal ikke strekke knappene.
+ if(floatingPreviousWidth && Math.abs(width-floatingPreviousWidth)>4){
+   const ratio=width/floatingPreviousWidth;
+   setStripHeight(collapsedFloatingHeight*ratio,true);
  }
- const observed = Math.round(floatingWindow.innerHeight);
- const bounded = Math.min(maxStripHeight, Math.max(minStripHeight, observed));
- setStripHeight(bounded, true);
- // Behold den faktiske stripen kompakt. Nettleseren kan begrense resizeTo.
- if (observed > maxStripHeight + 5 || observed < minStripHeight - 5) {
-   try {
-     floatingResizeGuard = true;
-     programmaticResizeUntil = Date.now() + 450;
-     floatingWindow.resizeBy(0, bounded - observed);
-   } catch {}
-   finally {floatingResizeGuard = false;}
+ floatingPreviousWidth=width;
+ fitFloatingClock();
+ if(activeTool)return; // Åpent panel bruker en egen, innholdstilpasset høyde.
+ const diff=Math.round(collapsedFloatingHeight-floatingWindow.innerHeight);
+ if(Math.abs(diff)>4){
+   try{
+     floatingResizeGuard=true;
+     programmaticResizeUntil=Date.now()+500;
+     floatingWindow.resizeBy(0,diff);
+   }catch(error){console.warn('Edge tillot ikke korrigering av høyde',error);}
+   finally{floatingResizeGuard=false;}
  }
 }
 
@@ -426,7 +429,7 @@ for(let number=1;number<=HELI_LIMIT;number++){
   const matched=/(?:rygge|\b330\b)/i.test(resourceInput.value);
   const inst=typeof heliInstances==='undefined'?null:heliInstances[number-1];
   if(inst && matched && !resourceInput.dataset.ryggePreset && inst.model.start===null){
-   inst.duration.write('00:03:00');editEtaFromEte(inst);
+   inst.duration.write('00:03:00');editEtaFromEte(inst);inst.setWarningOpen(true);
   }
   resourceInput.dataset.ryggePreset=matched?'yes':'';
   updateHeliNames();saveSession(true);
@@ -570,6 +573,7 @@ floatingLaunch.addEventListener('click', async () => {
    });
 
    floatingWindow = popup;
+   floatingPreviousWidth=popup.innerWidth;
    // Bruk sist valgte høyde når Edge støtter programmatisk endring.
    let savedStripHeight = defaultStripHeight;
    try { const saved = Number(localStorage.getItem('opsix-strip-height-v124'));
@@ -616,6 +620,7 @@ floatingLaunch.addEventListener('click', async () => {
 
      if(state.metro.running){state.metro.running=false;stopTones(metroTones);}
      floatingWindow = null;
+     floatingPreviousWidth=null;
 
      displayedSecond = undefined;
 
@@ -1021,8 +1026,15 @@ function timeParts(id) {
 
  inputs.forEach((input, index) => {
 
-   input.addEventListener('focus', () => input.select());
-
+   // Feltet tømmes ved fokus når brukeren skal taste nytt klokkeslett.
+   // Gjelder helikopter, og timefeltet på matpause. Automatisert to-sifferflyt
+   // fortsetter å fungere fordi hvert neste felt først tømmes ved fokus.
+   const clearForTyping = /^heli(?:Duration|Warning|ETAEdit)\d*$/.test(group.id)
+     || (group.id === 'mealTime' && index === 0);
+   input.addEventListener('focus', () => {
+     if (!input.readOnly && clearForTyping) input.value = '';
+     input.select();
+   });
    input.addEventListener('click', () => input.select());
 
    input.addEventListener('input', () => {
@@ -1040,9 +1052,8 @@ function timeParts(id) {
    });
 
    input.addEventListener('blur', () => {
-
-     if (input.value) input.value = input.value.padStart(2, '0');
-
+     if (clearForTyping && !input.value) input.value = '00';
+     else if (input.value) input.value = input.value.padStart(2, '0');
    });
 
    input.addEventListener('paste', event => {
@@ -1665,7 +1676,7 @@ function renderPauses(now){
  $('pauseState').textContent=due?(pauseSnoozePending?'Utsatt til '+eventTimestamp(pauseSnoozeUntil).slice(0,5):'Pausevarsel – kvitter eller utsett'):'';
 }
 
-const defaultLandingDuration=180000;
+const defaultLandingDuration=0;
 const defaultLandingWarning=90000;
 // ETA er klokkeslettet for forventet landing, ETE er tiden som gjenstår.
 // Ved ETA brukes lokal Oslo-tid, og et passert klokkeslett tolkes som neste dag.
@@ -1694,7 +1705,7 @@ function editEtaFromEte(inst){
  if(inst.model.start!==null)return;
  const parts=inst.duration.read({silent:true});if(!parts)return;
  if(inst.eta.group.contains(document.activeElement))return;
- inst.eta.write(formatOsloETA(Date.now()+durationMs(parts)));
+ inst.eta.write(durationMs(parts)===0?'00:00:00':formatOsloETA(Date.now()+durationMs(parts)));
 }
 function setHeliMode(inst){inst.mode='ETE';}
 // To-trinns bekreftelse direkte i vinduet – browser confirm() fungerer ikke pålitelig i PiP.
@@ -1728,7 +1739,7 @@ for(let number=1;number<=HELI_LIMIT;number++){
  const suffix=number===1?'':String(number);
  const model=number===1?state.heli:{start:null,lastAlarm:null,acknowledged:false};
  const instance={number,suffix,model,mode:'ETE',tones:new Set(),playback:null,
-  duration:timeParts(`heliDuration${suffix}`),warning:timeParts(`heliWarning${suffix}`),eta:timeParts(`heliETAEdit${suffix}`),warningOpen:false,
+  duration:timeParts(`heliDuration${suffix}`),warning:timeParts(`heliWarning${suffix}`),eta:timeParts(`heliETAEdit${suffix}`),warningOpen:false,durationDirty:false,
   tab:tool.querySelector(`[data-tab="${number===1?'helikopter':`helikopter${number}`}"]`)};
  if(number>1)extraHelis.push({number,get start(){return model.start;},model});
  heliInstances.push(instance);
@@ -1755,8 +1766,7 @@ for(const inst of heliInstances){
  const area=$(`heliWarningArea${suffix}`);
  function updateWarning(open,persist=true){
    inst.warningOpen=open;area.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
-   toggle.textContent=(open?'▾ ':'▸ ')+'Varslingsmargin';
-   $(`heliWarningStatus${suffix}`).textContent=open?'Varsler '+warning.value()+' før landing':'Varsler ved landing';
+   toggle.textContent=(open?'▾ ':'▸ ')+'Varslingsmargin – '+(open?'FØR LANDING':'ved landing');
    // Aktivt alarmtidspunkt følger visningen – varsle straks hvis tidspunktet er passert.
    if(model.start!==null){model.lastAlarm=null;model.acknowledged=false;}
    if(persist)saveSession(true);
@@ -1775,23 +1785,49 @@ for(const inst of heliInstances){
  for(const field of [duration,warning])field.group.addEventListener('input',()=>{
   heliError(inst,'');
   if(field===duration)editEtaFromEte(inst);
-  if(field===warning && inst.warningOpen)$(`heliWarningStatus${suffix}`).textContent='Varsler '+warning.value()+' før landing';
   render();saveSession(true);
  });
- $(`heliStart${suffix}`).addEventListener('click',()=>{
-  if(model.start!==null){
-    stopHeliSound(inst);Object.assign(model,{start:null,landAt:null,lastAlarm:null,acknowledged:false});
-    duration.write(formatCountdown(defaultLandingDuration));
-    warning.write(formatCountdown(defaultLandingWarning));
-    editEtaFromEte(inst);heliError(inst,'');saveSession(true);render();return;
-  }
-  const parts=duration.read(),warn=parts&&warning.read();
-  if(!parts||!warn){heliError(inst,'Kontroller klokkeslettene.');return;}
+ // Samme startkode brukes ved manuell Start og ved ETE-feltets focusout.
+ function startHeliClock(){
+  if(model.start!==null)return;
+  const parts=duration.read({requireAll:true}),warn=warning.read({requireAll:true,silent:true});
+  if(!parts||!warn){heliError(inst,'Kontroller timer, minutter og sekunder.');return;}
   const total=durationMs(parts),margin=durationMs(warn);
   if(total<=0){heliError(inst,'Angi ETE før start.');return;}
   getAudio();heliError(inst,'');
   Object.assign(model,{start:performance.now(),landAt:Date.now()+total,duration:total,warning:margin,acknowledged:false,lastAlarm:null});
+  inst.durationDirty=false;
   saveSession(true);render();
+ }
+ function resetHeliClock(){
+  stopHeliSound(inst);
+  Object.assign(model,{start:null,landAt:null,lastAlarm:null,acknowledged:false,duration:0,warning:defaultLandingWarning});
+  const name=$(`heliCustomName${suffix}`).value;
+  const isRygge=/(?:rygge|\b330\b)/i.test(name);
+  duration.write(isRygge?'00:03:00':'00:00:00');
+  warning.write('00:01:30');eta.write('00:00:00');
+  if(isRygge)editEtaFromEte(inst);
+  inst.durationDirty=false;
+  heliError(inst,'');saveSession(true);render();
+ }
+ duration.group.addEventListener('input',()=>{if(model.start===null)inst.durationDirty=true;});
+ duration.group.addEventListener('focusout',event=>{
+  // Ikke start ved tabbing fra timer til minutter eller videre til sekunder.
+  if(event.relatedTarget && duration.group.contains(event.relatedTarget))return;
+  if(model.start!==null||!inst.durationDirty)return;
+  inst.durationDirty=false;
+  const parts=duration.read({requireAll:true,silent:true});
+  if(parts&&durationMs(parts)>0){
+   // Hvis brukeren forlater ETE ved å klikke Start, skal samme klikk ikke nullstille den nettopp startede klokken.
+   inst.suppressNextStartClick=(event.relatedTarget===$(`heliStart${suffix}`));
+   startHeliClock();
+  }
+ });
+ $(`heliStart${suffix}`).addEventListener('click',()=>{
+   // Klikk på Start ved focusout skal ikke starte og umiddelbart nullstille.
+   if(inst.suppressNextStartClick){inst.suppressNextStartClick=false;return;}
+   if(model.start!==null) resetHeliClock();
+   else startHeliClock();
  });
  editEtaFromEte(inst);
  $(`heliAck${suffix}`).addEventListener('click',()=>{model.acknowledged=true;stopHeliSound(inst);saveSession(true);render();});
@@ -1799,7 +1835,7 @@ for(const inst of heliInstances){
 function renderHeliInstance(inst){
  const {model,suffix,duration,warning,eta,tab}=inst;
  const active=model.start!==null;
- const ms=active?model.duration-(performance.now()-model.start):durationMs(duration.read({silent:true})||[0,3,0]);
+ const ms=active?model.duration-(performance.now()-model.start):durationMs(duration.read({silent:true})||[0,0,0]);
  const margin=inst.warningOpen?model.warning??durationMs(warning.read({silent:true})||[0,1,30]):0;
  const alert=active&&ms<=margin&&!model.acknowledged;
  if(alert&&(model.lastAlarm===null||performance.now()-model.lastAlarm>=alertRepeat)){
@@ -1811,12 +1847,13 @@ function renderHeliInstance(inst){
  $(`heliETAValue${suffix}`).hidden=!active;eta.group.hidden=active;
  if(active)$(`heliETAValue${suffix}`).textContent=formatOsloETA(model.landAt||Date.now()+ms);
  warning.readOnly(active);
- $(`heliBox${suffix}`).classList.toggle('heli-alert',alert);
+ // Kun knappen i topprekken markeres rødt ved helikopteralarm.
+ $(`heliBox${suffix}`).classList.remove('heli-alert');
  $(`heliAlarm${suffix}`).hidden=$(`heliAck${suffix}`).hidden=!alert;
  const main=$(`heliStart${suffix}`);main.textContent=active?'Tilbakestill':'Start';
  main.classList.toggle('danger',active);main.classList.toggle('primary',!active);
  tab.classList.toggle('heli-alert',alert);
- const badge=$(`heliBadge${suffix}`);badge.hidden=!active;badge.textContent=active?text:'';
+ const badge=$(`heliBadge${suffix}`);badge.hidden=!active;badge.textContent=active?'ETE '+text:'';
  return active?text:'';
 }
 function renderLanding(){
