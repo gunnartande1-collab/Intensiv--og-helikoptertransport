@@ -1198,3 +1198,54 @@ body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
 .heli-v138 .heli-eta-value,.heli-v138 .heli-running-value{font-size:clamp(18px,2.25vw,28px)!important;width:auto!important;border:0!important;background:none!important}
 .heli-v138 .heli-warning-toggle:hover{color:#a7d5ff}
 body[data-theme="dag"] .heli-v138 .heli-time-box{background:#e3eaf2}
+
+
+/* V1.3.9: Integrerte overskrifter i samme ramme som helikopter-tidsfeltene. */
+.heli-v138 .heli-framed-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: linear-gradient(145deg,#192f4b,#10243d);
+  padding: 9px 12px 11px;
+}
+.heli-v138 .heli-framed-card .heli-field-title {
+  display: block;
+  margin: 0 0 5px;
+  padding: 0;
+  line-height: 1.25;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--text);
+}
+.heli-v138 .heli-framed-card .heli-time-box {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-height: 0;
+  padding: 6px 0 3px;
+}
+.heli-v138 .heli-framed-card .time-unit-headings {
+  margin: 4px 0 1px;
+}
+.heli-v138 .heli-warning-card .heli-warning-toggle {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  font: 750 14px/1.35 Inter,system-ui,sans-serif;
+}
+.heli-v138 .heli-warning-card .heli-warning-toggle:hover { color: #a7d5ff; }
+.heli-v138 .heli-warning-card .heli-warning-area { padding-top: 5px; }
+.heli-v138 .heli-warning-card .heli-warning-area[hidden] { display: none!important; }
+body[data-theme="dag"] .heli-v138 .heli-framed-card {
+  background: #e3eaf2;
+  color: var(--text);
+}
+body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
