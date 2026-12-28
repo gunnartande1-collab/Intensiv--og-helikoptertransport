@@ -1419,3 +1419,69 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
 #stoppeklokke .events-table thead th {position:sticky;top:0;background:var(--panel);z-index:1;}
 /* Respekter skjulte redigeringsfelt nÃ¥r nedtellingen er startet. */
 .heli-v138 .heli-time-box .time-parts.time-value[hidden] {display:none !important;}
+
+
+/* OPSIX V1.3.13 TEST â€“ kompakt layout og Ã©n lydreferanse for metronomen */
+/* Ingen forsinket CSS-gliding pÃ¥ pendelen: posisjonen beregnes pr. animasjonsramme. */
+.metro-pendulum {transition:none!important;will-change:transform;}
+/* Klokkerekken viser ikke lÃ¸pende stoppeklokketid under funksjonsknappen. */
+#stopBadge {display:none!important;}
+
+/* ETE / ETA: tett, rett linjefÃ¸ring og lik siffrstÃ¸rrelse i kortene. */
+.heli-v138 .heli-clock-column {gap:7px!important;}
+.heli-v138 .heli-time-group.heli-framed-card {
+  grid-template-columns:clamp(49px,5vw,70px) minmax(0,1fr)!important;
+  column-gap:4px!important;row-gap:0!important;
+  padding:6px 10px!important;min-height:75px!important;
+}
+.heli-v138 .heli-time-group .heli-field-title {
+  align-self:center!important;justify-self:start!important;
+  font-size:clamp(24px,2.7vw,37px)!important;
+  line-height:1!important;
+}
+.heli-v138 .heli-mini-units {margin:0!important;line-height:1!important;font-size:11px!important;}
+.heli-v138 .heli-time-box {min-height:0!important;}
+.heli-v138 .heli-time-box .time-parts.time-value {
+  justify-content:center!important;gap:0!important;
+  font-size:clamp(25px,2.75vw,38px)!important;line-height:1.08!important;
+}
+.heli-v138 .heli-time-box .time-segment {
+  inline-size:29%!important;width:29%!important;
+  gap:0!important;justify-items:center!important;
+}
+.heli-v138 .heli-time-box .time-segment input {font-size:inherit!important;line-height:1.08!important;}
+.heli-v138 .heli-time-box .time-parts > span {width:5%!important;inline-size:5%!important;}
+.heli-v138 .heli-running-value,.heli-v138 .heli-eta-value {font-size:clamp(25px,2.75vw,38px)!important;line-height:1.08!important;}
+/* Varslingsmargin krever ikke et hÃ¸yt, tomt felt. Start skal stÃ¥ direkte under. */
+.heli-v138 .heli-config-column {gap:7px!important;}
+.heli-v138 .heli-warning-card {padding:7px 10px!important;}
+.heli-v138 .heli-warning-card .heli-warning-toggle {font-size:14px!important;line-height:1.15!important;}
+.heli-v138 .heli-warning-card .heli-warning-area {padding-top:2px!important;}
+.heli-v138 .heli-warning-card .heli-time-box {padding:0!important;min-height:0!important;}
+.heli-v138 .heli-warning-card .heli-mini-units {line-height:1.05!important;}
+.heli-v138 .heli-main-action {min-height:39px!important;height:39px!important;}
+.heli-v138 #heliAlarm[hidden],.heli-v138 #heliAck[hidden] {display:none!important;}
+
+/* Pause: de samme store, tastaturredigerbare tallene som i helikopter. */
+#pauseBox {padding:9px 12px!important;}
+#pauseBox .pause-time-row {display:grid!important;grid-template-columns:minmax(90px,1fr) minmax(180px,1fr);gap:9px!important;align-items:center!important;min-height:63px!important;}
+#pauseBox .pause-time-row + .pause-time-row {margin-top:5px!important;padding-top:6px!important;}
+#pauseBox .pause-time-card {min-width:0;width:100%;display:flex;flex-direction:column;gap:1px;}
+#pauseBox .pause-mini-units {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;font-size:11px;font-weight:700;color:var(--muted);text-align:center;line-height:1.1;}
+#pauseBox .pause-time-card .adjustable-time {
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  width:100%!important;inline-size:100%!important;max-width:100%!important;
+  padding:4px 7px!important;margin:0!important;
+  background:linear-gradient(145deg,#203a58,#14283f)!important;
+  border:1px solid var(--border)!important;border-radius:10px!important;
+  font-size:clamp(25px,2.7vw,38px)!important;
+  line-height:1.12!important;white-space:nowrap!important;
+}
+#pauseBox .pause-time-card .time-segment {width:42%!important;inline-size:42%!important;gap:0!important;justify-items:center!important;}
+#pauseBox .pause-time-card .time-segment input {font-size:inherit!important;width:100%!important;line-height:1.12!important;text-align:center!important;}
+#pauseBox .pause-time-card .adjustable-time > span {width:10%!important;inline-size:10%!important;text-align:center!important;}
+#pauseBox .time-steps {display:none!important;}
+@media(max-width:560px){
+  #pauseBox .pause-time-row{grid-template-columns:1fr!important;gap:3px!important;}
+  #pauseBox .pause-time-card{max-width:270px;margin-inline:auto;}
+}

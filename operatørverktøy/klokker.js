@@ -898,9 +898,13 @@ function renderMetroPulse() {
  if(!state.metro.running||!floatingWindow||!audio||audio.state!=='running'){
    lastPulseIndex=-1;button.classList.remove('metro-beat');return;
  }
- const beat=(audio.currentTime-state.metro.anchor)/metroInterval();
+ // Bruk samme lydklokke som Web Audio-planleggingen. Ta hensyn til
+ // utgangsforsinkelsen slik at pendel og blink følger det hørbare slaget.
+ const latency=Math.max(0,Math.min(.15,(Number(audio.baseLatency)||0)+(Number(audio.outputLatency)||0)));
+ const beat=(audio.currentTime-state.metro.anchor-latency)/metroInterval();
  const pendulum=button.querySelector('.metro-pendulum');
- if(pendulum) pendulum.style.transform=`rotate(${Math.sin(beat*Math.PI)*25}deg)`;
+ // Pendelen treffer annenhver ytterposisjon på selve lydslaget.
+ if(pendulum) pendulum.style.transform=`rotate(${Math.cos(beat*Math.PI)*24}deg)`;
  const step=Math.floor(beat);
  if(step<0||step===lastPulseIndex)return;
  lastPulseIndex=step;
@@ -1962,9 +1966,8 @@ function render(){const now=Date.now(),m=state.metro,c=state.count,s=state.stop;
   if(eventState.start!==null) { const tr=$('eventRows').querySelector('.event-active'); if(tr)tr.cells[1].textContent=formatEventDuration(now-eventState.start); }
   applyVisibleTools();
 
- $('stopBadge').hidden = !showStopwatch;
-
- $('stopBadge').textContent = showStopwatch ? fmtStop(elapsed) : '';
+ $('stopBadge').hidden = true;
+ $('stopBadge').textContent = ''; // Totaltiden vises kun inne i stoppeklokkepanelet.
 
  $('breathUndo').disabled = !state.breaths.length;
 
