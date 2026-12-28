@@ -1375,3 +1375,47 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
   text-align: center;
   white-space: nowrap;
 }
+
+/* OPSIX V1.3.11 â€“ kompakte, tydelige tidskort og intervaller */
+/* TT/MM/SS legges over tallrekken, ikke inni selve klokkevisningen. */
+.heli-v138 .heli-time-group.heli-framed-card {
+  display:grid; grid-template-columns: 3.4em minmax(0,1fr);
+  grid-template-rows:auto auto; column-gap:8px; row-gap:1px;
+  align-items:center; padding:9px 12px;
+}
+.heli-v138 .heli-time-group .heli-field-title {
+  grid-column:1; grid-row:1 / span 2;
+  font-size:clamp(22px,2.4vw,34px) !important; line-height:1;
+  margin:0 !important; align-self:center;
+}
+.heli-v138 .heli-time-group .heli-mini-units {grid-column:2;grid-row:1;}
+.heli-v138 .heli-time-group .heli-time-box {grid-column:2;grid-row:2; min-height:0 !important; padding:0 !important;}
+.heli-v138 .heli-mini-units {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  justify-items:center; align-items:center; width:100%;
+  font-size:11px; font-weight:700; color:var(--muted);
+  letter-spacing:.02em; margin:0 0 2px;
+}
+.heli-v138 .heli-time-box .time-parts.time-value {
+  width:100% !important; max-width:100%;
+  display:flex !important; justify-content:space-around !important;
+  align-items:center; gap:0 !important;
+}
+.heli-v138 .heli-time-box .time-segment {
+  inline-size:28% !important; width:28% !important; max-width:none !important;
+}
+.heli-v138 .heli-time-box .time-segment input {width:100% !important; text-align:center;}
+.heli-v138 .heli-time-box .time-parts > span {width:8% !important;inline-size:8% !important;text-align:center;}
+.heli-v138 .heli-warning-card .heli-mini-units {max-width:100%;}
+/* Placeholderen for matpause er synlig frem til timefeltet fÃ¥r fokus. */
+#mealTime input::placeholder {opacity:1;color:inherit;}
+#mealTime input:focus::placeholder {opacity:0;}
+/* Ingen overskrift/status som tar plass fra intervallene. */
+.visually-hidden {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+#stoppeklokke .events-panel {padding-top:8px !important;margin-top:10px !important;}
+#stoppeklokke .events-table {min-width:610px; font-size:16px;}
+#stoppeklokke .events-table th,#stoppeklokke .events-table td {padding:10px 9px;line-height:1.4;}
+#stoppeklokke .events-scroll {max-height:236px !important;min-height:212px;overflow-y:auto;overflow-x:auto;}
+#stoppeklokke .events-table thead th {position:sticky;top:0;background:var(--panel);z-index:1;}
+/* Respekter skjulte redigeringsfelt nÃ¥r nedtellingen er startet. */
+.heli-v138 .heli-time-box .time-parts.time-value[hidden] {display:none !important;}

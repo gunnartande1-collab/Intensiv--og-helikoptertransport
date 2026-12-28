@@ -103,6 +103,8 @@ const defaultStripHeight = 92;
 const minStripHeight = 76;
 const maxStripHeight = 140;
 let floatingResizeGuard = false;
+let floatingResizeSettleTimer = null;
+const floatingResizeSettleMs = 500;
 let floatingPreviousWidth = null;
 let programmaticResizeUntil = 0;
 let clockFitKey = '';
@@ -311,26 +313,44 @@ function setStripHeight(height, save = false) {
    try {localStorage.setItem('opsix-strip-height-v124', String(next));} catch {}
  }
 }
+function clearFloatingResizeSettle() {
+ if (floatingResizeSettleTimer !== null) {
+   clearTimeout(floatingResizeSettleTimer);
+   floatingResizeSettleTimer = null;
+ }
+}
+function settleFloatingStripHeight(popup) {
+ floatingResizeSettleTimer = null;
+ if (!floatingWindow || floatingWindow !== popup || popup.closed || activeTool) return;
+ if (floatingResizeGuard || Date.now() < programmaticResizeUntil) return;
+ // Sjekk den reelle innvendige vindushøyden. Edge kan avvise resizeBy.
+ const difference = Math.round(collapsedFloatingHeight - popup.innerHeight);
+ if (Math.abs(difference) <= 4) return;
+ try {
+   floatingResizeGuard = true;
+   programmaticResizeUntil = Date.now() + 700;
+   popup.resizeBy(0, difference);
+ } catch (error) {
+   console.warn('OPSIX: Edge tillot ikke automatisk korrigering av knapperekkens høyde.', error);
+ } finally {
+   floatingResizeGuard = false;
+ }
+}
 function onFloatingWindowResize() {
  if (!floatingWindow || floatingResizeGuard || Date.now() < programmaticResizeUntil) return;
- const width=Math.round(floatingWindow.innerWidth);
- // Bare endret bredde kan endre knappestørrelsen; ren høyde-dragging skal ikke strekke knappene.
- if(floatingPreviousWidth && Math.abs(width-floatingPreviousWidth)>4){
-   const ratio=width/floatingPreviousWidth;
-   setStripHeight(collapsedFloatingHeight*ratio,true);
+ const popup = floatingWindow;
+ const width = Math.round(popup.innerWidth);
+ // Breddeendring kan påvirke knappestørrelsen; høyden styres ikke av muse-dragging.
+ if (floatingPreviousWidth && Math.abs(width - floatingPreviousWidth) > 4) {
+   const ratio = width / floatingPreviousWidth;
+   setStripHeight(collapsedFloatingHeight * ratio, true);
  }
- floatingPreviousWidth=width;
+ floatingPreviousWidth = width;
  fitFloatingClock();
- if(activeTool)return; // Åpent panel bruker en egen, innholdstilpasset høyde.
- const diff=Math.round(collapsedFloatingHeight-floatingWindow.innerHeight);
- if(Math.abs(diff)>4){
-   try{
-     floatingResizeGuard=true;
-     programmaticResizeUntil=Date.now()+500;
-     floatingWindow.resizeBy(0,diff);
-   }catch(error){console.warn('Edge tillot ikke korrigering av høyde',error);}
-   finally{floatingResizeGuard=false;}
- }
+ clearFloatingResizeSettle();
+ if (activeTool) return; // Et åpent panel skal aldri korrigeres av denne mekanismen.
+ // Vent til brukerens størrelsesendring er avsluttet: ingen gjentatt resizeBy under dragging.
+ floatingResizeSettleTimer = setTimeout(() => settleFloatingStripHeight(popup), floatingResizeSettleMs);
 }
 
 // V1.3.5: Tilpass høyden til faktisk panelinnhold, ikke fast tomrom.
@@ -351,6 +371,7 @@ function desiredFloatingHeight() {
 }
 function resizeFloatingToContent() {
  if (!floatingWindow) return;
+ clearFloatingResizeSettle();
  const target = desiredFloatingHeight();
  const difference = Math.round(target - floatingWindow.innerHeight);
  if (Math.abs(difference) < 3) return;
@@ -613,6 +634,7 @@ floatingLaunch.addEventListener('click', async () => {
    popup.addEventListener('pagehide', () => {
 
      if (floatingWindow !== popup) return;
+     clearFloatingResizeSettle();
 
      floatingLayoutObserver?.disconnect();
 
@@ -1326,7 +1348,7 @@ function drawEvents(){
   const vals=[String(i+1),formatEventDuration((e.to??Date.now())-e.from),gap,eventTimestamp(e.from),e.to===null?'Pågår':eventTimestamp(e.to)];
   vals.forEach((v,n)=>{const cell=tr.insertCell();cell.textContent=v;if(n>0)cell.classList.add('numeric');});
  }
- $('eventStatus').textContent=eventState.start!==null?'Intervall pågår':`${eventState.events.length} fullført`;
+ $('eventStatus').textContent=eventState.start!==null?'Intervall pågår':'Ingen intervall pågår';
  $('stopStart').textContent=eventState.start!==null?'Stopp intervall':'Start intervall';
 }
 $('stopStart').addEventListener('click',()=>{
