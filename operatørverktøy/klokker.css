@@ -1137,3 +1137,64 @@ body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
 #breathBox .breath-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;border-top:1px solid var(--border);padding-top:8px;color:var(--muted);font-size:12px}
 #breathBox .breath-meta strong{font-size:inherit!important;letter-spacing:0!important;font-weight:750}
 #breathBox.breath-display.observed{background:linear-gradient(145deg,#1c2f4d,#14253f);border-color:#94aac9}
+
+/* V1.3.8 â€“ ergonomi og operativ struktur */
+.floating-clocks #metronom{display:none!important}
+.floating-clocks .tabs>.tab.metro-running{border-color:#6da5d2;box-shadow:inset 0 0 0 2px #6da5d2}
+.floating-clocks .tabs>.tab.metro-beat{animation:opsix-metro-button-beat .18s ease-out}
+@keyframes opsix-metro-button-beat{50%{background:#3a6088;filter:brightness(1.22)}}
+.metro-pendulum{transform-origin:24px 33px;transition:transform .08s linear}
+.floating-clocks .tabs>.tab{aspect-ratio:1/1;min-width:76px!important;width:auto;max-width:132px;height:var(--opsix-strip-height,92px)!important;max-height:132px}
+.floating-clocks .floating-clock{min-width:145px}
+#stoppeklokke .stop-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#stoppeklokke .stop-actions .btn{min-height:46px}
+#stoppeklokke .stop-clock-card{margin:0}
+#stoppeklokke .stop-total-label{font-size:12px;color:var(--muted)}
+#stoppeklokke .events-table th,#stoppeklokke .events-table td{white-space:nowrap;text-align:right;padding:7px 8px}
+#stoppeklokke .events-table th:first-child,#stoppeklokke .events-table td:first-child{text-align:left}
+#stoppeklokke .events-table .numeric{font-variant-numeric:tabular-nums}
+#stoppeklokke .events-table tr.event-active{background:#24476b;font-weight:750}
+#stoppeklokke .events-scroll{max-height:162px;overflow:auto}
+#stoppeklokke .events-table{min-width:400px}
+.pause-lookup-message{color:var(--muted);font-size:12px;margin:7px 0}
+.pause-alarm-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pause-alarm-actions[hidden],.pause-snooze-form[hidden]{display:none!important}
+.pause-snooze-form{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pause-snooze-form input{width:65px;padding:8px;background:var(--field);border:1px solid var(--border);border-radius:7px;color:var(--text)}
+#breathTap.breath-flash{animation:opsix-breath-tap .17s ease-out}
+@keyframes opsix-breath-tap{50%{filter:brightness(1.6)}}
+#pusteteller{gap:12px}
+#pusteteller .actions{margin-top:14px}
+.heli-v138 .heli-two-column{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;width:100%;min-width:0}
+.heli-v138 .heli-config-column,.heli-v138 .heli-clock-column{min-width:0;display:flex;flex-direction:column;gap:10px}
+.heli-v138 .heli-resource-row{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:9px}
+.heli-v138 .heli-name-input{width:100%;min-width:0;box-sizing:border-box}
+.heli-v138 .heli-time-group{width:100%;min-width:0;margin:0}
+.heli-v138 .heli-field-title{font-weight:750;font-size:14px;margin-bottom:2px;display:block}
+.heli-v138 .heli-time-box{width:100%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;padding:7px 2px;min-height:78px}
+.heli-v138 .time-unit-headings{margin:4px 0;justify-content:center}
+.heli-v138 .time-unit-headings span{font-size:10px}
+.heli-v138 .time-value{font-size:clamp(19px,2.5vw,29px);white-space:nowrap}
+.heli-v138 .time-segment{--time-column:clamp(36px,4vw,52px)}
+.heli-v138 .time-parts{max-width:100%;}
+.heli-v138 .heli-warning-toggle{background:transparent;text-align:left;border:0;border-bottom:1px solid var(--border);color:var(--text);padding:8px 2px;font-weight:750;cursor:pointer}
+.heli-v138 .heli-warning-area[hidden]{display:none}
+.heli-v138 .heli-warning-status{font-size:12px;color:var(--muted);margin:0}
+.heli-v138 .heli-main-action{width:100%;min-height:48px}
+.heli-v138 .heli-main-action.danger{background:linear-gradient(#be4051,#8b2332);border-color:#ef8590}
+.heli-v138 #heliAlarm{margin:0;color:#ffc6cd}
+@media(max-width:630px){.heli-v138 .heli-two-column{grid-template-columns:1fr;gap:10px}}
+
+/* Unik synlig knappbredde tilsvarer stripens hÃ¸yde. Ved 10 helikoptre: horisontal rulling. */
+.floating-clocks .tool > .tabs{grid-template-columns:minmax(155px,1.65fr) repeat(var(--visible-tools,6),var(--opsix-strip-height,92px))!important;justify-content:start;overflow-x:auto;overflow-y:hidden}
+.floating-clocks .tabs>.tab:not([hidden]){box-sizing:border-box;min-width:var(--opsix-strip-height,92px)!important;max-width:var(--opsix-strip-height,92px)!important;width:var(--opsix-strip-height,92px)!important;height:var(--opsix-strip-height,92px)!important;max-height:none!important;aspect-ratio:1}
+/* Alle klonede helikopterpaneler fÃ¥r nÃ¸yaktig samme struktur. */
+.floating-clocks .tool-panes>.pane.heli-v138:not([hidden]){display:block!important;min-height:0!important;width:100%;padding:10px!important}
+.floating-clocks .tool-panes>.pane.heli-v138[hidden]{display:none!important}
+.heli-v138 .heli-time-box .time-parts.time-value{border:0;background:transparent;padding:0;width:auto!important;inline-size:auto!important;max-width:100%;font-size:clamp(18px,2.25vw,28px);gap:0}
+.heli-v138 .heli-time-box .time-segment{inline-size:clamp(31px,3.6vw,48px)!important;width:clamp(31px,3.6vw,48px)!important}
+.heli-v138 .heli-time-box .time-segment input{width:2.1ch!important}
+.heli-v138 .heli-time-box .time-parts>span{inline-size:11px!important;width:11px!important}
+.heli-v138 .heli-eta-value,.heli-v138 .heli-running-value{font-size:clamp(18px,2.25vw,28px)!important;width:auto!important;border:0!important;background:none!important}
+.heli-v138 .heli-warning-toggle:hover{color:#a7d5ff}
+body[data-theme="dag"] .heli-v138 .heli-time-box{background:#e3eaf2}
