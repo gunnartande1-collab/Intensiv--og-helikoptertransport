@@ -154,7 +154,7 @@ body[data-text-size]:not([data-text-size="normal"]) .settings-menu { grid-templa
 }
 .time-parts[hidden] { display: none; }
 
-/* Felles hÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸yde fÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸lger det hÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸yeste verktÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸yet, ogsÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¥ ved stÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸rre tekst. */
+/* Felles hÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸yde fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸lger det hÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸yeste verktÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸yet, ogsÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥ ved stÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¸rre tekst. */
 .tool-panes { display: grid; }
 .tool-panes > .pane { grid-area: 1 / 1; min-width: 0; }
 .tool-panes > .pane[hidden] { display: block !important; visibility: hidden; pointer-events: none; }
@@ -240,7 +240,7 @@ body[data-text-size]:not([data-text-size="normal"]) .settings-menu { grid-templa
   #heliBox { padding-inline: 9px; }
 }
 
-/* Felles tidsvisning og redigerbare felt for klokkeverktÃƒÆ’Ã‚Â¸yene. */
+/* Felles tidsvisning og redigerbare felt for klokkeverktÃƒÂ¸yene. */
 .time-card, #pause {
   --clock-number-size: clamp(24px, calc(8.5vw * var(--text-scale, 1)), calc(36px * var(--text-scale, 1)));
   --time-column: max(51px, calc(var(--clock-number-size) * 1.42));
@@ -340,7 +340,7 @@ body[data-theme="dag"] .display .time-value { color: inherit; }
 
 .bottom-links { border-top: 1px solid var(--border); }
 
-/* En felles enhetsrad for hvert verktÃƒÆ’Ã‚Â¸y. */
+/* En felles enhetsrad for hvert verktÃƒÂ¸y. */
 .time-unit-headings {
   display: flex;
   justify-content: center;
@@ -449,7 +449,7 @@ body.floating-clocks {
   width: 100%;
   background: var(--panel);
 }
-/* Fire kompakte verktÃƒÂ¸y har felles minimumshÃƒÂ¸yde. De to ÃƒÂ¸vrige fÃƒÂ¸lger innholdet. */
+/* Fire kompakte verktÃ¸y har felles minimumshÃ¸yde. De to Ã¸vrige fÃ¸lger innholdet. */
 .floating-clocks .tool-panes > .pane { min-height: 0; grid-area: auto; padding: 6px 9px 4px; }
 .floating-clocks .tool-panes > .pane:is(#metronom, #nedtelling, #stoppeklokke, #pusteteller) { min-height: 180px; }
 .floating-clocks .tool-panes .display {
@@ -528,7 +528,7 @@ body.floating-clocks {
 }
 
 @media (max-width: 579px) {
-  /* Enkeltkolonne gir mer naturlig hÃƒÂ¸yde; alle fire kompakte paneler fÃƒÂ¥r lik stÃƒÂ¸rrelse. */
+  /* Enkeltkolonne gir mer naturlig hÃ¸yde; alle fire kompakte paneler fÃ¥r lik stÃ¸rrelse. */
   .floating-clocks .tool-panes > .pane:is(#metronom, #nedtelling, #stoppeklokke, #pusteteller) { min-height: 305px; }
 }
 
@@ -536,7 +536,7 @@ body.floating-clocks {
   .floating-clocks .tab-symbol svg { width: 24px; height: 24px; }
 }
 
-/* OPSIX V1.2.0 TEST â€“ oppstart og fleksibel flytende knapperekke */
+/* OPSIX V1.2.0 TEST – oppstart og fleksibel flytende knapperekke */
 body:not(.floating-clocks) { background:#071426; }
 body:not(.floating-clocks) > #clockTool { display:none; }
 body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px auto; }
@@ -596,7 +596,7 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
 .floating-clocks .pane#stoppeklokke {min-height:0;}
 
 
-/* OPSIX V1.2.1 TEST â€“ stÃ¸rre ikoner og justerbar klokkebredde */
+/* OPSIX V1.2.1 TEST – større ikoner og justerbar klokkebredde */
 .floating-clocks .tab-symbol {
   height: clamp(26px,4.5cqw,39px);
   font-size: clamp(25px,4.2cqw,37px);
@@ -628,16 +628,16 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
  .floating-clocks [data-tab="stoppeklokke"] .tab-symbol svg {width:clamp(24px,4.5cqw,34px);height:clamp(24px,4.5cqw,34px);}
 }
 
-/* Bakgrunnsvinduet er fortsatt Ã¥pent for sikker drift; oppstartskortet komprimeres mens PiP kjÃ¸rer. */
+/* Bakgrunnsvinduet er fortsatt åpent for sikker drift; oppstartskortet komprimeres mens PiP kjører. */
 .startup.startup-running {max-width:680px;margin-top:12px;padding:13px 17px;}
 .startup.startup-running .startup-brand {margin-bottom:10px;}
 .startup.startup-running .startup-brand h1 {font-size:18px;}
 .startup.startup-running .startup-group,
 .startup.startup-running .startup-help,
 .startup.startup-running .startup-launch {display:none;}
-.startup.startup-running::after {content:'Flytende knapperekke er aktiv. Bruk Â«Endre oppsettÂ» for Ã¥ justere valg.';display:block;color:#b8d7ee;font-size:12px;}
+.startup.startup-running::after {content:'Flytende knapperekke er aktiv. Bruk «Endre oppsett» for å justere valg.';display:block;color:#b8d7ee;font-size:12px;}
 
-/* V1.2.2 â€“ panelpuls, gjenoppretting og aktivtilstand */
+/* V1.2.2 – panelpuls, gjenoppretting og aktivtilstand */
 .floating-clocks .tabs > .tab.metro-pulse{animation:none!important;}
 .floating-clocks .tabs > .tab.metro-running{border-color:#6bd4e8;box-shadow:inset 0 0 0 1px #6bd4e8;}
 #beatDisplay.metro-pulse{animation:opsix-panel-beat .22s ease-out;}
@@ -651,7 +651,7 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
 
 .setup-saved{color:#a5e4bb!important;font-size:12px;margin:7px 0!important}
 
-/* OPSIX V1.2.3 TEST â€“ kompakt oppsett, tre valg per rad og rolig bakgrunnsvindu */
+/* OPSIX V1.2.3 TEST – kompakt oppsett, tre valg per rad og rolig bakgrunnsvindu */
 .startup-logo {width:52px;height:52px;object-fit:contain;flex:0 0 52px;}
 .tool-options {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 12px;}
 .tool-options label {font-size:13px;line-height:1.25;min-width:0;}
@@ -667,7 +667,7 @@ body:not(.floating-clocks) > .floating-notice:not([hidden]) .btn {min-height:36p
 body:not(.floating-clocks) > .floating-notice[hidden] {display:none;}
 @media(max-width:520px){.tool-options{grid-template-columns:repeat(2,minmax(0,1fr));}.startup-logo{width:42px;height:42px;flex-basis:42px;}}
 
-/* OPSIX V1.2.4 TEST â€“ Ã©n klokkerekke, identisk knappehÃ¸yde, adaptiv skalering */
+/* OPSIX V1.2.4 TEST – én klokkerekke, identisk knappehøyde, adaptiv skalering */
 .floating-clocks .tab-symbol {
   display:grid;
   place-items:center;
@@ -734,13 +734,13 @@ body:not(.floating-clocks) > .floating-notice[hidden] {display:none;}
   flex:0 1 auto;
 }
 .floating-clocks #floatingDate {display:block;white-space:nowrap;line-height:1.1;max-width:100%;}
-/* Paneler opprettes utenfor grid-raden; de fÃ¥r ikke endre stripens hÃ¸yde. */
+/* Paneler opprettes utenfor grid-raden; de får ikke endre stripens høyde. */
 .floating-clocks .tool.floating-expanded > .tabs {flex:0 0 var(--opsix-strip-height);}
 .floating-clocks .tool > .tool-panes {flex:1 1 auto;min-height:0;}
 
 
 
-/* OPSIX V1.2.5 TEST â€“ samlet og rolig bakgrunnsvindu nÃ¥r PiP er aktivt. */
+/* OPSIX V1.2.5 TEST – samlet og rolig bakgrunnsvindu når PiP er aktivt. */
 .startup-wordmark {display:block; color:#fff; font-size:15px; font-weight:800; letter-spacing:.15em; line-height:1.1; margin-bottom:5px;}
 .startup-logo {border-radius:10px; background:#fff;}
 body:not(.floating-clocks):has(.startup.startup-running) {
@@ -844,7 +844,7 @@ body[data-theme="dag"] .heli-count-wrap{background:#e3e9f0}
 body[data-theme="dag"] .heli-count-wrap select,body[data-theme="dag"] .heli-machine-select,body[data-theme="dag"] .heli-custom-name{background:#fff;color:#142338}
 @media(max-width:600px){.heli-machine-row{grid-template-columns:1fr}.heli-machine-row .heli-custom-name{grid-column:1}.floating-clocks .heli-machine-row{flex-wrap:wrap}}
 
-/* Helikopterpanelet: valg pÃ¥ egen rad uten overlapp med tidsfelt */
+/* Helikopterpanelet: valg på egen rad uten overlapp med tidsfelt */
 .floating-clocks .tool-panes>.pane:is(#helikopter,#helikopter2,#helikopter3,#helikopter4)>.heli-machine-row{grid-column:1/-1;grid-row:1;z-index:1}
 @media(min-width:580px){
  .floating-clocks .tool-panes>.pane:is(#helikopter,#helikopter2,#helikopter3,#helikopter4)>.display{grid-column:1;grid-row:2}
@@ -854,7 +854,7 @@ body[data-theme="dag"] .heli-count-wrap select,body[data-theme="dag"] .heli-mach
 .display.heli-alert span{color:#fff}
 .display.heli-overtime{border-color:#e18b42}
 
-/* V1.3.3 TEST â€“ unified helicopter panel and inline resource selection. */
+/* V1.3.3 TEST – unified helicopter panel and inline resource selection. */
 .floating-clocks .tabs > .tab .tab-symbol { font-size:clamp(26px, calc(var(--opsix-strip-height,92px)*.39), 40px); }
 /* Resource search is an inline view, never a popup overlay. */
 .heli-machine-row {
@@ -935,7 +935,7 @@ body[data-theme="dag"] .heli-picker-option {color:#152a40;}
 body[data-theme="dag"] .heli-picker-option:hover {background:#d3e8f8;}
 body[data-theme="dag"] .heli-picker-toggle {background:#e3e9f0;color:#142338;}
 
-/* OPSIX V1.3.5 TEST â€“ innholdsstyrt panel uten fast 410px tomflate. */
+/* OPSIX V1.3.5 TEST – innholdsstyrt panel uten fast 410px tomflate. */
 .floating-clocks .tool { min-height:0; overflow:hidden; }
 .floating-clocks .tool > .tool-panes:not([hidden]) {
   flex:0 1 auto;
@@ -967,7 +967,7 @@ body[data-theme="dag"] .heli-picker-toggle {background:#e3e9f0;color:#142338;}
 }
 .floating-clocks .tool-panes > .pane[id^="helikopter"] .heli-machine-row {margin-bottom:0;}
 .floating-clocks .tool-panes > .pane[id^="helikopter"] .heli-controls {align-self:start;}
-/* Hold betjening lesbar nÃ¥r skjermbredden krever vertikal oppstilling. */
+/* Hold betjening lesbar når skjermbredden krever vertikal oppstilling. */
 @media(max-width:760px) {
   .floating-clocks .tool-panes > .pane[id^="helikopter"]:not([hidden]) {
     grid-template-columns:minmax(0,1fr);
@@ -987,7 +987,7 @@ body[data-theme="dag"] .heli-picker-toggle {background:#e3e9f0;color:#142338;}
 .floating-clocks .tool-panes > .pane[id^="helikopter"] > .heli-mode-row { grid-column:1 / -1; }
 body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
 
-/* OPSIX V1.3.7 â€“ komplett overstyring for kompakte flytende paneler. */
+/* OPSIX V1.3.7 – komplett overstyring for kompakte flytende paneler. */
 #beatDisplay.metro-pulse{animation:none!important;box-shadow:none!important;filter:none!important;outline:none!important}
 #beatDisplay .ecg-trace{transform-origin:center;transition:stroke .1s}
 #beatDisplay.metro-pulse .ecg-trace{animation:opsix-ecg-beat .25s ease-out}
@@ -1045,7 +1045,7 @@ body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
 #breathBox .breath-meta strong{font-size:inherit!important;letter-spacing:0!important;font-weight:750}
 #breathBox.breath-display.observed{background:linear-gradient(145deg,#1c2f4d,#14253f);border-color:#94aac9}
 
-/* V1.3.8 â€“ ergonomi og operativ struktur */
+/* V1.3.8 – ergonomi og operativ struktur */
 .floating-clocks #metronom{display:none!important}
 .floating-clocks .tabs>.tab.metro-running{border-color:#6da5d2;box-shadow:inset 0 0 0 2px #6da5d2}
 .floating-clocks .tabs>.tab.metro-beat{animation:opsix-metro-button-beat .18s ease-out}
@@ -1094,7 +1094,7 @@ body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
 
 /* Panelstruktur for klonede helikoptre. Knapperekken har egne responsive regler. */
 
-/* Alle klonede helikopterpaneler fÃ¥r nÃ¸yaktig samme struktur. */
+/* Alle klonede helikopterpaneler får nøyaktig samme struktur. */
 .floating-clocks .tool-panes>.pane.heli-v138:not([hidden]){display:block!important;min-height:0!important;width:100%;padding:10px!important}
 .floating-clocks .tool-panes>.pane.heli-v138[hidden]{display:none!important}
 .heli-v138 .heli-time-box .time-parts.time-value{border:0;background:transparent;padding:0;width:auto!important;inline-size:auto!important;max-width:100%;font-size:clamp(18px,2.25vw,28px);gap:0}
@@ -1157,9 +1157,9 @@ body[data-theme="dag"] .heli-v138 .heli-framed-card {
 body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
 
 
-/* OPSIX V1.3.10 TEST â€“ visuelt samordnet helikopter og stoppeklokke */
+/* OPSIX V1.3.10 TEST – visuelt samordnet helikopter og stoppeklokke */
 /* Historisk panelstil; knapperekken styres samlet nederst. */
-/* Klokkene har ett sett med tydelige, samstilte tallstÃ¸rrelser. */
+/* Klokkene har ett sett med tydelige, samstilte tallstørrelser. */
 .heli-v138 .heli-framed-card { padding: 10px 12px 12px; }
 .heli-v138 .heli-framed-card .heli-time-box { padding: 4px 0 1px; min-height: 64px; }
 .heli-v138 .heli-time-box .time-parts.time-value {
@@ -1199,9 +1199,9 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
   color: var(--text) !important;
 }
 .heli-v138 .heli-two-column { gap: 18px; }
-/* RÃ¸d varselmerking begrenses til den aktuelle helikopterfanen, ikke feltflaten. */
+/* Rød varselmerking begrenses til den aktuelle helikopterfanen, ikke feltflaten. */
 .heli-v138 #heliAlarm { color: var(--muted); }
-/* Stoppeklokke: total tid direkte pÃ¥ bakgrunn; tydeligere intervaller, fÃ¦rre bokser. */
+/* Stoppeklokke: total tid direkte på bakgrunn; tydeligere intervaller, færre bokser. */
 #stoppeklokke .stop-main {
   grid-template-columns: minmax(0,1.1fr) minmax(0,1.2fr);
   gap: 20px;
@@ -1244,7 +1244,7 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
  .heli-v138 .heli-two-column {grid-template-columns: 1fr;}
 }
 
-/* Tidsenhetene er sentrert rett over tallene, ogsÃ¥ i kompakte vinduer. */
+/* Tidsenhetene er sentrert rett over tallene, også i kompakte vinduer. */
 .heli-v138 .heli-framed-card { --time-column: clamp(37px, 4vw, 58px); }
 .heli-v138 .heli-framed-card .time-unit-headings {
   display: flex;
@@ -1263,7 +1263,7 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
   white-space: nowrap;
 }
 
-/* OPSIX V1.3.11 â€“ kompakte, tydelige tidskort og intervaller */
+/* OPSIX V1.3.11 – kompakte, tydelige tidskort og intervaller */
 /* TT/MM/SS legges over tallrekken, ikke inni selve klokkevisningen. */
 .heli-v138 .heli-time-group.heli-framed-card {
   display:grid; grid-template-columns: 3.4em minmax(0,1fr);
@@ -1294,7 +1294,7 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
 .heli-v138 .heli-time-box .time-segment input {width:100% !important; text-align:center;}
 .heli-v138 .heli-time-box .time-parts > span {width:8% !important;inline-size:8% !important;text-align:center;}
 .heli-v138 .heli-warning-card .heli-mini-units {max-width:100%;}
-/* Placeholderen for matpause er synlig frem til timefeltet fÃ¥r fokus. */
+/* Placeholderen for matpause er synlig frem til timefeltet får fokus. */
 #mealTime input::placeholder {opacity:1;color:inherit;}
 #mealTime input:focus::placeholder {opacity:0;}
 /* Ingen overskrift/status som tar plass fra intervallene. */
@@ -1304,17 +1304,17 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
 #stoppeklokke .events-table th,#stoppeklokke .events-table td {padding:10px 9px;line-height:1.4;}
 #stoppeklokke .events-scroll {max-height:236px !important;min-height:212px;overflow-y:auto;overflow-x:auto;}
 #stoppeklokke .events-table thead th {position:sticky;top:0;background:var(--panel);z-index:1;}
-/* Respekter skjulte redigeringsfelt nÃ¥r nedtellingen er startet. */
+/* Respekter skjulte redigeringsfelt når nedtellingen er startet. */
 .heli-v138 .heli-time-box .time-parts.time-value[hidden] {display:none !important;}
 
 
-/* OPSIX V1.3.13 TEST â€“ kompakt layout og Ã©n lydreferanse for metronomen */
-/* Ingen forsinket CSS-gliding pÃ¥ pendelen: posisjonen beregnes pr. animasjonsramme. */
+/* OPSIX V1.3.13 TEST – kompakt layout og én lydreferanse for metronomen */
+/* Ingen forsinket CSS-gliding på pendelen: posisjonen beregnes pr. animasjonsramme. */
 .metro-pendulum {transition:none!important;will-change:transform;}
-/* Klokkerekken viser ikke lÃ¸pende stoppeklokketid under funksjonsknappen. */
+/* Klokkerekken viser ikke løpende stoppeklokketid under funksjonsknappen. */
 #stopBadge {display:none!important;}
 
-/* ETE / ETA: tett, rett linjefÃ¸ring og lik siffrstÃ¸rrelse i kortene. */
+/* ETE / ETA: tett, rett linjeføring og lik siffrstørrelse i kortene. */
 .heli-v138 .heli-clock-column {gap:7px!important;}
 .heli-v138 .heli-time-group.heli-framed-card {
   grid-template-columns:clamp(49px,5vw,70px) minmax(0,1fr)!important;
@@ -1339,7 +1339,7 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
 .heli-v138 .heli-time-box .time-segment input {font-size:inherit!important;line-height:1.08!important;}
 .heli-v138 .heli-time-box .time-parts > span {width:5%!important;inline-size:5%!important;}
 .heli-v138 .heli-running-value,.heli-v138 .heli-eta-value {font-size:clamp(25px,2.75vw,38px)!important;line-height:1.08!important;}
-/* Varslingsmargin krever ikke et hÃ¸yt, tomt felt. Start skal stÃ¥ direkte under. */
+/* Varslingsmargin krever ikke et høyt, tomt felt. Start skal stå direkte under. */
 .heli-v138 .heli-config-column {gap:7px!important;}
 .heli-v138 .heli-warning-card {padding:7px 10px!important;}
 .heli-v138 .heli-warning-card .heli-warning-toggle {font-size:14px!important;line-height:1.15!important;}
@@ -1373,7 +1373,7 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
   #pauseBox .pause-time-card{max-width:270px;margin-inline:auto;}
 }
 
-/* V1.3.14 TEST â€“ Veiviseren. Avgrenset til eget panel. */
+/* V1.3.14 TEST – Veiviseren. Avgrenset til eget panel. */
 .vei-pane:not([hidden]),.floating-clocks .tool-panes>.pane.vei-pane:not([hidden]){
   display:block!important;width:100%;min-height:0!important;box-sizing:border-box;
   padding:12px!important;line-height:1.4;font-size:calc(13px * var(--text-scale,1));
@@ -1428,7 +1428,7 @@ body.veiviser-fallback:not(.floating-clocks)>#clockTool .tabs{grid-template-colu
 body.veiviser-fallback:not(.floating-clocks)>#clockTool .tabs>.tab[data-hidden-by-role="true"]{display:none!important}
 body.veiviser-fallback:not(.floating-clocks)>#clockTool .top,body.veiviser-fallback:not(.floating-clocks)>#clockTool .bottom-links{display:none}
 
-/* V1.3.15 â€“ uavhengige oppslag. FagomrÃ¥det er hovedetikett, ikke sekundÃ¦r tekst. */
+/* V1.3.15 – uavhengige oppslag. Fagområdet er hovedetikett, ikke sekundær tekst. */
 .vei-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:12px}
 .vei-column{min-width:0;border:1px solid var(--border);border-radius:11px;padding:11px;background:var(--panel)}
 .vei-header{align-items:flex-start;margin-bottom:10px}
@@ -1484,7 +1484,7 @@ body.veiviser-fallback:not(.floating-clocks)>#clockTool .top,body.veiviser-fallb
 @media(max-width:390px){.vei-result-head{grid-template-columns:1fr;gap:4px}.vei-destination-block{border-left:0;padding-left:0}}
 body.veiviser-fallback:not(.floating-clocks)>#clockTool{max-width:1040px}
 
-/* V1.3.16 â€“ kontroller samlet til venstre, ett svarfelt til hÃ¸yre. */
+/* V1.3.16 – kontroller samlet til venstre, ett svarfelt til høyre. */
 .vei-shared-layout{grid-template-columns:minmax(220px,0.82fr) minmax(0,1.5fr);gap:12px;align-items:start}
 .vei-controls-column{display:grid;gap:10px;min-width:0}
 .vei-controls-column .vei-column{padding:11px}
@@ -1518,7 +1518,7 @@ body.veiviser-fallback:not(.floating-clocks)>#clockTool{max-width:1040px}
 @media(max-width:660px){.vei-shared-layout{grid-template-columns:1fr}.vei-answer-column .vei-results{max-height:470px}}
 @media(max-width:390px){.vei-answer-column .vei-result-head{grid-template-columns:1fr;gap:4px}}
 
-/* V1.3.17 â€“ gjenkjennelige tjenestepiktogrammer, lesbare ogsÃ¥ i dag-/nattmodus. */
+/* V1.3.17 – gjenkjennelige tjenestepiktogrammer, lesbare også i dag-/nattmodus. */
 .vei-service[data-service=lv]{--service-icon-bg:#168447;--service-number:#87e0aa;--service-number-light:#086532}
 .vei-service[data-service=amk]{--service-icon-bg:#dc2626;--service-number:#ff9c9c;--service-number-light:#a11b1b}
 .vei-service[data-service=police]{--service-icon-bg:#2454a6;--service-number:#9fc8ff;--service-number-light:#17428c}
@@ -1531,7 +1531,7 @@ body.veiviser-fallback:not(.floating-clocks)>#clockTool{max-width:1040px}
 body[data-theme="dag"] .vei-answer-column .vei-national{color:var(--service-number-light)}
 @media(max-width:390px){.vei-answer-column .vei-service-header{grid-template-columns:36px minmax(0,1fr) auto;gap:7px}.vei-service-icon{width:36px;height:36px;min-width:36px}.vei-service-icon svg{width:24px;height:24px}.vei-answer-column .vei-national{font-size:calc(15px * var(--text-scale,1))}}
 
-/* V1.3.18 â€“ kompakt tilstandsliste, merknader Ã¥pnes pÃ¥ relevant linje. */
+/* V1.3.18 – kompakt tilstandsliste, merknader åpnes på relevant linje. */
 .vei-answer-column .vei-area:empty,.vei-answer-column .vei-count:empty{display:none}
 .vei-answer-column .vei-count:not(:empty){padding:3px 0 6px;margin:3px 0 6px}
 .vei-answer-column .vei-results{gap:0;padding:0 3px 2px 0;border-top:1px solid var(--border)}
@@ -1561,7 +1561,7 @@ body[data-theme="dag"] .vei-answer-column .vei-national{color:var(--service-numb
  .vei-answer-column .vei-note-toggle{grid-column:2;grid-row:1 / span 2}
 }
 
-/* V1.3.19 â€“ samlet geografisk sÃ¸k, tydelig trefftype og valgt kommune. */
+/* V1.3.19 – samlet geografisk søk, tydelig trefftype og valgt kommune. */
 .vei-geo-match{display:grid;gap:3px;padding:8px 9px}
 .vei-geo-match strong{font-size:calc(14px * var(--text-scale,1));line-height:1.25;font-weight:800}
 .vei-geo-match span{font-size:calc(12px * var(--text-scale,1));line-height:1.25;color:var(--muted)}
@@ -1571,19 +1571,19 @@ body[data-theme="dag"] .vei-answer-column .vei-national{color:var(--service-numb
 .vei-service-details summary{font-size:calc(11px * var(--text-scale,1));line-height:1.35;color:var(--muted);cursor:pointer;overflow-wrap:break-word}
 .vei-service-details[open] .vei-service-sources{margin-top:6px}
 
-/* V1.3.20 â€“ enkel overskrift og kompakt nullstilling. Feilmeldinger beholdes. */
+/* V1.3.20 – enkel overskrift og kompakt nullstilling. Feilmeldinger beholdes. */
 .vei-pane #veiSourceStatus[hidden]{display:none!important}
 .vei-controls-column .vei-header{align-items:center}
 .vei-controls-column .vei-reset-icon{display:inline-grid;place-items:center;flex:0 0 auto;width:34px;height:34px;min-height:34px;padding:0;font-size:calc(19px * var(--text-scale,1));line-height:1}
 .vei-controls-column .vei-reset-icon span{display:block;line-height:1}
 
-/* V1.3.22 â€“ sikre at det aktive veiviserpanelet mottar pekeren. */
+/* V1.3.22 – sikre at det aktive veiviserpanelet mottar pekeren. */
 .tool-panes > .vei-pane:not([hidden]){position:relative;z-index:1;visibility:visible;pointer-events:auto}
 .vei-search input{pointer-events:auto;cursor:text}
 .vei-search input:focus{outline:2px solid #63b6fa;outline-offset:2px}
 .vei-search #veiGeoError:not([hidden]){margin:0;overflow-wrap:anywhere}
 
-/* V1.3.23 â€“ kompakte tjenestenavn; ikoner og lokale unntak beholdes. */
+/* V1.3.23 – kompakte tjenestenavn; ikoner og lokale unntak beholdes. */
 .vei-answer-column .vei-service-header{grid-template-columns:42px minmax(0,1fr);align-items:center;gap:10px;margin:0}
 .vei-answer-column .vei-service-labels{min-width:0;display:grid;gap:3px}
 .vei-answer-column .vei-service-labels .vei-service-label{font-size:calc(12px * var(--text-scale,1));font-weight:700;color:var(--muted);margin:0}
@@ -1592,7 +1592,7 @@ body[data-theme="dag"] .vei-answer-column .vei-national{color:var(--service-numb
 .vei-answer-column .vei-service-alert{margin:6px 0 0}
 @media(max-width:390px){.vei-answer-column .vei-service-header{grid-template-columns:36px minmax(0,1fr);gap:8px}}
 
-/* V1.3.26 â€“ felles temafarger, uavhengig bredde/hÃ¸yde og kompakte tidsfelt. */
+/* V1.3.26 – felles temafarger, uavhengig bredde/høyde og kompakte tidsfelt. */
 body {
   --selection-bg:#244b73;
   --selection-border:#76b7f5;
@@ -1617,7 +1617,7 @@ body[data-theme="dag"] {
   --row-alt-bg:#eef3f8;
   --row-divider:#d1dbe6;
 }
-/* Kanonisk layout for flytende knapperekke â€“ kun her defineres spor, bredde og hÃ¸yde. */
+/* Kanonisk layout for flytende knapperekke – kun her defineres spor, bredde og høyde. */
 .floating-clocks .tool > .tabs {
   --opsix-strip-height:92px;
   box-sizing:border-box;display:grid;container-type:inline-size;
@@ -1657,7 +1657,7 @@ body[data-theme="dag"] {
 .floating-clocks #floatingDate {color:var(--muted)}
 body[data-theme="dag"].floating-clocks .tool > .tabs,
 body[data-theme="dag"].floating-clocks .floating-clock{background:var(--panel);color:var(--text)}
-/* Utvalgte verdier og pÃ¥gÃ¥ende intervall bruker samme kontrastpar som aktiv knapp. */
+/* Utvalgte verdier og pågående intervall bruker samme kontrastpar som aktiv knapp. */
 body .vei-mode-list button[aria-pressed="true"],
 body .vei-fields input[data-selected="true"],
 body .vei-fields select[data-selected="true"],
@@ -1676,7 +1676,7 @@ body #pauseBox .pause-time-card .adjustable-time input,
 body #pauseBox .pause-time-card .adjustable-time > span,
 body .heli-v138 .heli-time-box .time-segment input{background:transparent!important;color:inherit!important}
 body[data-theme="dag"] #pauseBox:not(.pause-due) .pause-time-card .adjustable-time > span{color:var(--text)!important}
-/* Varselstatus skal fortsatt vÃ¦re entydig med lys tekst pÃ¥ mÃ¸rke alarmflater. */
+/* Varselstatus skal fortsatt være entydig med lys tekst på mørke alarmflater. */
 body[data-theme="dag"] #pauseBox.pause-due .pause-time-card .adjustable-time {
   background:var(--panel)!important;color:var(--text)!important;
 }
@@ -1702,7 +1702,7 @@ body[data-theme="dag"] #breathBox.breath-display.observed{background:var(--field
 body[data-theme="dag"] #breathBox.breath-display.observed :is(strong,span,p){color:var(--text)}
 .tool-order-help{font-size:12px;margin:0 0 9px!important;color:var(--muted)}
 
-/* Veiviseren: rolige rader, Ã©n informasjonsknapp, rÃ¸de nullstillinger og skjult detaljinformasjon. */
+/* Veiviseren: rolige rader, én informasjonsknapp, røde nullstillinger og skjult detaljinformasjon. */
 .vei-controls-column .vei-reset-bottom{width:100%;min-height:35px;margin-top:10px;font-size:inherit;}
 .vei-controls-column .vei-search > .vei-reset-bottom{margin-top:5px}
 .vei-controls-column .vei-header{display:block;position:relative;padding-right:30px}
@@ -1742,7 +1742,7 @@ body[data-theme="dag"] #breathBox.breath-display.observed :is(strong,span,p){col
   .vei-answer-column .vei-result-head .vei-speciality,.vei-answer-column .vei-result-head .vei-destination-block{grid-column:1}
   .vei-answer-column .vei-note-toggle{grid-column:2;grid-row:1/span 2}
 }
-/* ETE/ETA: samme seks spalter fÃ¸r og etter start (fast fortegnsspalte). */
+/* ETE/ETA: samme seks spalter før og etter start (fast fortegnsspalte). */
 .heli-v138 {
   --heli-digit-size:calc(30px * var(--text-scale,1));
   --heli-clock-width:calc(178px * var(--text-scale,1));
@@ -1787,7 +1787,7 @@ body[data-theme="dag"] #breathBox.breath-display.observed :is(strong,span,p){col
 }
 @media(max-width:760px){.heli-v138 .heli-two-column{grid-template-columns:1fr}.heli-v138 .heli-clock-column{justify-self:center}}
 @media(max-width:350px){.heli-v138{--heli-digit-size:calc(25px * var(--text-scale,1));--heli-clock-width:calc(148px * var(--text-scale,1))}.heli-v138 .heli-time-group.heli-framed-card{grid-template-columns:45px minmax(0,1fr)!important}}
-/* Alle normale aktive verktÃ¸y, valgfelt og pÃ¥gÃ¥ende intervaller bruker samme farge. */
+/* Alle normale aktive verktøy, valgfelt og pågående intervaller bruker samme farge. */
 body.floating-clocks .tabs > .tab.active:not(.count-finished):not(.heli-alert):not(.pause-due) {
   background:var(--selection-bg);border-color:var(--selection-border);color:var(--selection-text)
 }
