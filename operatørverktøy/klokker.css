@@ -1702,9 +1702,8 @@ body[data-theme="dag"] #breathBox.breath-display.observed{background:var(--field
 body[data-theme="dag"] #breathBox.breath-display.observed :is(strong,span,p){color:var(--text)}
 .tool-order-help{font-size:12px;margin:0 0 9px!important;color:var(--muted)}
 
-/* Veiviseren: rolige rader, én informasjonsknapp, røde nullstillinger og skjult detaljinformasjon. */
-.vei-controls-column .vei-reset-bottom{width:100%;min-height:35px;margin-top:10px;font-size:inherit;}
-.vei-controls-column .vei-search > .vei-reset-bottom{margin-top:5px}
+/* Veiviseren: rolige rader, én informasjonsknapp, felles rød nullstilling og skjult detaljinformasjon. */
+.vei-controls-column > .vei-reset-bottom{width:100%;min-height:40px;margin:0;font-size:inherit;}
 .vei-controls-column .vei-header{display:block;position:relative;padding-right:30px}
 .vei-controls-column .vei-geo-column .vei-header{padding-right:0}
 .vei-header h2,.vei-birth h3,.vei-answer-header .vei-subtitle{font-weight:600}
