@@ -476,10 +476,10 @@ function showHeliCountChooser(){
  document.getElementById('heliCountWrap').hidden=!enabled;
 }
 const selectedTools = new Set();
-const toolNames = ['helikopter','metronom','pause','stoppeklokke','pusteteller','nedtelling'];
+const toolNames = ['helikopter','metronom','pause','stoppeklokke','pusteteller','nedtelling','veiviseren'];
 const defaults = {
-  lak:['helikopter'],
-  operator:['metronom','pause','stoppeklokke','pusteteller']
+  lak:['helikopter','veiviseren'],
+  operator:['metronom','pause','stoppeklokke','pusteteller','veiviseren']
 };
 const toolChoices = [...document.querySelectorAll('[data-tool-choice]')];
 const selectedRole = () => document.querySelector('input[name="opsixRole"]:checked')?.value || 'lak';
@@ -526,13 +526,13 @@ document.querySelectorAll('input[name="opsixRole"]').forEach(input=>input.addEve
 }));
 toolChoices.forEach(input=>input.addEventListener('change',()=>{readSelectedTools();showHeliCountChooser();saveStartupPreferences();}));
 function saveStartupPreferences(){
-  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:toolChoices.filter(x=>x.checked).map(x=>x.dataset.toolChoice),heliCount})); } catch { /* Valgene fungerer fremdeles i denne økten. */ }
+  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:toolChoices.filter(x=>x.checked).map(x=>x.dataset.toolChoice),heliCount,veiviserOptionInitialized:true})); } catch { /* Valgene fungerer fremdeles i denne økten. */ }
 }
 try {
   const pref=JSON.parse(localStorage.getItem('opsix-startup-v12')||'null');
   if(pref && ['lak','operator'].includes(pref.role) && Array.isArray(pref.tools)) {
     document.querySelector(`input[name="opsixRole"][value="${pref.role}"]`).checked=true;
-    toolChoices.forEach(input=>input.checked=pref.tools.includes(input.dataset.toolChoice));
+    toolChoices.forEach(input=>input.checked=pref.tools.includes(input.dataset.toolChoice)||(input.dataset.toolChoice==='veiviseren'&&!pref.veiviserOptionInitialized));
     if(Number.isInteger(pref.heliCount)&&pref.heliCount>=1&&pref.heliCount<=HELI_LIMIT)heliCount=Number(pref.heliCount);
     heliCountSelect.value=String(heliCount);
   }
@@ -572,6 +572,13 @@ floatingLaunch.addEventListener('click', async () => {
 
    floatingError.hidden = false;
    startupError.textContent=floatingError.textContent; startupError.hidden=false;
+   if(selectedTools.has('veiviseren')) {
+     document.body.classList.add('veiviser-fallback');
+     panes.hidden=false;
+     tab('veiviseren');
+     startupError.textContent='Flytende visning er ikke tilgjengelig. Du kan teste Veiviseren i dette vinduet.';
+     tool.scrollIntoView({block:'start',behavior:'smooth'});
+   }
 
    return;
 
@@ -2172,12 +2179,18 @@ document.addEventListener('visibilitychange', render);
 
 window.addEventListener('focus', render);
 
+window.OPSIXVeiviser?.mount($('veiviseren'),()=>{ if(activeTool==='veiviseren')resizeFloatingToContent(); });
+
 restoreSession();
 showHeliCountChooser();
 updateHeliNames();
 updateBpmView();
 readSelectedTools();
 runClockUpdates(window);
+if(new URLSearchParams(window.location.search).get('veiviser')==='test'){
+  document.body.classList.add('veiviser-fallback');
+  selectedTools.add('veiviseren');applyVisibleTools();panes.hidden=false;tab('veiviseren');
+}
 window.setInterval(()=>saveSession(),2000);
 
 })();
