@@ -39,7 +39,6 @@ const publicFiles = [
   'operatørverktøy/manifest.webmanifest',
   'operatørverktøy/kommune-data.js',
   'operatørverktøy/postnummer-data.js',
-  'operatørverktøy/kommuneoppslag.js',
   'operatørverktøy/veiviser-matriser.js',
   'operatørverktøy/veiviser.js',
   
