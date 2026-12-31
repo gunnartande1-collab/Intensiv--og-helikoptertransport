@@ -26,7 +26,7 @@ const validData = d => {
 };
 const dayInOslo = (date=new Date())=>Number(new Intl.DateTimeFormat('nb-NO',{day:'numeric',timeZone:'Europe/Oslo'}).format(date));
 const dayToPlace = day=>DATA?.oslo.birthdays.findIndex(days=>days.includes(Number(day)))??-1;
-const mount = (pane, onLayoutChange=()=>{})=>{
+const mountCore = (pane, onLayoutChange)=>{
   if(!pane) return;
   const get=id=>pane.querySelector('#'+id);
   const mode=get('veiMode'), place=get('veiPlace'), day=get('veiDay');
@@ -232,11 +232,21 @@ const mount = (pane, onLayoutChange=()=>{})=>{
     if(lastMatrix!==m){lastMatrix=m;setSources();}
     render();
   };
+  // Geografisk oppslag initialiseres uavhengig av fordelingsmatrisens data.
+  const kommune=window.OPSIXKommune;
+  if(kommune?.mount){
+    kommune.mount(pane,onLayoutChange,geoSelection);
+  }else{
+    const message='Kommuneoppslaget kunne ikke starte. Kontroller at kommuneoppslag.js ligger i samme mappe som index.html.';
+    const error=get('veiGeoError');
+    if(error){error.textContent=message;error.hidden=false;}
+    const kommuneButton=modeButtons.find(btn=>btn.dataset.veiMode==='kommune');
+    if(kommuneButton){kommuneButton.disabled=true;kommuneButton.title=message;}
+  }
   if(!validData(DATA)){
     sourceStatus.textContent='Matrisefilen kunne ikke valideres. Bruk de offisielle veiviserne.';
     sourceStatus.hidden=false;
     [place,day,today,birthShow,reset,...modeButtons,municipalInput].forEach(el=>el.disabled=true);
-    window.OPSIXKommune?.mount(pane,onLayoutChange,geoSelection);
     return;
   }
   sourceStatus.hidden=true;
@@ -282,7 +292,7 @@ const mount = (pane, onLayoutChange=()=>{})=>{
     const match=(window.OPSIX_KOMMUNER||[]).find(entry=>entry[1]===name);
     return [match?.[0]||'',name,i];
   });
-  window.OPSIXKommune?.bindSearch({
+  kommune?.bindSearch({
     input:municipalInput,matches:municipalMatches,selected:municipalSelected,
     entries:matrixMunicipalities,
     alphabetical:true,
@@ -290,12 +300,49 @@ const mount = (pane, onLayoutChange=()=>{})=>{
     onLayoutChange,
     emptyText:'Ingen treff i matrisen. Oslo søkes etter bydel. Asker, Bærum og øvrige områder: bruk offisiell veiviser.'
   });
-  window.OPSIXKommune?.mount(pane,onLayoutChange,geoSelection);
   // Når dagens dato brukes, regnes norsk dato på nytt ved midnatt også uten å åpne panelet på nytt.
   let dayKey=dayInOslo();
   window.setInterval(()=>{const now=dayInOslo();if(now!==dayKey){dayKey=now;if(today.checked)day.value=String(now);if(activePanel==='matrix'&&currentMode()==='today')render();}},30000);
   showPanel('');
   configure();
 };
+// Veiviseren kan startes både av det eksisterende klokkeverktøyet og av
+// dokumentet selv. Bare én binding per panel, også når DOM-en flyttes til PiP.
+const mounts=new WeakMap();
+const mount=(pane,onLayoutChange)=>{
+  if(!pane)return;
+  const existing=mounts.get(pane);
+  if(existing){
+    if(typeof onLayoutChange==='function')existing.layout=onLayoutChange;
+    return existing.ready;
+  }
+  const state={layout:typeof onLayoutChange==='function'?onLayoutChange:()=>{},ready:false};
+  mounts.set(pane,state);
+  try{
+    mountCore(pane,()=>state.layout());
+    state.ready=true;
+    pane.dataset.veiviserInit='ok';
+    return true;
+  }catch(error){
+    console.error('OPSIX: Veiviseren kunne ikke initialiseres.',error);
+    pane.dataset.veiviserInit='error';
+    const message='Veiviseren kunne ikke starte. Kontroller at alle filene fra samme versjon ligger i operatørverktøy-mappen. Lukk flytende vindu og oppdater siden.';
+    for(const id of ['veiSourceStatus','veiGeoError']){
+      const el=pane.querySelector('#'+id);
+      if(el){el.textContent=message;el.hidden=false;}
+    }
+    for(const id of ['veiGeoResults','veiResults']){
+      pane.querySelector('#'+id)?.replaceChildren();
+    }
+    for(const el of pane.querySelectorAll('input, select, button'))el.disabled=true;
+    return false;
+  }
+};
+const autoMount=()=>mount(document.getElementById('veiviseren'));
 window.OPSIXVeiviser={mount,validData,dayToPlace,dayInOslo,orderedPlaces,orderedRows};
+if(typeof document!=='undefined'){
+  if(document.readyState==='loading'||document.readyState==='interactive'){
+    document.addEventListener('DOMContentLoaded',autoMount,{once:true});
+  }else autoMount();
+}
 })();

@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#071426">
 
-    <title>Operatørverktøy | OPSIX V1.3.24</title>
+    <title>Operatørverktøy | OPSIX V1.3.25</title>
 
     <link rel="icon" href="/assets/opsix-x-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="/assets/opsix-x-192.png">
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261231-1324">
-    <script src="veiviser-matriser.js?v=20261231-1324" defer></script>
-    <script src="kommune-data.js?v=20261231-1324" defer></script>
-    <script src="postnummer-data.js?v=20261231-1324" defer></script>
-    <script src="kommuneoppslag.js?v=20261231-1324" defer></script>
-    <script src="veiviser.js?v=20261231-1324" defer></script>
-    <script src="klokker.js?v=20261231-1324" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261231-1325">
+    <script src="veiviser-matriser.js?v=20261231-1325" defer></script>
+    <script src="kommune-data.js?v=20261231-1325" defer></script>
+    <script src="postnummer-data.js?v=20261231-1325" defer></script>
+    <script src="kommuneoppslag.js?v=20261231-1325" defer></script>
+    <script src="veiviser.js?v=20261231-1325" defer></script>
+    <script src="klokker.js?v=20261231-1325" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
@@ -359,7 +359,7 @@
                     <div class="vei-search">
                       <label for="veiGeoInput">Postnummer, poststed, kommunenummer eller kommunenavn</label>
                       <input type="text" inputmode="search" enterkeyhint="search" id="veiGeoInput" placeholder="F.eks. 2636, Øyer eller 3440" autocomplete="off" spellcheck="false">
-                      <p id="veiGeoError" class="vei-status" role="alert">Kommuneoppslaget er ikke lastet. Kontroller at alle filene ligger i operatørverktøy-mappen.</p>
+                      <p id="veiGeoError" class="vei-status" role="alert">Veiviseren er ikke startet. Kontroller at veiviser.js og de øvrige filene fra samme versjon ligger i samme mappe som index.html.</p>
                       <div id="veiGeoMatches" class="vei-search-matches"></div>
                       <p id="veiGeoSelected" class="vei-selected" aria-live="polite"></p>
                       <button id="veiGeoShow" class="vei-action" type="button" hidden>Vis valgt kommune</button>
@@ -418,13 +418,13 @@
             </section>
         </div>
         <div class="bottom-links">
-            <button id="versionButton">V1.3.24 · Versjonslogg</button>
+            <button id="versionButton">V1.3.25 · Versjonslogg</button>
             <button id="feedbackButton">Send tilbakemelding ↗</button>
         </div>
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>
     </main>
     <dialog id="versionDialog">
-        <h2>Versjonslogg</h2><p><b>V1.3.24 – 31.12.2026</b><br>Fagområdene i begge fordelingsmatrisene sorteres alfabetisk, uten å endre matrisedata.</p><p><b>V1.3.23 – 31.12.2026</b><br>Kompakte resultater i kommuneoppslaget med tjenestenavn og ikoner, uten telefonnumre og kildelister.</p><p><b>V1.3.22 – 31.12.2026</b><br>Robust kommunesøk med synlig feil ved manglende registerfiler og klikkbare søkefelt.</p><p><b>V1.3.21 – 31.12.2026</b><br>Alfabetisk sortering av bydeler og kommunetreff i fordelingsmatrisen.</p><p><b>V1.3.20 – 31.12.2026</b><br>Forenklet veiviser: fjernet overflødige undertitler og statusbanner, kompakte nullstillingsknapper.</p><p><b>V1.3.19 – 31.12.2026</b><br>Landsdekkende kommuneoppslag med postnummer, poststed, kommunenummer og kommunenavn. Legevakt, AMK, politi og brann for 357 kommuner. Flertydige treff krever valg.</p><p><b>V1.2.2 – 26.12.2026</b><br>Lokal lagring og gjenoppretting, forbedret hendelseslogg og varsler, puls i metronompanelet.</p>
+        <h2>Versjonslogg</h2><p><b>V1.3.25 – 31.12.2026</b><br>Veiviseren starter automatisk, uavhengig av klokkemodulen. Tydelig feilmelding ved manglende eller inkompatible filer.</p><p><b>V1.3.24 – 31.12.2026</b><br>Fagområdene i begge fordelingsmatrisene sorteres alfabetisk, uten å endre matrisedata.</p><p><b>V1.3.23 – 31.12.2026</b><br>Kompakte resultater i kommuneoppslaget med tjenestenavn og ikoner, uten telefonnumre og kildelister.</p><p><b>V1.3.22 – 31.12.2026</b><br>Robust kommunesøk med synlig feil ved manglende registerfiler og klikkbare søkefelt.</p><p><b>V1.3.21 – 31.12.2026</b><br>Alfabetisk sortering av bydeler og kommunetreff i fordelingsmatrisen.</p><p><b>V1.3.20 – 31.12.2026</b><br>Forenklet veiviser: fjernet overflødige undertitler og statusbanner, kompakte nullstillingsknapper.</p><p><b>V1.3.19 – 31.12.2026</b><br>Landsdekkende kommuneoppslag med postnummer, poststed, kommunenummer og kommunenavn. Legevakt, AMK, politi og brann for 357 kommuner. Flertydige treff krever valg.</p><p><b>V1.2.2 – 26.12.2026</b><br>Lokal lagring og gjenoppretting, forbedret hendelseslogg og varsler, puls i metronompanelet.</p>
         <p>
             <b>V1.1.0 – 09.11.2026</b>
             <br>
