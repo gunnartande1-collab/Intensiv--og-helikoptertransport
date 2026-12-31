@@ -106,6 +106,8 @@ let floatingResizeGuard = false;
 let floatingResizeSettleTimer = null;
 const floatingResizeSettleMs = 500;
 let floatingPreviousWidth = null;
+let stripRows = 1;
+let stripWidthKey = "";
 let programmaticResizeUntil = 0;
 let clockFitKey = '';
 
@@ -120,22 +122,43 @@ const clockWidthHandle = $('clockWidthHandle');
 const floatingTabs = tool.querySelector('.tabs');
 let customClockWidth = null;
 try {
-  const stored = Number(localStorage.getItem('opsix-clock-width-v121'));
+  const stored = Number(localStorage.getItem('opsix-clock-width-v1326'));
   if (Number.isFinite(stored) && stored >= 100) customClockWidth = stored;
 } catch {}
+function visibleButtonCount(){return tabs.filter(b=>b.dataset.hiddenByRole!=='true').length;}
+function preferredStripWidth(){
+  const count=Math.max(1,visibleButtonCount());
+  return Math.min(Math.max(320,window.screen.availWidth-24),Math.max(320,166+count*100+12));
+}
 function applyClockWidth() {
-  if (!floatingWindow || !customClockWidth) return;
-  const total = floatingTabs.clientWidth;
+  if (!floatingWindow) return;
+  const total = floatingTabs.clientWidth || floatingWindow.innerWidth;
   if (!total) return;
-  const upper = Math.max(100, Math.floor(total * .42));
-  const width = Math.min(Math.max(100, customClockWidth), upper);
-  floatingTabs.style.setProperty('--clock-track', `minmax(0,${width}px)`);
+  const visible=Math.max(1,visibleButtonCount());
+  // Hold klokken rundt samme bredde, uavhengig av antall knapper/vindusbredde.
+  const clockWidth=Math.round(Math.max(97,Math.min(customClockWidth||166,total*.48,Math.max(97,total-80))));
+  const remaining=Math.max(75,total-clockWidth-12);
+  const columns=Math.max(1,Math.min(visible,Math.floor(remaining/78)));
+  const rows=Math.ceil(visible/columns);
+  const key=[total,clockWidth,columns,rows].join(':');
+  if(key===stripWidthKey)return;
+  stripWidthKey=key;
+  floatingTabs.style.setProperty('--clock-track',clockWidth+'px');
+  floatingTabs.style.setProperty('--strip-columns',String(columns));
+  floatingTabs.style.setProperty('--strip-rows',String(rows));
+  const previous=stripRows;stripRows=rows;
+  setStripHeight(defaultStripHeight);
+  // Ingen ny breddeberegning i denne løkken. Ved ekstremt smalt vindu brukes flere rader.
+  if(previous!==rows && !floatingResizeGuard && tool.ownerDocument===floatingWindow.document){
+    clearFloatingResizeSettle();
+    floatingResizeSettleTimer=setTimeout(()=>{floatingResizeSettleTimer=null;resizeFloatingToContent();},150);
+  }
   fitFloatingClock();
 }
 function setClockWidth(value, persist=true) {
   customClockWidth = Math.max(100, Math.round(value));
   applyClockWidth();
-  if (persist) try {localStorage.setItem('opsix-clock-width-v121', String(customClockWidth));} catch {}
+  if (persist) try {localStorage.setItem('opsix-clock-width-v1326', String(customClockWidth));} catch {}
 }
 let clockDrag = null;
 clockWidthHandle.addEventListener('pointerdown', event => {
@@ -153,7 +176,7 @@ function finishClockDrag() {
   if (!clockDrag) return;
   clockDrag=null;
   floatingTabs.classList.remove('is-resizing-clock');
-  if(customClockWidth) try {localStorage.setItem('opsix-clock-width-v121',String(customClockWidth));} catch {}
+  if(customClockWidth) try {localStorage.setItem('opsix-clock-width-v1326',String(customClockWidth));} catch {}
 }
 clockWidthHandle.addEventListener('pointerup', finishClockDrag);
 clockWidthHandle.addEventListener('pointercancel', finishClockDrag);
@@ -166,9 +189,9 @@ clockWidthHandle.addEventListener('keydown', event=>{
 });
 clockWidthHandle.addEventListener('dblclick',()=>{
   customClockWidth=null;
-  floatingTabs.style.removeProperty('--clock-track');
-  try {localStorage.removeItem('opsix-clock-width-v121');}catch{}
-  fitFloatingClock();
+  stripWidthKey='';
+  try {localStorage.removeItem('opsix-clock-width-v1326');}catch{}
+  applyClockWidth();
 });
 
 
@@ -194,9 +217,9 @@ function fitFloatingClock() {
 
  if (clock.hidden) return;
 
- const width = Math.max(0, clock.clientWidth - 15);
+ const width = Math.max(0, clock.clientWidth - 9);
 
- const height = Math.max(0, clock.clientHeight - 8);
+ const height = Math.max(0, Math.min(defaultStripHeight,clock.clientHeight) - 12);
 
  if (width <= 0 || height <= 0) return;
 
@@ -226,7 +249,7 @@ function fitFloatingClock() {
 
  const relativeWidth = context.measureText(timeText).width / 100 - (timeText.length - 1) * .02;
 
- const fontSize = Math.min(76, availableHeight, width / relativeWidth * .96);
+ const fontSize = Math.min(44, availableHeight, width / relativeWidth * .98);
 
  floatingTime.style.fontSize = `${Math.max(9, fontSize).toFixed(1)}px`;
 
@@ -253,6 +276,7 @@ let activeTool = lastTool;
 function tab(id) {
  if(id==='metronom')id=null;
 
+ if(id==='veiviseren' && activeTool!=='veiviseren') $('veiviseren').dispatchEvent(new Event('opsix-veiviser-reset'));
  activeTool = id;
 
  if (id) lastTool = id;
@@ -304,13 +328,14 @@ function panelOpensAbove(popup) {
 // Picture-in-Picture kan endres i størrelse av operatøren. Alle knapper får
 // identisk høyde; åpne paneler legger seg utenfor selve knapperekken.
 function setStripHeight(height, save = false) {
- const next = Math.round(Math.min(maxStripHeight, Math.max(minStripHeight, height)));
+ const perRow = Math.round(Math.min(maxStripHeight, Math.max(minStripHeight, height)));
+ const next=perRow*stripRows;
  collapsedFloatingHeight = next;
  floatingTabs.style.setProperty('--opsix-strip-height', `${next}px`);
  clockFitKey = '';
  fitFloatingClock();
  if (save) {
-   try {localStorage.setItem('opsix-strip-height-v124', String(next));} catch {}
+   try {localStorage.setItem('opsix-strip-height-v124', String(perRow));} catch {}
  }
 }
 function clearFloatingResizeSettle() {
@@ -337,19 +362,16 @@ function settleFloatingStripHeight(popup) {
  }
 }
 function onFloatingWindowResize() {
- if (!floatingWindow || floatingResizeGuard || Date.now() < programmaticResizeUntil) return;
+ if (!floatingWindow) return;
+ if(floatingResizeGuard || Date.now() < programmaticResizeUntil){applyClockWidth();return;}
  const popup = floatingWindow;
  const width = Math.round(popup.innerWidth);
- // Breddeendring kan påvirke knappestørrelsen; høyden styres ikke av muse-dragging.
- if (floatingPreviousWidth && Math.abs(width - floatingPreviousWidth) > 4) {
-   const ratio = width / floatingPreviousWidth;
-   setStripHeight(collapsedFloatingHeight * ratio, true);
- }
+ // Bredde og høyde er uavhengige. Kun antall nødvendige rader påvirker høyden.
  floatingPreviousWidth = width;
+ applyClockWidth();
  fitFloatingClock();
  clearFloatingResizeSettle();
- if (activeTool) return; // Et åpent panel skal aldri korrigeres av denne mekanismen.
- // Vent til brukerens størrelsesendring er avsluttet: ingen gjentatt resizeBy under dragging.
+ if (activeTool) { floatingResizeSettleTimer=setTimeout(resizeFloatingToContent, floatingResizeSettleMs);return; }
  floatingResizeSettleTimer = setTimeout(() => settleFloatingStripHeight(popup), floatingResizeSettleMs);
 }
 
@@ -384,7 +406,7 @@ function resizeFloatingToContent() {
 }
 function toggleTool(id) {
  if (floatingWindow && !activeTool && id) {
-   setStripHeight(collapsedFloatingHeight);
+   setStripHeight(defaultStripHeight);
    tool.classList.toggle('floating-panel-above', panelOpensAbove(floatingWindow));
  }
  tab(id);
@@ -409,7 +431,7 @@ for (const button of tabs) {
      render(); saveSession(true);
      return;
    }
-  toggleTool(floatingWindow && activeTool === id ? null : id);
+  toggleTool(activeTool === id ? null : id);
 
  });
 
@@ -484,11 +506,12 @@ const defaults = {
 const toolChoices = [...document.querySelectorAll('[data-tool-choice]')];
 const selectedRole = () => document.querySelector('input[name="opsixRole"]:checked')?.value || 'lak';
 function readSelectedTools() {
-  selectedTools.clear();
-  toolChoices.forEach(input => { if(input.checked) selectedTools.add(input.dataset.toolChoice); });
+  const checked=new Set(toolChoices.filter(input=>input.checked).map(input=>input.dataset.toolChoice));
+  for(const id of selectedTools)if(!checked.has(id))selectedTools.delete(id);
+  for(const id of checked)selectedTools.add(id);
+  applyVisibleTools();
   if (!selectedTools.size) { startupError.hidden=false; startupError.textContent='Velg minst ett verktøy.'; return false; }
   startupError.hidden=true;
-  applyVisibleTools();
   return true;
 }
 function applyVisibleTools() {
@@ -500,7 +523,7 @@ function applyVisibleTools() {
     const extraNumber=isExtraHeli?Number(id.slice(10)):0;
     const extra=extraNumber?extraHelis.find(x=>x.number===extraNumber):null;
     const urgent = (id==='helikopter' && state.heli.start!==null)
-      || (isExtraHeli && extra?.start!==null)
+      || (isExtraHeli && extra && extra.start!==null)
       || (id==='metronom' && state.metro.running)
       || (id==='pause' && (pendingPauseAlarms.size>0 || state.pauses.some(p=>!p.triggered && p.time>Date.now())))
       || (id==='nedtelling' && (state.count.running || state.count.paused || state.count.finished))
@@ -509,15 +532,24 @@ function applyVisibleTools() {
     const nextHidden=String(!selected && !urgent);
     if(button.dataset.hiddenByRole!==nextHidden) { button.dataset.hiddenByRole=nextHidden; layoutChanged=true; }
   }
-  const count = tabs.filter(b=>b.dataset.hiddenByRole!=='true').length;
-  if(layoutChanged) [tool.querySelector('.tabs')].forEach(el=>el?.style.setProperty('--visible-tools',Math.max(1,count)));
+  // DOM-rekkefølgen følger valgsekvensen, inkludert tastaturnavigasjon.
+  const ordered=[...selectedTools].flatMap(id=>id==='helikopter'?['helikopter',...heliExtraIds]:[id]);
+  const order=[...ordered,...tabs.map(b=>b.dataset.tab).filter(id=>!ordered.includes(id))];
+  const current=[...floatingTabs.querySelectorAll('[data-tab]')].map(b=>b.dataset.tab);
+  if(order.some((id,i)=>id!==current[i])){
+    for(const id of order){const btn=tabs.find(b=>b.dataset.tab===id);if(btn)floatingTabs.append(btn);}
+    layoutChanged=true;
+  }
+  const count = visibleButtonCount();
+  floatingTabs.style.setProperty('--visible-tools',Math.max(1,count));
   if (floatingWindow && activeTool && !selectedTools.has(activeTool)) {
     const tabButton=tabs.find(b=>b.dataset.tab===activeTool);
     if(tabButton?.dataset.hiddenByRole==='true') tab(null);
   }
-  if(floatingWindow && layoutChanged) { fitFloatingClock(); }
+  if(floatingWindow && layoutChanged) { stripWidthKey='';applyClockWidth();fitFloatingClock(); }
 }
 function useRoleDefaults(role) {
+  selectedTools.clear();defaults[role].forEach(id=>selectedTools.add(id));
   toolChoices.forEach(input=> {input.checked=defaults[role].includes(input.dataset.toolChoice);});
   readSelectedTools();
 }
@@ -526,13 +558,14 @@ document.querySelectorAll('input[name="opsixRole"]').forEach(input=>input.addEve
 }));
 toolChoices.forEach(input=>input.addEventListener('change',()=>{readSelectedTools();showHeliCountChooser();saveStartupPreferences();}));
 function saveStartupPreferences(){
-  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:toolChoices.filter(x=>x.checked).map(x=>x.dataset.toolChoice),heliCount,veiviserOptionInitialized:true})); } catch { /* Valgene fungerer fremdeles i denne økten. */ }
+  try { localStorage.setItem('opsix-startup-v12',JSON.stringify({role:selectedRole(),tools:[...selectedTools],heliCount,veiviserOptionInitialized:true})); } catch { /* Valgene fungerer fremdeles i denne økten. */ }
 }
 try {
   const pref=JSON.parse(localStorage.getItem('opsix-startup-v12')||'null');
   if(pref && ['lak','operator'].includes(pref.role) && Array.isArray(pref.tools)) {
     document.querySelector(`input[name="opsixRole"][value="${pref.role}"]`).checked=true;
     toolChoices.forEach(input=>input.checked=pref.tools.includes(input.dataset.toolChoice)||(input.dataset.toolChoice==='veiviseren'&&!pref.veiviserOptionInitialized));
+    pref.tools.filter(id=>toolNames.includes(id)).forEach(id=>selectedTools.add(id));
     if(Number.isInteger(pref.heliCount)&&pref.heliCount>=1&&pref.heliCount<=HELI_LIMIT)heliCount=Number(pref.heliCount);
     heliCountSelect.value=String(heliCount);
   }
@@ -550,6 +583,9 @@ startOpsix.addEventListener('click',()=>{
   syncFloatingAppearance();
   // Direkte klikk – nødvendig for Document Picture-in-Picture.
   if(floatingWindow) {
+    // Be om ny ønsket bredde når operatøren endrer oppsettet. Browseren kan begrense forespørselen.
+    try{floatingWindow.resizeBy(preferredStripWidth()-floatingWindow.innerWidth,0);}catch{}
+    stripWidthKey='';applyClockWidth();resizeFloatingToContent();
     // Endringer i knappevalgene brukes umiddelbart uten å starte en ny PiP.
     document.getElementById('startupShell').classList.add('startup-running');
     startOpsix.textContent='▶ Start operatørverktøy';
@@ -594,7 +630,7 @@ floatingLaunch.addEventListener('click', async () => {
 
    const popup = await window.documentPictureInPicture.requestWindow({
 
-     width: Math.min(840, Math.max(320, Math.round(window.screen.availWidth - 24))),
+     width: preferredStripWidth(),
 
      height: defaultStripHeight
 
@@ -602,18 +638,9 @@ floatingLaunch.addEventListener('click', async () => {
 
    floatingWindow = popup;
    floatingPreviousWidth=popup.innerWidth;
-   // Bruk sist valgte høyde når Edge støtter programmatisk endring.
-   let savedStripHeight = defaultStripHeight;
-   try { const saved = Number(localStorage.getItem('opsix-strip-height-v124'));
-     if (Number.isFinite(saved) && saved >= minStripHeight && saved <= maxStripHeight) savedStripHeight = saved;
-   } catch {}
-   setStripHeight(savedStripHeight);
-   if (savedStripHeight !== defaultStripHeight) {
-     try {
-       programmaticResizeUntil = Date.now() + 450;
-       popup.resizeBy(0, savedStripHeight - popup.innerHeight);
-     } catch {}
-   }
+   // 100 % standardhøyde på hver knapperekke. Ingen gammel zoom/høyde gjenbrukes.
+   stripRows=1;stripWidthKey='';
+   setStripHeight(defaultStripHeight);
    popup.addEventListener('resize', onFloatingWindowResize);
 
    const popupDocument = popup.document;
@@ -649,7 +676,8 @@ floatingLaunch.addEventListener('click', async () => {
 
      if(state.metro.running){state.metro.running=false;stopTones(metroTones);}
      floatingWindow = null;
-     floatingPreviousWidth=null;
+     floatingPreviousWidth=null;stripRows=1;stripWidthKey='';
+     floatingTabs.style.removeProperty('--strip-columns');floatingTabs.style.removeProperty('--strip-rows');
 
      displayedSecond = undefined;
 
@@ -687,7 +715,7 @@ floatingLaunch.addEventListener('click', async () => {
    if (!(await stylesheetReady) || popup.closed || floatingWindow !== popup) return;
 
    popupDocument.body.classList.add('floating-clocks');
-   setStripHeight(collapsedFloatingHeight);
+   setStripHeight(defaultStripHeight);
 
    syncFloatingAppearance();
 
@@ -698,6 +726,7 @@ floatingLaunch.addEventListener('click', async () => {
    popupDocument.body.append(tool);
 
    applyClockWidth();
+   resizeFloatingToContent();
 
    displayedSecond = undefined;
 
@@ -814,6 +843,7 @@ function applyTheme() {
 
 }
 
+theme.value=startupTheme.value;
 applyTheme();
 
 theme.addEventListener('change', applyTheme);
@@ -831,7 +861,8 @@ try {
 } catch {}
 
 document.body.dataset.textSize = textSize.value;
-startupTextSize.value=textSize.value;
+startupTextSize.value='normal';
+startupTheme.addEventListener('change',()=>{theme.value=startupTheme.value;applyTheme();});
 
 textSize.addEventListener('change', () => {
 
@@ -1865,6 +1896,16 @@ for(const inst of heliInstances){
  editEtaFromEte(inst);
  $(`heliAck${suffix}`).addEventListener('click',()=>{model.acknowledged=true;stopHeliSound(inst);saveSession(true);render();});
 }
+function renderHeliDigits(el,text){
+ if(el.dataset.timeValue===text)return;
+ el.dataset.timeValue=text;
+ const sign=text.startsWith('−')?'−':'';
+ const parts=(sign?text.slice(1):text).split(':');
+ const doc=el.ownerDocument;
+ const make=(cls,value)=>{const span=doc.createElement('span');span.className=cls;span.textContent=value;return span;};
+ el.replaceChildren(make('heli-digit-sign',sign),make('heli-digit',parts[0]),make('heli-digit-colon',':'),make('heli-digit',parts[1]),make('heli-digit-colon',':'),make('heli-digit',parts[2]));
+ el.setAttribute('aria-label',text);
+}
 function renderHeliInstance(inst){
  const {model,suffix,duration,warning,eta,tab}=inst;
  const active=model.start!==null;
@@ -1875,10 +1916,10 @@ function renderHeliInstance(inst){
   model.lastAlarm=performance.now();playHeliSound(inst);
  }
  const text=ms<0?'−'+formatCountdown(-ms):formatCountdown(ms);
- $(`heliTime${suffix}`).textContent=text;
+ renderHeliDigits($(`heliTime${suffix}`),text);
  $(`heliTime${suffix}`).hidden=!active;duration.group.hidden=active;
  $(`heliETAValue${suffix}`).hidden=!active;eta.group.hidden=active;
- if(active)$(`heliETAValue${suffix}`).textContent=formatOsloETA(model.landAt||Date.now()+ms);
+ if(active)renderHeliDigits($(`heliETAValue${suffix}`),formatOsloETA(model.landAt||Date.now()+ms));
  warning.readOnly(active);
  // Kun knappen i topprekken markeres rødt ved helikopteralarm.
  $(`heliBox${suffix}`).classList.remove('heli-alert');

@@ -5,20 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#071426">
 
-    <title>Operatørverktøy | OPSIX V1.3.25</title>
+    <title>Operatørverktøy | OPSIX V1.3.27</title>
 
     <link rel="icon" href="/assets/opsix-x-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="/assets/opsix-x-192.png">
 
     <link rel="manifest" href="manifest.webmanifest">
 
-    <link rel="stylesheet" href="klokker.css?v=20261231-1325">
-    <script src="veiviser-matriser.js?v=20261231-1325" defer></script>
-    <script src="kommune-data.js?v=20261231-1325" defer></script>
-    <script src="postnummer-data.js?v=20261231-1325" defer></script>
-    <script src="kommuneoppslag.js?v=20261231-1325" defer></script>
-    <script src="veiviser.js?v=20261231-1325" defer></script>
-    <script src="klokker.js?v=20261231-1325" defer></script>
+    <link rel="stylesheet" href="klokker.css?v=20261231-1327">
+    <script src="veiviser-konfig.js?v=20261231-1327" defer></script>
+    <script src="veiviser-matriser.js?v=20261231-1327" defer></script>
+    <script src="kommune-data.js?v=20261231-1327" defer></script>
+    <script src="postnummer-data.js?v=20261231-1327" defer></script>
+    <script src="kommuneoppslag.js?v=20261231-1327" defer></script>
+    <script src="veiviser.js?v=20261231-1327" defer></script>
+    <script src="klokker.js?v=20261231-1327" defer></script>
 </head>
 <body data-theme="natt">
     <section class="startup" id="startupShell" aria-labelledby="startupTitle">
@@ -27,6 +28,7 @@
         <div class="role-options"><label><input type="radio" name="opsixRole" value="lak" checked><span>LAK</span></label><label><input type="radio" name="opsixRole" value="operator"><span>MO</span></label></div>
       </fieldset>
       <fieldset class="startup-group"><legend>Vis verktøy i den flytende knapperekken</legend>
+        <p class="tool-order-help">Knappene vises i rekkefølgen du velger dem.</p>
         <div class="tool-options">
           <label><input type="checkbox" data-tool-choice="helikopter" checked> Helikoptervarsling</label>
           <label><input type="checkbox" data-tool-choice="metronom"> Metronom</label>
@@ -354,21 +356,21 @@
                   <section class="vei-column vei-geo-column" id="veiGeoControls" aria-labelledby="veiGeoTitle">
                     <div class="vei-header">
                       <div><h2 id="veiGeoTitle">Kommuneoppslag</h2></div>
-                      <button id="veiGeoReset" class="vei-reset vei-reset-icon" type="button" title="Nullstill kommuneoppslag" aria-label="Nullstill kommuneoppslag"><span aria-hidden="true">↻</span></button>
                     </div>
                     <div class="vei-search">
                       <label for="veiGeoInput">Postnummer, poststed, kommunenummer eller kommunenavn</label>
-                      <input type="text" inputmode="search" enterkeyhint="search" id="veiGeoInput" placeholder="F.eks. 2636, Øyer eller 3440" autocomplete="off" spellcheck="false">
+                      <input type="text" inputmode="search" enterkeyhint="search" id="veiGeoInput" autocomplete="off" spellcheck="false">
                       <p id="veiGeoError" class="vei-status" role="alert">Veiviseren er ikke startet. Kontroller at veiviser.js og de øvrige filene fra samme versjon ligger i samme mappe som index.html.</p>
                       <div id="veiGeoMatches" class="vei-search-matches"></div>
                       <p id="veiGeoSelected" class="vei-selected" aria-live="polite"></p>
                       <button id="veiGeoShow" class="vei-action" type="button" hidden>Vis valgt kommune</button>
+                      <button id="veiGeoReset" class="btn danger vei-reset-bottom" type="button" aria-label="Nullstill kommuneoppslag">Nullstill</button>
                     </div>
                   </section>
                   <section class="vei-column vei-matrix-column" id="veiMatrixControls" aria-labelledby="veiMatrixTitle">
                     <div class="vei-header">
                       <div><h2 id="veiMatrixTitle">Fordelingsmatrise</h2></div>
-                      <button id="veiReset" class="vei-reset vei-reset-icon" type="button" title="Nullstill fordelingsmatrise" aria-label="Nullstill fordelingsmatrise"><span aria-hidden="true">↻</span></button>
+                      <details class="vei-context-info"><summary aria-label="Informasjon om fordelingsmatrisen" title="Informasjon om fordelingsmatrisen">i</summary><div class="vei-context-copy"><p id="veiMatrixPriority"></p><p id="veiMatrixSourceStatus"></p></div></details>
                     </div>
                     <div class="vei-mode-list" role="group" aria-label="Velg fordelingsmatrise">
                       <button type="button" data-vei-mode="bydel" aria-pressed="false" title="Oslo universitetssykehus – velg bydel" aria-label="Oslo universitetssykehus – velg bydel"><strong>OUS</strong><span>Oslo – bydel</span></button>
@@ -379,34 +381,29 @@
                       <label id="veiPlaceWrap" hidden>Folkeregistrert bydel i Oslo<select id="veiPlace"></select></label>
                       <div id="veiMunicipalityWrap" hidden class="vei-search">
                         <label for="veiMunicipalityInput">Kommune i matrisen</label>
-                        <input id="veiMunicipalityInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Navn eller kommunenummer" autocomplete="off" spellcheck="false">
+                        <input id="veiMunicipalityInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false">
                         <div id="veiMunicipalityMatches" class="vei-search-matches"></div>
                         <p id="veiMunicipalitySelected" class="vei-selected" aria-live="polite"></p>
                       </div>
-                      <div class="vei-birth" id="veiBirthWrap">
-                        <h3>Fordeling etter fødselsdag</h3>
-                        <label id="veiDayWrap">Dag i måneden<select id="veiDay"></select></label>
+                      <div class="vei-birth" id="veiBirthWrap" hidden>
+                        <div class="vei-birth-heading"><h3>Fordeling etter fødselsdag</h3><details class="vei-context-info"><summary aria-label="Vilkår for fødselsdagsfordeling" title="Vilkår for fødselsdagsfordeling">i</summary><p class="vei-context-copy" id="veiBirthInfo"></p></details></div>
+                        <label id="veiDayWrap"><select id="veiDay" aria-label="Fødselsdag i måneden"></select></label>
                         <label class="vei-today"><input id="veiToday" type="checkbox" checked> Bruk dagens dato</label>
                         <button type="button" id="veiBirthShow" class="vei-action" aria-pressed="false">Vis fordeling</button>
-                        <p class="vei-birth-info">For pasienter som oppholder seg i Oslo uten folkeregistrert adresse i Oslo, opptaksområdet til Akershus universitetssykehus, Asker eller Bærum.</p>
                       </div>
                     </div>
+                    <button id="veiReset" class="btn danger vei-reset-bottom" type="button" aria-label="Nullstill fordelingsmatrise">Nullstill</button>
                   </section>
                 </div>
                 <section class="vei-column vei-answer-column" aria-labelledby="veiAnswerTitle">
                   <div class="vei-header vei-answer-header"><div><h2 id="veiAnswerTitle">Resultat</h2><p id="veiAnswerContext" class="vei-subtitle" aria-live="polite">Velg et oppslag til venstre.</p></div></div>
-                  <div id="veiAnswerEmpty" class="vei-answer-empty">Søk etter en kommune, velg fordelingsmatrise eller fordel etter fødselsdag.</div>
+                  <div id="veiAnswerEmpty" class="vei-answer-empty">Søk etter en kommune eller velg fordelingsmatrise.</div>
                   <div id="veiAnswerMatrix" hidden>
                     <p id="veiAreaInfo" class="vei-area" aria-live="polite"></p>
                     <div id="veiCount" class="vei-count" aria-live="polite"></div>
                     <div class="vei-results" id="veiResults" aria-label="Alle fagområder" tabindex="0"><p>Velg grunnlag og område.</p></div>
                     <div class="vei-footer">
                       <p id="veiVersion" class="vei-version">Fordelingsmatriser</p>
-                      <p id="veiWarning" class="vei-matrix-priority"></p>
-                      <div class="vei-links">
-                        <a id="veiSource" href="https://www.oslo-universitetssykehus.no/fag-og-forskning/pasientsikkerhet-kvalitet-samhandling-og-helsefellesskap/veiviser-for-helsepersonell/" target="_blank" rel="noopener noreferrer">Offisiell veiviser ↗</a>
-                        <a href="mailto:b32838@ous-hf.no?subject=Veiviseren%20-%20feil%20i%20matrise&amp;body=Beskriv%20fagomr%C3%A5de%2C%20bydel%20eller%20kommune%20og%20avvik.%20Ikke%20oppgi%20pasientopplysninger." title="Ikke oppgi pasientopplysninger">Meld fra om feil ↗</a>
-                      </div>
                     </div>
                   </div>
                   <div id="veiAnswerGeo" hidden>
@@ -418,13 +415,13 @@
             </section>
         </div>
         <div class="bottom-links">
-            <button id="versionButton">V1.3.25 · Versjonslogg</button>
+            <button id="versionButton">V1.3.27 · Versjonslogg</button>
             <button id="feedbackButton">Send tilbakemelding ↗</button>
         </div>
         <p class="copyright">© 2026 OPSIX · Utviklet av Gunnar Tande</p>
     </main>
     <dialog id="versionDialog">
-        <h2>Versjonslogg</h2><p><b>V1.3.25 – 31.12.2026</b><br>Veiviseren starter automatisk, uavhengig av klokkemodulen. Tydelig feilmelding ved manglende eller inkompatible filer.</p><p><b>V1.3.24 – 31.12.2026</b><br>Fagområdene i begge fordelingsmatrisene sorteres alfabetisk, uten å endre matrisedata.</p><p><b>V1.3.23 – 31.12.2026</b><br>Kompakte resultater i kommuneoppslaget med tjenestenavn og ikoner, uten telefonnumre og kildelister.</p><p><b>V1.3.22 – 31.12.2026</b><br>Robust kommunesøk med synlig feil ved manglende registerfiler og klikkbare søkefelt.</p><p><b>V1.3.21 – 31.12.2026</b><br>Alfabetisk sortering av bydeler og kommunetreff i fordelingsmatrisen.</p><p><b>V1.3.20 – 31.12.2026</b><br>Forenklet veiviser: fjernet overflødige undertitler og statusbanner, kompakte nullstillingsknapper.</p><p><b>V1.3.19 – 31.12.2026</b><br>Landsdekkende kommuneoppslag med postnummer, poststed, kommunenummer og kommunenavn. Legevakt, AMK, politi og brann for 357 kommuner. Flertydige treff krever valg.</p><p><b>V1.2.2 – 26.12.2026</b><br>Lokal lagring og gjenoppretting, forbedret hendelseslogg og varsler, puls i metronompanelet.</p>
+        <h2>Versjonslogg</h2><p><b>V1.3.27 – 31.12.2026</b><br>Godkjent kildedata videreført inn i 2027. Egen konfigurasjonsfil, validering og teknisk opprydding.</p><p><b>V1.3.26 – 31.12.2026</b><br>Forenklet veiviser, valgrekkefølge, responsiv knapperekke, dag-/nattfarger og kompakte ETE/ETA-felt.</p><p><b>V1.3.25 – 31.12.2026</b><br>Veiviseren starter automatisk, uavhengig av klokkemodulen. Tydelig feilmelding ved manglende eller inkompatible filer.</p><p><b>V1.3.24 – 31.12.2026</b><br>Fagområdene i begge fordelingsmatrisene sorteres alfabetisk, uten å endre matrisedata.</p><p><b>V1.3.23 – 31.12.2026</b><br>Kompakte resultater i kommuneoppslaget med tjenestenavn og ikoner, uten telefonnumre og kildelister.</p><p><b>V1.3.22 – 31.12.2026</b><br>Robust kommunesøk med synlig feil ved manglende registerfiler og klikkbare søkefelt.</p><p><b>V1.3.21 – 31.12.2026</b><br>Alfabetisk sortering av bydeler og kommunetreff i fordelingsmatrisen.</p><p><b>V1.3.20 – 31.12.2026</b><br>Forenklet veiviser: fjernet overflødige undertitler og statusbanner, kompakte nullstillingsknapper.</p><p><b>V1.3.19 – 31.12.2026</b><br>Landsdekkende kommuneoppslag med postnummer, poststed, kommunenummer og kommunenavn. Legevakt, AMK, politi og brann for 357 kommuner. Flertydige treff krever valg.</p><p><b>V1.2.2 – 26.12.2026</b><br>Lokal lagring og gjenoppretting, forbedret hendelseslogg og varsler, puls i metronompanelet.</p>
         <p>
             <b>V1.1.0 – 09.11.2026</b>
             <br>

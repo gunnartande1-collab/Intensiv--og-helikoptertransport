@@ -2,30 +2,18 @@
 (() => {
 'use strict';
 const DATA = window.OPSIX_VEIVISER_DATA;
+const CONFIG = window.OPSIXVeiviserConfig;
 const placeCollator = new Intl.Collator('nb-NO');
 // Behold kolonneindeksen fra kildematrisen; sorter bare visningen.
 const orderedPlaces = m => m.places.map((name,i)=>({name,i})).sort((a,b)=>placeCollator.compare(a.name,b.name));
 // Sorter hele radobjekter, bare ved visning. Kolonner, rad-ID og merknader
 // fra den offisielle matrisen beholdes i opprinnelig struktur.
-const orderedRows = m => [...m.rows].sort((a,b)=>placeCollator.compare(a.name,b.name));
-const validData = d => {
-  if(!d || d.schemaVersion!==1 || !d.hospitals || !d.common) return false;
-  if(d.oslo?.places?.length!==15 || d.ahus?.places?.length!==21) return false;
-  if(d.oslo.rows.length!==24 || d.ahus.rows.length!==25) return false;
-  const days=d.oslo.birthdays.flat().sort((a,b)=>a-b);
-  if(days.length!==31 || days.some((day,i)=>day!==i+1)) return false;
-  return ['oslo','ahus'].every(region=>{
-    const m=d[region];
-    return new Set(m.places).size===m.places.length &&
-    new Set(m.rows.map(r=>r.id)).size===m.rows.length &&
-    m.rows.every(r=>r.cells.length===m.places.length &&
-      r.notes.length===m.places.length &&
-      r.cells.every(key=>Object.hasOwn(d.hospitals,key)) &&
-      r.notes.every(list=>Array.isArray(list)&&list.every(key=>Object.hasOwn(m.notes,key))));
-  });
-};
+const specialtyName = row => CONFIG?.config.display.specialtyNames[row.name] || row.name;
+const orderedRows = m => [...m.rows].sort((a,b)=>placeCollator.compare(specialtyName(a),specialtyName(b)));
+const displayHospital=(key,hospital)=>CONFIG?.config.display.hospitalNames[key]||hospital.name;
+const validData = d => !!CONFIG?.matrixValid(d);
 const dayInOslo = (date=new Date())=>Number(new Intl.DateTimeFormat('nb-NO',{day:'numeric',timeZone:'Europe/Oslo'}).format(date));
-const dayToPlace = day=>DATA?.oslo.birthdays.findIndex(days=>days.includes(Number(day)))??-1;
+const dayToPlace = day=>Array.isArray(DATA?.oslo?.birthdays)?DATA.oslo.birthdays.findIndex(days=>Array.isArray(days)&&days.includes(Number(day))):-1;
 const mountCore = (pane, onLayoutChange)=>{
   if(!pane) return;
   const get=id=>pane.querySelector('#'+id);
@@ -33,10 +21,9 @@ const mountCore = (pane, onLayoutChange)=>{
   const placeWrap=get('veiPlaceWrap'), today=get('veiToday'), birthShow=get('veiBirthShow'), municipalWrap=get('veiMunicipalityWrap');
   const municipalInput=get('veiMunicipalityInput'), municipalMatches=get('veiMunicipalityMatches'), municipalSelected=get('veiMunicipalitySelected');
   const modeButtons=[...pane.querySelectorAll('[data-vei-mode]')];
-  let municipalityIndex=-1;
+  let municipalityIndex=-1, municipalCtrl=null, geoCtrl=null;
   const areaInfo=get('veiAreaInfo'), results=get('veiResults'), count=get('veiCount');
-  const sourceLink=get('veiSource'), version=get('veiVersion');
-  const warning=get('veiWarning');
+  const version=get('veiVersion'), birthWrap=get('veiBirthWrap');
   const reset=get('veiReset'), sourceStatus=get('veiSourceStatus');
   const answerTitle=get('veiAnswerTitle'), answerContext=get('veiAnswerContext');
   const answerMatrix=get('veiAnswerMatrix'), answerGeo=get('veiAnswerGeo'), answerEmpty=get('veiAnswerEmpty');
@@ -45,7 +32,9 @@ const mountCore = (pane, onLayoutChange)=>{
   let currentGeo=null;
   const syncActive=()=>{
     const current=mode.value;
-    modeButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(activePanel==='matrix'&&btn.dataset.veiMode===current)));
+    modeButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(activePanel==='matrix'&&(btn.dataset.veiMode===current||(btn.dataset.veiMode==='bydel'&&['birth','today'].includes(current))))));
+    day.dataset.selected=String(!today.checked && Number(day.value)!==dayInOslo());
+    place.dataset.selected=String(current==='bydel' && place.value!=='');
     birthShow.setAttribute('aria-pressed',String(activePanel==='matrix'&&(current==='birth'||current==='today')));
     matrixControls.dataset.active=String(activePanel==='matrix');
     geoControls.dataset.active=String(activePanel==='geo');
@@ -66,7 +55,6 @@ const mountCore = (pane, onLayoutChange)=>{
       if(activePanel==='geo')showPanel('');else syncActive();
       return;
     }
-    if(activePanel==='matrix'){today.checked=true;day.value=String(dayInOslo());}
     showPanel('geo',entry?entry[1]+' ('+entry[0]+')':'Velg kommune for å se tilhørigheten.');
   };
   // Bare brukerstyrt oppslag får bytte høyre resultatfelt. Bakgrunnsoppdatering kan ikke overstyre det.
@@ -97,7 +85,6 @@ const mountCore = (pane, onLayoutChange)=>{
   let lastMatrix=null;
   const setSources=()=>{
     const model=matrix();
-    sourceLink.href=model.source;
     put(version,'Matrise '+model.date+' · Kilde hentet '+DATA.sourceChecked.split('-').reverse().join('.'));
 
   };
@@ -118,36 +105,33 @@ const mountCore = (pane, onLayoutChange)=>{
     if(kind==='kommune')return selectedPlace()<0?'Velg kommune i opptaksområdet.':'';
     return 'Velg bydel, kommune eller fødselsdag. For Asker, Bærum og andre opptaksområder: åpne den offisielle veiviseren.';
   };
-  const resultPhones=(key,row,region)=>{
-    if(region==='oslo'&&row.id==='23'&&key==='LDS')return ['23 22 60 00'];
-    if(region==='oslo'&&row.id==='3'&&key==='OUS-U')return ['97 53 00 90','23 25 61 50'];
-    if(region==='ahus'){
-      if(row.id==='18')return ['67 96 82 34'];
-      if(row.id==='7'&&key==='KOS')return ['62 88 67 50','62 88 71 13'];
-      if(row.id==='16'&&key==='NBH')return ['67 96 61 48','67 96 11 18','67 96 11 11'];
-      if(row.id==='20')return ['67 96 80 00'];
-    }
-    return DATA.hospitals[key].phones;
-  };
+  const resultPhones=(key,row,region)=>CONFIG?.specialNumbers(region,row.id,key)||[];
   // Alle merknader beholdes uendret, men vises når operatøren åpner den aktuelle raden.
   let openNote=null;
-  const addRowNotes=(head,card,notes,rowName,rowId)=>{
-    if(!notes.length)return;
+  const addRowNotes=(head,card,notes,rowName,rowId,nums)=>{
+    if(!notes.length&&!nums.length)return;
     card.dataset.hasNotes='true';
     const button=make('button','vei-note-toggle');
     button.type='button';
     button.setAttribute('aria-expanded','false');
-    button.setAttribute('aria-label','Særregler for '+rowName+' – vis informasjon');
+    button.setAttribute('aria-label','Informasjon om '+rowName+' – vis');
     const detailId='vei-detail-'+rowId;
     button.setAttribute('aria-controls',detailId);
-    button.title=notes.map(note=>note.title).join(' · ');
-    button.append(make('span','vei-note-icon','i'),make('span','vei-note-label','Særregel'));
+    button.title=notes.map(note=>note.title).join(' · ')||'Kontaktinformasjon';
+    button.append(make('span','vei-note-icon','i'));
     const detail=make('div','vei-row-notes');detail.id=detailId;detail.hidden=true;
     notes.forEach(note=>detail.append(renderNote(note)));
+    if(nums.length){
+      const phones=make('div','vei-note vei-note-phone');
+      phones.append(make('strong','vei-note-title','Spesielle kontaktnumre'));
+      const list=make('div','vei-phones');
+      nums.forEach(num=>list.append(makePhone(num)));
+      phones.append(list);detail.append(phones);
+    }
     const close=()=>{
       detail.hidden=true;button.setAttribute('aria-expanded','false');
-      button.setAttribute('aria-label','Særregler for '+rowName+' – vis informasjon');
-      button.title=notes.map(note=>note.title).join(' · ');
+      button.setAttribute('aria-label','Informasjon om '+rowName+' – vis');
+      button.title=notes.map(note=>note.title).join(' · ')||'Kontaktinformasjon';
       card.dataset.noteOpen='false';
       if(openNote?.close===close)openNote=null;
     };
@@ -155,8 +139,8 @@ const mountCore = (pane, onLayoutChange)=>{
       if(!detail.hidden){close();onLayoutChange();return;}
       if(openNote)openNote.close();
       detail.hidden=false;button.setAttribute('aria-expanded','true');
-      button.setAttribute('aria-label','Særregler for '+rowName+' – skjul informasjon');
-      button.title='Skjul særregler';
+      button.setAttribute('aria-label','Informasjon om '+rowName+' – skjul');
+      button.title='Skjul informasjon';
       card.dataset.noteOpen='true';openNote={close};
       onLayoutChange();
     });
@@ -171,6 +155,7 @@ const mountCore = (pane, onLayoutChange)=>{
     openNote=null;
     results.replaceChildren();
     results.scrollTop=0;
+    syncActive();
     put(areaInfo,sourceInfo());
     put(count,'');
     if(kind==='other'||!kind||index<0||index>=m.places.length){
@@ -189,25 +174,20 @@ const mountCore = (pane, onLayoutChange)=>{
       const key=row.cells[index],hospital=DATA.hospitals[key];
       const card=make('article','vei-result');
       const head=make('div','vei-result-head');
-      const h=make('h3','vei-speciality',row.name);
-      const category=make('p','vei-destination',hospital.name);
+      const h=make('h3','vei-speciality',specialtyName(row));
+      const category=make('p','vei-destination',displayHospital(key,hospital));
       const mentalBirth=isBirth && region==='oslo' && (row.id==='23'||row.id==='24');
       if(mentalBirth)category.prepend(make('span','vei-condition','Kun matriseverdi – avklar særregel: '));
       const destinationBlock=make('div','vei-destination-block');
       destinationBlock.append(category);head.append(h,destinationBlock);card.append(head);
       // Telefonnummer er mottak eller konfereringsnummer som angitt i kilden.
       const nums=resultPhones(key,row,region);
-      if(nums.length){
-        const phones=make('div','vei-phones');
-        for(const num of nums)phones.append(makePhone(num));
-        destinationBlock.append(phones);
-      }
       const notes=row.notes[index].map(noteKey=>m.notes[noteKey]);
       if(mentalBirth)notes.unshift({title:'Kontroller særregler for psykisk helse og rus',color:'sand',text:DATA.common.mental});
       if(region==='oslo'&&(index===9||index===10||index===11)&&key==='Ahus'){
         notes.unshift({title:'Oslo-matrisen',color:'pink',text:'Dette er fordeling etter Oslo-matrisen; se eventuelle avdelingsspesifikke regler i offisiell veiviser.'});
       }
-      addRowNotes(head,card,notes,row.name,row.id);
+      addRowNotes(head,card,notes,specialtyName(row),row.id,nums);
       results.append(card);
     }
     onLayoutChange();
@@ -215,17 +195,18 @@ const mountCore = (pane, onLayoutChange)=>{
   const configure=()=>{
     const kind=currentMode(), m=matrix();
     syncActive();
-    placeWrap.hidden=kind!=='bydel';
+    const ous=['bydel','birth','today'].includes(kind);
+    placeWrap.hidden=!ous;
+    birthWrap.hidden=!ous;
     municipalWrap.hidden=kind!=='kommune';
 
     if(kind!==lastMode){
-      if(kind==='bydel'){
+      if(ous && !['bydel','birth','today'].includes(lastMode)){
         place.replaceChildren();addOpt(place,'','Velg bydel');
         orderedPlaces(m).forEach(({name,i})=>addOpt(place,String(i),name));
       }
       if(kind==='kommune'){
-        municipalityIndex=-1;municipalInput.value='';municipalMatches.replaceChildren();
-        municipalSelected.textContent='';
+        municipalityIndex=-1;municipalCtrl?.clear();
       }
       lastMode=kind;
     }
@@ -235,7 +216,7 @@ const mountCore = (pane, onLayoutChange)=>{
   // Geografisk oppslag initialiseres uavhengig av fordelingsmatrisens data.
   const kommune=window.OPSIXKommune;
   if(kommune?.mount){
-    kommune.mount(pane,onLayoutChange,geoSelection);
+    geoCtrl=kommune.mount(pane,onLayoutChange,geoSelection);
   }else{
     const message='Kommuneoppslaget kunne ikke starte. Kontroller at kommuneoppslag.js ligger i samme mappe som index.html.';
     const error=get('veiGeoError');
@@ -244,16 +225,19 @@ const mountCore = (pane, onLayoutChange)=>{
     if(kommuneButton){kommuneButton.disabled=true;kommuneButton.title=message;}
   }
   if(!validData(DATA)){
-    sourceStatus.textContent='Matrisefilen kunne ikke valideres. Bruk de offisielle veiviserne.';
+    sourceStatus.textContent='Matrisen eller konfigurasjonen kunne ikke valideres. Kontroller at alle filer fra samme versjon er installert. Bruk de offisielle veiviserne.';
     sourceStatus.hidden=false;
     [place,day,today,birthShow,reset,...modeButtons,municipalInput].forEach(el=>el.disabled=true);
+    pane.addEventListener('opsix-veiviser-reset',()=>geoCtrl?.clear());
     return;
   }
   sourceStatus.hidden=true;
   put(sourceStatus,'');
-  put(warning,DATA.common.priority);
+  put(get('veiMatrixPriority'),DATA.common.priority);
+  put(get('veiMatrixSourceStatus'),CONFIG.config.approval.statusText);
+  put(get('veiBirthInfo'),DATA.common.birthday);
   for(let i=1;i<=31;i++)addOpt(day,String(i),String(i).padStart(2,'0')+'.');
-  const resetBirth=()=>{today.checked=true;day.value=String(dayInOslo());};
+  const resetBirth=()=>{today.checked=true;day.value=String(dayInOslo());day.dataset.selected='false';};
   resetBirth();
   const activateMatrix=value=>{
     mode.value=value;
@@ -264,45 +248,53 @@ const mountCore = (pane, onLayoutChange)=>{
     const value=btn.dataset.veiMode;
     // Et nytt eksplisitt valg av matrise skal ikke gjenbruke en tidligere pasients område.
     if(activePanel!=='matrix'||mode.value!==value){
-      lastMode=''; municipalityIndex=-1;resetBirth();
+      if(value==='bydel' || mode.value!=='kommune'){lastMode=''; municipalityIndex=-1;resetBirth();}
     }
     activateMatrix(value);
     if(value==='bydel')place.focus();
     if(value==='kommune')municipalInput.focus();
   }));
-  place.addEventListener('change',()=>{showPanel('matrix');render();});
-  const showBirth=()=>activateMatrix(today.checked?'today':'birth');
+  place.addEventListener('change',()=>{mode.value='bydel';resetBirth();showPanel('matrix');configure();});
+  const showBirth=()=>{if(!['bydel','birth','today'].includes(currentMode()))return;place.value='';activateMatrix(today.checked?'today':'birth');};
   day.addEventListener('change',()=>{
-    today.checked=false;
+    today.checked=Number(day.value)===dayInOslo();
     // Endret fødselsdag er et aktivt valg; ikke bruk dato fra kalenderen da.
     showBirth();
   });
   today.addEventListener('change',()=>{
     if(today.checked)day.value=String(dayInOslo());
     if(activePanel==='matrix'&&(mode.value==='birth'||mode.value==='today'))showBirth();
+    else syncActive();
   });
   birthShow.addEventListener('click',showBirth);
-  reset.addEventListener('click',()=>{
-    mode.value='';lastMode='';municipalityIndex=-1;place.value='';municipalInput.value='';
+  const resetMatrix=()=>{
+    const wasMatrix=activePanel==='matrix';
+    mode.value='';lastMode='';municipalityIndex=-1;place.value='';
+    municipalCtrl?.clear();municipalInput.value='';municipalInput.dataset.selected='false';
     municipalMatches.replaceChildren();municipalSelected.textContent='';resetBirth();
-    if(activePanel==='matrix')showPanel('');
-    configure();modeButtons[0].focus();
-  });
+    if(wasMatrix)showPanel('');else if(currentGeo)showPanel('geo',currentGeo[1]+' ('+currentGeo[0]+')');else showPanel('');
+    pane.querySelectorAll('.vei-context-info[open]').forEach(x=>x.open=false);
+    configure();
+  };
+  reset.addEventListener('click',()=>{resetMatrix();modeButtons[0].focus();});
+  const resetAll=()=>{geoCtrl?.clear();resetMatrix();showPanel('');};
+  pane.addEventListener('opsix-veiviser-reset',resetAll);
   const matrixMunicipalities=orderedPlaces(DATA.ahus).map(({name,i})=>{
     const match=(window.OPSIX_KOMMUNER||[]).find(entry=>entry[1]===name);
     return [match?.[0]||'',name,i];
   });
-  kommune?.bindSearch({
+  municipalCtrl=kommune?.bindSearch({
     input:municipalInput,matches:municipalMatches,selected:municipalSelected,
     entries:matrixMunicipalities,
-    alphabetical:true,
-    onSelect(entry){municipalityIndex=entry?entry[2]:-1;showPanel('matrix');render();},
+    alphabetical:true,showSelected:false,
+    onSelect(entry,reason){municipalityIndex=entry?entry[2]:-1;if(mode.value==='kommune'&&reason!=='clear'){showPanel('matrix');render();}},
     onLayoutChange,
     emptyText:'Ingen treff i matrisen. Oslo søkes etter bydel. Asker, Bærum og øvrige områder: bruk offisiell veiviser.'
   });
   // Når dagens dato brukes, regnes norsk dato på nytt ved midnatt også uten å åpne panelet på nytt.
   let dayKey=dayInOslo();
-  window.setInterval(()=>{const now=dayInOslo();if(now!==dayKey){dayKey=now;if(today.checked)day.value=String(now);if(activePanel==='matrix'&&currentMode()==='today')render();}},30000);
+  window.setInterval(()=>{const now=dayInOslo();if(now!==dayKey){dayKey=now;if(today.checked)day.value=String(now);if(activePanel==='matrix'&&currentMode()==='today')render();syncActive();}},30000);
+  pane.querySelectorAll('.vei-context-info').forEach(info=>info.addEventListener('toggle',onLayoutChange));
   showPanel('');
   configure();
 };

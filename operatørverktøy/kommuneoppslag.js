@@ -1,7 +1,14 @@
 /* OPSIX kommuneoppslag. Lokalt oppslag uten nettverkskall eller lagring av søk. */
 (()=>{
 'use strict';
-const entries=Array.isArray(window.OPSIX_KOMMUNER)?window.OPSIX_KOMMUNER:[], geo=window.OPSIX_GEODATA?.entries?window.OPSIX_GEODATA:{entries:{}};
+const CONFIG=window.OPSIXVeiviserConfig;
+const rawEntries=Array.isArray(window.OPSIX_KOMMUNER)?window.OPSIX_KOMMUNER:[];
+const rawGeo=window.OPSIX_GEODATA;
+const rawPostcodes=Array.isArray(window.OPSIX_POSTNUMMER)?window.OPSIX_POSTNUMMER:[];
+const dataProblems=CONFIG?.geoProblems(rawEntries,rawGeo,rawPostcodes)||['veiviser-konfig.js'];
+const geoValid=dataProblems.length===0;
+// Ikke bygg søkeindeks fra et ufullstendig eller skadet register.
+const entries=geoValid?rawEntries:[], geo=geoValid?rawGeo:{entries:{}};
 const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('nb-NO').replace(/ø/g,'o').replace(/æ/g,'ae').trim();
 const search=(query,items=entries)=>{
   const q=norm(query);
@@ -14,7 +21,7 @@ const exact=(query,items)=> {
   const found=items.filter(([code,name])=>code===q || norm(name)===q || norm(name).split(' - ').includes(q));
   return found.length===1?found[0]:null;
 };
-const bindSearch=({input,matches,selected,entries:items,onSelect,onLayoutChange=()=>{},alphabetical=false,emptyText='Ingen kommune funnet. Kontroller kommunenummer og navn.'})=>{
+const bindSearch=({input,matches,selected,entries:items,onSelect,onLayoutChange=()=>{},alphabetical=false,showSelected=true,emptyText='Ingen kommune funnet. Kontroller kommunenummer og navn.'})=>{
   if(!input||!matches||!selected)return;
   const doc=()=>input.ownerDocument;
   let current=null;
@@ -22,12 +29,13 @@ const bindSearch=({input,matches,selected,entries:items,onSelect,onLayoutChange=
     current=entry;
     input.value=entry[0]+' · '+entry[1];
     matches.replaceChildren();
-    selected.textContent='Valgt: '+entry[1]+' ('+entry[0]+')';
+    selected.textContent=showSelected?'Valgt: '+entry[1]+' ('+entry[0]+')':'';
+    input.dataset.selected='true';
     onSelect(entry,'select');onLayoutChange();
   };
-  function clear(){current=null;input.value='';selected.textContent='';matches.replaceChildren();onSelect(null,'clear');onLayoutChange();}
+  function clear(){current=null;input.value='';input.dataset.selected='false';selected.textContent='';matches.replaceChildren();onSelect(null,'clear');onLayoutChange();}
   function update(){
-    current=null;selected.textContent='';matches.replaceChildren();
+    current=null;input.dataset.selected='false';selected.textContent='';matches.replaceChildren();
     onSelect(null,'input');
     const value=input.value.trim();
     if(!value){onLayoutChange();return;}
@@ -58,9 +66,9 @@ const bindSearch=({input,matches,selected,entries:items,onSelect,onLayoutChange=
 };
 // Geographic search: combined municipal code/name and postal code/place. Only
 // explicit exact unambiguous numeric street/municipality matches select automatically.
-const postcodeRows=Array.isArray(window.OPSIX_POSTNUMMER)?window.OPSIX_POSTNUMMER:[];
+const postcodeRows=geoValid?rawPostcodes:[];
 const municipalityMap=new Map(entries.map(e=>[e[0],e]));
-const specialMap=new Map([['2100',['2100','Svalbard']],['2211',['2211','Jan Mayen']]]);
+const specialMap=new Map(Object.entries(CONFIG?.config.specialGeographies||{}).map(([code,name])=>[code,[code,name]]));
 const postalSearchRows=postcodeRows.map(row=>({row,normalized:norm(row[1])}));
 const nameMatch=(name,q)=>norm(name).includes(q);
 const nameExact=(name,q)=>norm(name)===q||norm(name).split(' - ').includes(q);
@@ -244,18 +252,17 @@ const mount=(pane,onLayoutChange=()=>{},onSelection=()=>{})=>{
   // En manglende eller feil registerfil skal aldri gi et skjult, låst søk
   // eller resultater fra et ufullstendig register.
   const error=get('veiGeoError'), status=get('veiGeoStatus');
-  const problems=[];
-  if(entries.length!==357||new Set(entries.map(x=>x[0])).size!==357||
-     entries.some(([code])=>services.some(([key])=>!geo.entries[code]?.[key]?.name)))problems.push('kommune-data.js');
-  if(postcodeRows.length!==5112||new Set(postcodeRows.map(x=>x[0])).size!==5112)problems.push('postnummer-data.js');
+  const problems=dataProblems;
   input.disabled=false;
   if(problems.length){
+    input.disabled=true;
     const message='Register kunne ikke lastes: '+problems.join(', ')+'. Kopier alle filene fra siste ZIP og oppdater siden (Ctrl+F5). Oppslag er ikke tilgjengelig før filene er på plass.';
     if(error){error.textContent=message;error.hidden=false;input.setAttribute('aria-describedby','veiGeoError');}
     if(status){status.textContent=message;status.hidden=false;}
-    get('veiGeoReset')?.addEventListener('click',()=>{input.value='';selected.textContent='';matches.replaceChildren();input.focus();});
+    const clear=()=>{input.value='';input.dataset.selected='false';selected.textContent='';matches.replaceChildren();results.replaceChildren();onSelection(null,'clear');};
+    get('veiGeoReset')?.addEventListener('click',()=>{clear();input.focus();});
     results.replaceChildren();
-    return;
+    return {clear};
   }
   if(error){error.hidden=true;input.removeAttribute('aria-describedby');}
 
@@ -266,10 +273,10 @@ const mount=(pane,onLayoutChange=()=>{},onSelection=()=>{})=>{
   get('veiGeoReset')?.addEventListener('click',()=>{ctrl.clear();input.focus();});
   if(status){
     status.textContent='';status.hidden=true;
-    const year=Number(new Intl.DateTimeFormat('nb-NO',{year:'numeric',timeZone:'Europe/Oslo'}).format(new Date()));
-    if(year!==2026){status.textContent='Kommunelisten gjelder 2026. Ny årsversjon må kontrolleres.';status.hidden=false;}
+    if(CONFIG.needsCalendarReview()){status.textContent='Tid for ny kontroll av kommuneregisteret mot gjeldende kilder.';status.hidden=false;}
   }
   render(null);
+  return ctrl;
 };
 window.OPSIXKommune={mount,bindSearch,search,exact,findGeography,bindGeography};
 })();

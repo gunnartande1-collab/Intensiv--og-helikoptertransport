@@ -10,7 +10,7 @@ body[data-theme="dag"] .subtitle,body[data-theme="dag"] .adjuster label,body[dat
 body[data-theme="dag"] .tab,body[data-theme="dag"] .btn:not(.primary):not(.danger):not(.neutral-dark),body[data-theme="dag"] .icon-button,body[data-theme="dag"] select,body[data-theme="dag"] .adjuster button{background:#e3e9f0;color:#142338;border-color:#a2b2c4}
 body[data-theme="dag"] .tab.active{background:#a6d1ff;color:#10253f}
 .header-actions{margin-left:auto;display:flex;align-items:center;gap:6px}.theme-label{font-size:11px}.header-actions select{background:#233a58;color:white;border:1px solid #6e89aa;padding:7px 2px;border-radius:7px;max-width:92px}.header-actions .icon-button{margin:0;align-self:auto}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tab{min-height:66px;border-radius:9px;font-size:11px}.tab-symbol{font-size:23px}.brand-small svg{width:28px;height:28px;display:block}.pane{min-height:360px}.pane h1{margin-bottom:12px}.beat-display{margin-top:12px}.bpm-number{background:transparent;border:0;color:inherit;font:inherit;font-size:62px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}.bpm-number span{font-size:32px}.bpm-direct{font:800 45px system-ui;max-width:200px;width:100%;text-align:center;background:var(--field);color:var(--text);border:2px solid #65aafa;border-radius:10px}.bpm-direct[hidden]{display:none}.pulse-line{transform-origin:center}.pause-setting{padding:10px;border:1px solid var(--border);border-radius:10px;margin:10px 0;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;background:#15253e}.pause-setting label{font-size:12px;font-weight:650}.pause-setting input{width:100%;min-width:0;padding:9px 4px;background:var(--field);color:var(--text);border:1px solid var(--border);border-radius:8px}.observation{font-size:12px;margin-top:7px}.breath-display.observed{background:linear-gradient(145deg,#18633c,#0a3927);border-color:#8af0ab;color:#fff}.breath-display.observed span{color:#fff}.pause-display{min-height:100px;margin-top:14px}.pause-display strong{font-size:19px;letter-spacing:0}.pause-display.due,.tab.pause-due{background:linear-gradient(140deg,#217d42,#174b31);color:white;border-color:#ffadb7}.heli-display strong{font-size:58px}.full{width:100%}.actions.two{grid-template-columns:1fr 1fr}.bottom-links{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px}.bottom-links button{background:transparent;border:0;color:inherit;font:650 12px system-ui;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.copyright{margin:10px 0 2px;text-align:center;font-size:10px;opacity:.78}dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;width:min(360px,92vw);padding:20px}dialog::backdrop{background:#000a}.brand-title strong{font-size:26px}.top{gap:8px}.brand-icon{width:54px;height:54px}.brand-icon svg{width:39px}@media(max-width:390px){.brand-title strong{font-size:21px}.brand-title span{font-size:12px}.theme-label{display:none}.header-actions select{max-width:77px}.top{padding-bottom:10px}.bpm-number{font-size:52px}}
-@media(prefers-reduced-motion:reduce){}
+
 #countBox.finished{background:linear-gradient(135deg,#662b33,#a23a44);color:#fff;border-color:#ffbac0;box-shadow:0 0 0 2px #f2828a inset}
 body[data-theme="dempet"] .tab:not(.active),body[data-theme="dempet"] .btn:not(.primary):not(.danger):not(.neutral-dark){background:#33475f;color:#f7f9fd}
 body[data-theme="dag"] .brand-title,body[data-theme="dag"] h1,body[data-theme="dag"] .display strong,body[data-theme="dag"] .display span{color:var(--text)}
@@ -390,18 +390,6 @@ body.floating-clocks {
 .floating-clocks .tool.floating-expanded.floating-panel-above {
   flex-direction: column-reverse;
 }
-.floating-clocks .tool > .tabs {
-  flex: 0 0 auto;
-  container-type: inline-size;
-  width: 100%;
-  gap: 3px;
-  margin: 0;
-  grid-template-columns: minmax(155px, 1.85fr) repeat(6, minmax(84px, 1fr));
-  align-items: stretch;
-  min-height: 86px;
-  overflow-x: auto;
-  padding: 4px;
-}
 .floating-clocks .floating-clock {
   display: grid;
   container-type: inline-size;
@@ -427,14 +415,6 @@ body.floating-clocks {
   line-height: 1;
   color: var(--muted);
   white-space: nowrap;
-}
-.floating-clocks .tabs > .tab {
-  display: grid;
-  grid-template-rows: 26px 18px 17px;
-  min-height: 78px;
-  padding: 3px 2px;
-  gap: 2px;
-  font-size: calc(11px * var(--text-scale, 1));
 }
 .floating-clocks .tab-symbol {
   display: grid;
@@ -553,15 +533,6 @@ body.floating-clocks {
 }
 
 @media (max-width: 620px) {
-  .floating-clocks .tool > .tabs {
-    grid-template-columns: minmax(140px, 1.65fr) repeat(6, minmax(84px, 1fr));
-    column-gap: 2px;
-    padding-inline: 3px;
-  }
-  .floating-clocks .tabs > .tab {
-    padding-inline: 1px;
-    font-size: calc(10px * var(--text-scale, 1));
-  }
   .floating-clocks .tab-symbol svg { width: 24px; height: 24px; }
 }
 
@@ -594,9 +565,7 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
 #startupError { color:#ffb9c6; font-weight:750; margin-top:8px; }
 @media(max-width:520px){.startup{margin:8px;padding:15px}.tool-options{grid-template-columns:1fr}.startup h1{font-size:20px}}
 
-/* Krymp knappene med tilgjengelig PiP-bredde, uten Ã¥ bryte raden. */
-.floating-clocks .tool > .tabs { display:grid; grid-template-columns:minmax(0,1.48fr) repeat(var(--visible-tools, 5),minmax(0,1fr)); gap:clamp(1px,.3vw,4px); padding:3px; min-height:0; overflow-x:hidden; }
-.floating-clocks .tabs > .tab { min-width:0; min-height:clamp(51px,9vw,80px); grid-template-rows:minmax(19px,1fr) auto minmax(0,auto); padding:3px 1px; font-size:clamp(8px,1.15vw,11px); gap:1px; overflow:hidden; border-radius:8px; }
+/* Eldre grunnstiler for symboler, tilstand og betjening. */
 .floating-clocks .tab-symbol { height:clamp(17px,3vw,26px); font-size:clamp(17px,3vw,24px); }
 .floating-clocks .tab-symbol svg, .floating-clocks .tab-symbol svg path { max-width:100%; }
 .floating-clocks .tab-symbol svg { width:clamp(17px,3vw,28px); height:clamp(17px,3vw,28px); }
@@ -610,8 +579,8 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
 .floating-clocks .tabs > .tab.metro-pulse { animation:opsix-metro-pulse .18s ease-out; }
 @keyframes opsix-metro-pulse { 0% {box-shadow:inset 0 0 0 3px #e2faff; filter:brightness(1.65);} 100% {box-shadow:none;filter:brightness(1);} }
 @media (prefers-reduced-motion:reduce) { .floating-clocks .tabs > .tab.metro-pulse { animation:none; outline:2px solid #b9e4ff; } }
-/* Override eldre mobile regler som tvang seks knapper inn i en bred rad. */
-@media(max-width:620px){ .floating-clocks .tool > .tabs { grid-template-columns:minmax(0,1.48fr) repeat(var(--visible-tools, 5),minmax(0,1fr)); gap:1px; padding:2px; } .floating-clocks .tabs > .tab {font-size:clamp(7px,1.8vw,10px); } }
+
+
 .tab[data-hidden-by-role="true"] { display:none !important; }
 .events-panel { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; min-width:0; }
 .events-panel h2 { margin:0 0 5px; font-size:15px; }
@@ -628,16 +597,6 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
 
 
 /* OPSIX V1.2.1 TEST â€“ stÃ¸rre ikoner og justerbar klokkebredde */
-.floating-clocks .tool > .tabs {
-  container-type: inline-size;
-  grid-template-columns: var(--clock-track, minmax(0,1.75fr)) repeat(var(--visible-tools,5),minmax(0,1fr));
-}
-.floating-clocks .tabs > .tab {
-  min-height: clamp(62px, 9cqw, 91px);
-  grid-template-rows: minmax(27px,1fr) auto minmax(0,auto);
-  padding: 4px 2px;
-  font-size: clamp(9px,1.4cqw,12px);
-}
 .floating-clocks .tab-symbol {
   height: clamp(26px,4.5cqw,39px);
   font-size: clamp(25px,4.2cqw,37px);
@@ -662,10 +621,8 @@ body:not(.floating-clocks) > .floating-notice { max-width:680px; margin:14px aut
 }
 .floating-clocks .tool > .tabs.is-resizing-clock { user-select:none; }
 @media(max-width:620px) {
- .floating-clocks .tool > .tabs {
-   grid-template-columns:var(--clock-track,minmax(0,1.75fr)) repeat(var(--visible-tools,5),minmax(0,1fr));
- }
- .floating-clocks .tabs > .tab {font-size:clamp(8px,1.8cqw,11px);}
+ 
+ 
  .floating-clocks .tab-symbol {font-size:clamp(24px,4.5cqw,34px);}
  .floating-clocks .tab-symbol svg,
  .floating-clocks [data-tab="stoppeklokke"] .tab-symbol svg {width:clamp(24px,4.5cqw,34px);height:clamp(24px,4.5cqw,34px);}
@@ -711,39 +668,6 @@ body:not(.floating-clocks) > .floating-notice[hidden] {display:none;}
 @media(max-width:520px){.tool-options{grid-template-columns:repeat(2,minmax(0,1fr));}.startup-logo{width:42px;height:42px;flex-basis:42px;}}
 
 /* OPSIX V1.2.4 TEST â€“ Ã©n klokkerekke, identisk knappehÃ¸yde, adaptiv skalering */
-.floating-clocks .tool > .tabs {
-  --opsix-strip-height:92px;
-  display:grid;
-  grid-template-columns:var(--clock-track,minmax(0,1.75fr)) repeat(var(--visible-tools,5),minmax(0,1fr));
-  grid-template-rows:minmax(0,1fr);
-  align-items:stretch;
-  box-sizing:border-box;
-  height:var(--opsix-strip-height);
-  min-height:0;
-  max-height:140px;
-  overflow-x:hidden;
-  overflow-y:hidden;
-  padding:3px;
-  gap:3px;
-}
-.floating-clocks .tabs > .tab,
-.floating-clocks .tabs > .tab:not([hidden]) {
-  display:grid;
-  box-sizing:border-box;
-  grid-template-rows:minmax(0,1fr) minmax(12px,auto) 15px;
-  align-items:center;
-  justify-items:center;
-  align-content:stretch;
-  height:100%;
-  min-height:0;
-  max-height:none;
-  min-width:0;
-  padding:3px 2px 2px;
-  gap:1px;
-  overflow:hidden;
-  line-height:1.1;
-  font-size:clamp(9px,1.35cqw,12px);
-}
 .floating-clocks .tab-symbol {
   display:grid;
   place-items:center;
@@ -812,12 +736,8 @@ body:not(.floating-clocks) > .floating-notice[hidden] {display:none;}
 .floating-clocks #floatingDate {display:block;white-space:nowrap;line-height:1.1;max-width:100%;}
 /* Paneler opprettes utenfor grid-raden; de fÃ¥r ikke endre stripens hÃ¸yde. */
 .floating-clocks .tool.floating-expanded > .tabs {flex:0 0 var(--opsix-strip-height);}
-.floating-clocks .tool > .tabs {flex:0 0 var(--opsix-strip-height);}
 .floating-clocks .tool > .tool-panes {flex:1 1 auto;min-height:0;}
-@media(max-width:620px) {
-  .floating-clocks .tool > .tabs {gap:2px;padding:2px;}
-  .floating-clocks .tabs > .tab {font-size:clamp(8px,1.45cqw,11px);}
-}
+
 
 
 /* OPSIX V1.2.5 TEST â€“ samlet og rolig bakgrunnsvindu nÃ¥r PiP er aktivt. */
@@ -899,7 +819,7 @@ body:not(.floating-clocks) .startup.startup-running {
 .floating-clocks .pane#stoppeklokke .events-panel td {
   white-space: nowrap;
 }
-.floating-clocks .tabs > .tab {font-size:clamp(10px, 1.4cqw, 12px);}
+
 .floating-clocks .tab-symbol {font-size:clamp(23px, min(5.5cqw, calc(var(--opsix-strip-height) * .42)), 46px);}
 .floating-clocks .tab-symbol svg {width:clamp(23px, min(5.5cqw, calc(var(--opsix-strip-height) * .42)), 46px); height:clamp(23px, min(5.5cqw, calc(var(--opsix-strip-height) * .42)), 46px);}
 
@@ -935,14 +855,6 @@ body[data-theme="dag"] .heli-count-wrap select,body[data-theme="dag"] .heli-mach
 .display.heli-overtime{border-color:#e18b42}
 
 /* V1.3.3 TEST â€“ unified helicopter panel and inline resource selection. */
-.floating-clocks .tool > .tabs {
-  grid-template-columns: minmax(175px,1.65fr) repeat(var(--visible-tools,5), minmax(112px,1fr));
-  overflow-x: auto!important;
-  overflow-y: hidden!important;
-  scrollbar-width: thin;
-  scrollbar-color: #6989ad transparent;
-}
-.floating-clocks .tabs > .tab { height:100%!important; align-self:stretch; }
 .floating-clocks .tabs > .tab .tab-symbol { font-size:clamp(26px, calc(var(--opsix-strip-height,92px)*.39), 40px); }
 /* Resource search is an inline view, never a popup overlay. */
 .heli-machine-row {
@@ -1025,11 +937,6 @@ body[data-theme="dag"] .heli-picker-toggle {background:#e3e9f0;color:#142338;}
 
 /* OPSIX V1.3.5 TEST â€“ innholdsstyrt panel uten fast 410px tomflate. */
 .floating-clocks .tool { min-height:0; overflow:hidden; }
-.floating-clocks .tool > .tabs {
-  flex:0 0 var(--opsix-strip-height,92px);
-  height:var(--opsix-strip-height,92px);
-  min-height:0; max-height:140px;
-}
 .floating-clocks .tool > .tool-panes:not([hidden]) {
   flex:0 1 auto;
   height:auto;
@@ -1144,7 +1051,7 @@ body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
 .floating-clocks .tabs>.tab.metro-beat{animation:opsix-metro-button-beat .18s ease-out}
 @keyframes opsix-metro-button-beat{50%{background:#3a6088;filter:brightness(1.22)}}
 .metro-pendulum{transform-origin:24px 33px;transition:transform .08s linear}
-.floating-clocks .tabs>.tab{aspect-ratio:1/1;min-width:76px!important;width:auto;max-width:132px;height:var(--opsix-strip-height,92px)!important;max-height:132px}
+
 .floating-clocks .floating-clock{min-width:145px}
 #stoppeklokke .stop-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #stoppeklokke .stop-actions .btn{min-height:46px}
@@ -1185,9 +1092,8 @@ body[data-theme="dag"] .heli-name-input { background:#fff; color:#142338; }
 .heli-v138 #heliAlarm{margin:0;color:#ffc6cd}
 @media(max-width:630px){.heli-v138 .heli-two-column{grid-template-columns:1fr;gap:10px}}
 
-/* Unik synlig knappbredde tilsvarer stripens hÃ¸yde. Ved 10 helikoptre: horisontal rulling. */
-.floating-clocks .tool > .tabs{grid-template-columns:minmax(155px,1.65fr) repeat(var(--visible-tools,6),var(--opsix-strip-height,92px))!important;justify-content:start;overflow-x:auto;overflow-y:hidden}
-.floating-clocks .tabs>.tab:not([hidden]){box-sizing:border-box;min-width:var(--opsix-strip-height,92px)!important;max-width:var(--opsix-strip-height,92px)!important;width:var(--opsix-strip-height,92px)!important;height:var(--opsix-strip-height,92px)!important;max-height:none!important;aspect-ratio:1}
+/* Panelstruktur for klonede helikoptre. Knapperekken har egne responsive regler. */
+
 /* Alle klonede helikopterpaneler fÃ¥r nÃ¸yaktig samme struktur. */
 .floating-clocks .tool-panes>.pane.heli-v138:not([hidden]){display:block!important;min-height:0!important;width:100%;padding:10px!important}
 .floating-clocks .tool-panes>.pane.heli-v138[hidden]{display:none!important}
@@ -1252,26 +1158,7 @@ body[data-theme="dempet"] .heli-v138 .heli-framed-card { background: #293e56; }
 
 
 /* OPSIX V1.3.10 TEST â€“ visuelt samordnet helikopter og stoppeklokke */
-/* Toppradens knapper skal holde samme kvadratiske mÃ¥l, med blÃ¥ luft rundt. */
-.floating-clocks .tool > .tabs {
-  padding: 6px !important;
-  gap: 5px !important;
-  align-items: stretch;
-  background: #0b203a;
-  box-sizing: border-box;
-}
-.floating-clocks .tabs > .tab:not([hidden]) {
-  height: calc(var(--opsix-strip-height, 92px) - 12px) !important;
-  min-height: calc(var(--opsix-strip-height, 92px) - 12px) !important;
-  width: calc(var(--opsix-strip-height, 92px) - 12px) !important;
-  min-width: calc(var(--opsix-strip-height, 92px) - 12px) !important;
-  max-width: calc(var(--opsix-strip-height, 92px) - 12px) !important;
-  aspect-ratio: 1 / 1;
-  align-self: center;
-}
-.floating-clocks .tool > .tabs {
-  grid-template-columns: minmax(155px,1.65fr) repeat(var(--visible-tools,6),calc(var(--opsix-strip-height,92px) - 12px)) !important;
-}
+/* Historisk panelstil; knapperekken styres samlet nederst. */
 /* Klokkene har ett sett med tydelige, samstilte tallstÃ¸rrelser. */
 .heli-v138 .heli-framed-card { padding: 10px 12px 12px; }
 .heli-v138 .heli-framed-card .heli-time-box { padding: 4px 0 1px; min-height: 64px; }
@@ -1704,3 +1591,214 @@ body[data-theme="dag"] .vei-answer-column .vei-national{color:var(--service-numb
 .vei-answer-column .vei-service{padding:9px 10px}
 .vei-answer-column .vei-service-alert{margin:6px 0 0}
 @media(max-width:390px){.vei-answer-column .vei-service-header{grid-template-columns:36px minmax(0,1fr);gap:8px}}
+
+/* V1.3.26 â€“ felles temafarger, uavhengig bredde/hÃ¸yde og kompakte tidsfelt. */
+body {
+  --selection-bg:#244b73;
+  --selection-border:#76b7f5;
+  --selection-text:#f6f9ff;
+  --row-bg:#10243a;
+  --row-alt-bg:#142940;
+  --row-divider:#29405a;
+}
+body[data-theme="dempet"] {
+  --selection-bg:#405f80;
+  --selection-border:#8cb9e5;
+  --selection-text:#fff;
+  --row-bg:#26364a;
+  --row-alt-bg:#2b3c51;
+  --row-divider:#405369;
+}
+body[data-theme="dag"] {
+  --selection-bg:#a6d1ff;
+  --selection-border:#448ad0;
+  --selection-text:#10253f;
+  --row-bg:#f7f9fc;
+  --row-alt-bg:#eef3f8;
+  --row-divider:#d1dbe6;
+}
+/* Kanonisk layout for flytende knapperekke â€“ kun her defineres spor, bredde og hÃ¸yde. */
+.floating-clocks .tool > .tabs {
+  --opsix-strip-height:92px;
+  box-sizing:border-box;display:grid;container-type:inline-size;
+  flex:0 0 var(--opsix-strip-height,92px);margin:0;align-items:stretch;
+  scrollbar-width:thin;scrollbar-color:#6989ad transparent;
+  grid-template-columns:var(--clock-track,166px) repeat(var(--strip-columns,var(--visible-tools,1)),minmax(0,1fr)) !important;
+  grid-template-rows:repeat(var(--strip-rows,1),minmax(74px,1fr)) !important;
+  gap:4px!important;padding:4px!important;
+  width:100%;height:var(--opsix-strip-height,92px);min-height:0;max-height:100dvh;
+  background:var(--panel);overflow-x:hidden!important;overflow-y:auto!important;justify-content:stretch;
+}
+.floating-clocks .tabs > .tab[hidden]{display:none!important}
+.floating-clocks .tabs > .tab:not([hidden]) {
+  display:grid;box-sizing:border-box;align-items:center;justify-items:center;align-content:stretch;
+  gap:1px;overflow:hidden;border-radius:8px;line-height:1.1;
+  aspect-ratio:auto!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:100%!important;min-height:0!important;max-height:none!important;
+  align-self:stretch;padding:3px 2px;grid-template-rows:minmax(0,1fr) minmax(12px,auto) 15px;
+  font-size:calc(11px * var(--text-scale,1));
+}
+.floating-clocks .tabs > .tab .tab-symbol {
+  font-size:calc(28px * var(--text-scale,1));height:100%;min-height:0;max-height:100%;
+}
+.floating-clocks .tabs > .tab .tab-symbol svg {
+  width:calc(30px * var(--text-scale,1));height:calc(30px * var(--text-scale,1));
+  max-width:100%;max-height:100%;
+}
+.floating-clocks .tabs > .tab .tab-label {
+  overflow-wrap:anywhere;white-space:normal;line-height:1.1;max-height:2.2em;
+}
+.floating-clocks .floating-clock {
+  grid-column:1;grid-row:1 / span var(--strip-rows,1);
+  width:100%;min-width:0;max-width:none;background:var(--panel);color:var(--text);
+  border:0;border-right:1px solid var(--row-divider);padding:3px 6px 3px 2px;
+}
+.floating-clocks #floatingTime {color:var(--text);line-height:1.12;}
+.floating-clocks #floatingDate {color:var(--muted)}
+body[data-theme="dag"].floating-clocks .tool > .tabs,
+body[data-theme="dag"].floating-clocks .floating-clock{background:var(--panel);color:var(--text)}
+/* Utvalgte verdier og pÃ¥gÃ¥ende intervall bruker samme kontrastpar som aktiv knapp. */
+body .vei-mode-list button[aria-pressed="true"],
+body .vei-fields input[data-selected="true"],
+body .vei-fields select[data-selected="true"],
+body .vei-action[aria-pressed="true"],
+body #stoppeklokke .events-table tr.event-active{
+  background:var(--selection-bg);color:var(--selection-text);border-color:var(--selection-border);
+}
+body #stoppeklokke .events-table tr.event-active {
+  box-shadow:inset 3px 0 var(--selection-border);font-weight:650;
+}
+body[data-theme="dag"] #countBox:not(.finished) .adjustable-time,
+body[data-theme="dag"] #pauseBox .pause-time-card .adjustable-time {
+  background:var(--field)!important;color:var(--text)!important;
+}
+body #pauseBox .pause-time-card .adjustable-time input,
+body #pauseBox .pause-time-card .adjustable-time > span,
+body .heli-v138 .heli-time-box .time-segment input{background:transparent!important;color:inherit!important}
+body[data-theme="dag"] #pauseBox:not(.pause-due) .pause-time-card .adjustable-time > span{color:var(--text)!important}
+/* Varselstatus skal fortsatt vÃ¦re entydig med lys tekst pÃ¥ mÃ¸rke alarmflater. */
+body[data-theme="dag"] #pauseBox.pause-due .pause-time-card .adjustable-time {
+  background:var(--panel)!important;color:var(--text)!important;
+}
+body[data-theme="dag"] #pauseBox.pause-due .pause-mini-units,
+body[data-theme="dag"] #pauseBox.pause-due .pause-time-row .time-label {color:#fff!important}
+body[data-theme="dag"] .tabs .tab.active:not(.count-finished):not(.heli-alert):not(.pause-due) .tab-status{color:var(--selection-text)}
+body[data-theme="dag"] .startup,
+body[data-theme="dag"]:not(.floating-clocks) .startup.startup-running{
+  background:var(--panel);color:var(--text);border-color:var(--border);box-shadow:0 8px 30px #243b5726;
+}
+body[data-theme="dag"]:not(.floating-clocks),
+body[data-theme="dag"]:not(.floating-clocks):has(.startup.startup-running){background:var(--bg)}
+body[data-theme="dag"] .startup :is(p,.startup-wordmark,.floating-notice,.floating-notice-message p,.startup-brand h1){color:var(--text)}
+body[data-theme="dag"] .startup .role-options span,
+body[data-theme="dag"] .startup .startup-appearance select,
+body[data-theme="dag"] .startup .floating-notice-actions .btn:not(.primary){background:var(--field);color:var(--text);border-color:var(--border)}
+body[data-theme="dag"] .startup .role-options input:checked+span{background:var(--selection-bg);border-color:var(--selection-border)}
+body[data-theme="dag"] .startup .floating-info-icon{color:#345d85}
+body[data-theme="dag"] #startupError{color:#a11b1b}
+body[data-theme="dag"] .heli-v138 .heli-warning-toggle:hover{color:#174b80}
+body[data-theme="dag"] .heli-v138 [id^="heliAlarm"]{color:#a11b1b}
+body[data-theme="dag"] #breathBox.breath-display.observed{background:var(--field);color:var(--text);border-color:#3a8b62}
+body[data-theme="dag"] #breathBox.breath-display.observed :is(strong,span,p){color:var(--text)}
+.tool-order-help{font-size:12px;margin:0 0 9px!important;color:var(--muted)}
+
+/* Veiviseren: rolige rader, Ã©n informasjonsknapp, rÃ¸de nullstillinger og skjult detaljinformasjon. */
+.vei-controls-column .vei-reset-bottom{width:100%;min-height:35px;margin-top:10px;font-size:inherit;}
+.vei-controls-column .vei-search > .vei-reset-bottom{margin-top:5px}
+.vei-controls-column .vei-header{display:block;position:relative;padding-right:30px}
+.vei-controls-column .vei-geo-column .vei-header{padding-right:0}
+.vei-header h2,.vei-birth h3,.vei-answer-header .vei-subtitle{font-weight:600}
+.vei-answer-column .vei-results {border-top:1px solid var(--row-divider);gap:0}
+.vei-answer-column .vei-result{
+  background:var(--row-bg);color:var(--text);border-bottom:1px solid var(--row-divider);padding:9px 7px;
+}
+.vei-answer-column .vei-result:nth-child(even){background:var(--row-alt-bg)}
+.vei-answer-column .vei-speciality,.vei-answer-column .vei-destination{font-weight:500;line-height:1.45}
+.vei-answer-column .vei-result-head,
+.vei-answer-column .vei-result[data-has-notes="true"] .vei-result-head{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) 30px;gap:8px;align-items:center
+}
+.vei-note-toggle{width:30px;min-width:30px;min-height:30px;padding:3px;border:1px solid #cfa55c;background:transparent}
+.vei-note-icon{font-size:15px;width:20px;height:20px;font-weight:750}
+.vei-note-toggle[aria-expanded="true"]{background:color-mix(in srgb,#d5a04e 25%,var(--field))}
+.vei-note-phone{margin-top:5px}
+.vei-birth-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:5px;position:relative}
+.vei-context-info{position:static;flex:none}
+.vei-header > .vei-context-info{position:absolute;right:0;top:0}
+.vei-context-info summary{
+  display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--selection-border);
+  background:var(--field);color:var(--text);font-size:15px;font-weight:700;cursor:pointer;list-style:none
+}
+.vei-context-info summary::-webkit-details-marker{display:none}
+.vei-context-copy{position:relative;margin:0;clear:both;padding:8px;border:1px solid var(--row-divider);border-radius:6px;background:var(--panel);color:var(--text);font-size:.9em;line-height:1.45}
+.vei-context-copy p{margin:0 0 6px}.vei-context-copy p:last-child{margin-bottom:0}
+.vei-header > .vei-context-info[open]{position:static;display:grid;justify-items:start;margin-top:6px}
+.vei-birth-heading:has(.vei-context-info[open]){display:block}
+.vei-birth-heading .vei-context-info[open]{margin-top:5px}
+.vei-pane .vei-context-copy{margin-top:5px}
+@media(max-width:420px){
+  .vei-answer-column .vei-result-head,
+  .vei-answer-column .vei-result[data-has-notes="true"] .vei-result-head{grid-template-columns:minmax(0,1fr) 30px;gap:4px}
+  .vei-answer-column .vei-result-head .vei-speciality,.vei-answer-column .vei-result-head .vei-destination-block{grid-column:1}
+  .vei-answer-column .vei-note-toggle{grid-column:2;grid-row:1/span 2}
+}
+/* ETE/ETA: samme seks spalter fÃ¸r og etter start (fast fortegnsspalte). */
+.heli-v138 {
+  --heli-digit-size:calc(30px * var(--text-scale,1));
+  --heli-clock-width:calc(178px * var(--text-scale,1));
+  --heli-clock-grid:minmax(0,.65fr) minmax(0,2.3fr) minmax(0,.6fr) minmax(0,2.3fr) minmax(0,.6fr) minmax(0,2.3fr);
+}
+.heli-v138 .heli-two-column{max-width:720px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:start}
+.heli-v138 .heli-clock-column{max-width:350px;width:100%;justify-self:center}
+.heli-v138 .heli-time-group.heli-framed-card{
+  grid-template-columns:54px minmax(0,1fr)!important;column-gap:7px!important;justify-items:center;
+}
+.heli-v138 .heli-mini-units{
+  width:min(100%,var(--heli-clock-width))!important;max-width:100%;display:grid!important;
+  grid-template-columns:var(--heli-clock-grid);margin:0 auto!important;justify-items:center;
+}
+.heli-v138 .heli-mini-units span:nth-child(1){grid-column:2}
+.heli-v138 .heli-mini-units span:nth-child(2){grid-column:4}
+.heli-v138 .heli-mini-units span:nth-child(3){grid-column:6}
+.heli-v138 .heli-time-box .time-parts.time-value,
+.heli-v138 .heli-time-box .heli-running-value,
+.heli-v138 .heli-time-box .heli-eta-value{
+  display:grid!important;grid-template-columns:var(--heli-clock-grid);align-items:center;justify-items:center;
+  position:relative;width:min(100%,var(--heli-clock-width))!important;inline-size:min(100%,var(--heli-clock-width))!important;max-width:100%;
+  font-size:var(--heli-digit-size)!important;font-weight:800!important;line-height:1.15!important;
+  letter-spacing:0!important;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;gap:0!important;
+  margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important;color:var(--text)!important;
+}
+.heli-v138 .heli-time-box :is(.time-parts.time-value,.heli-running-value,.heli-eta-value)[hidden]{display:none!important}
+.heli-v138 .heli-time-box .time-parts .time-segment{
+  width:100%!important;inline-size:100%!important;min-width:0;max-width:100%!important;
+}
+.heli-v138 .heli-time-box .time-parts .time-segment input{
+  box-sizing:border-box;min-width:0;font:inherit!important;width:100%!important;text-align:center;padding:0!important;border:0!important;
+  height:auto!important;line-height:1.15!important;font-variant-numeric:tabular-nums;
+}
+.heli-v138 .heli-time-box .time-parts > span,
+.heli-v138 .heli-time-box .heli-digit-colon{
+  width:100%!important;inline-size:100%!important;min-width:0;text-align:center;font:inherit!important;color:inherit;
+}
+.heli-v138 .heli-time-box .heli-digit{font:inherit!important;line-height:1.15!important;letter-spacing:0!important;color:inherit}
+.heli-v138 .heli-digit-sign{
+  grid-column:1;position:static;right:auto;top:auto;transform:none;font:inherit!important;font-size:.66em!important;color:inherit;
+}
+@media(max-width:760px){.heli-v138 .heli-two-column{grid-template-columns:1fr}.heli-v138 .heli-clock-column{justify-self:center}}
+@media(max-width:350px){.heli-v138{--heli-digit-size:calc(25px * var(--text-scale,1));--heli-clock-width:calc(148px * var(--text-scale,1))}.heli-v138 .heli-time-group.heli-framed-card{grid-template-columns:45px minmax(0,1fr)!important}}
+/* Alle normale aktive verktÃ¸y, valgfelt og pÃ¥gÃ¥ende intervaller bruker samme farge. */
+body.floating-clocks .tabs > .tab.active:not(.count-finished):not(.heli-alert):not(.pause-due) {
+  background:var(--selection-bg);border-color:var(--selection-border);color:var(--selection-text)
+}
+.heli-v138 .heli-time-box .time-parts.time-value > :nth-child(1){grid-column:2}
+.heli-v138 .heli-time-box .time-parts.time-value > :nth-child(2){grid-column:3}
+.heli-v138 .heli-time-box .time-parts.time-value > :nth-child(3){grid-column:4}
+.heli-v138 .heli-time-box .time-parts.time-value > :nth-child(4){grid-column:5}
+.heli-v138 .heli-time-box .time-parts.time-value > :nth-child(5){grid-column:6}
+.heli-v138 .heli-time-box .time-parts.time-value > *{grid-row:1}
+.heli-v138 .heli-time-box{container-type:inline-size}
+.heli-v138 .heli-time-box :is(.time-parts.time-value,.heli-running-value,.heli-eta-value){
+  font-size:min(var(--heli-digit-size),calc(100cqw / 5.8))!important;
+  align-items:center;
+}
